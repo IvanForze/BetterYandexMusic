@@ -81,7 +81,7 @@ function injectThemePopover() {
   themeList.className = 'ym-theme-list';
   const themes = [{
     id: 'default',
-    name: 'Стандартная (Тёмная)'
+    name: 'Стандартная'
   }, {
     id: 'oled',
     name: 'OLED Black (Глубокий чёрный)'

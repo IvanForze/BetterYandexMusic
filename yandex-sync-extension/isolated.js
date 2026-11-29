@@ -3776,10 +3776,13 @@ let currentTrackMetadata = null;
 
 
 // --- Component: shared/themes.js ---
+const BYM_SELECT_ARROW_LIGHT = `url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+")`;
+const BYM_SELECT_ARROW_DARK = `url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+")`;
+
 const THEME_CSS = {
   default: "",
   oled: `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: #000000 !important;
       --color-bg-secondary: #0a0a0a !important;
       --color-bg-tertiary: #111111 !important;
@@ -3793,12 +3796,28 @@ const THEME_CSS = {
       --color-text-primary: #ffffff !important;
       --yp-color-text-primary: #ffffff !important;
       --yp-color-text-secondary: rgba(255, 255, 255, 0.65) !important;
-      --yp-color-text-tertiary: rgba(255, 255, 255, 0.4) !important;
+      --yp-color-text-tertiary: rgba(255, 255, 255, 0.45) !important;
+      --bym-text-primary: #ffffff !important;
+      --bym-text-secondary: rgba(255, 255, 255, 0.65) !important;
+      --bym-text-tertiary: rgba(255, 255, 255, 0.45) !important;
+      --bym-bg-secondary: rgba(255, 255, 255, 0.08) !important;
+      --bym-bg-tertiary: rgba(255, 255, 255, 0.14) !important;
+      --bym-border-primary: rgba(255, 255, 255, 0.12) !important;
+      --bym-accent: #ffdb4d !important;
+      --bym-option-bg: #141414 !important;
+      --bym-option-text: #ffffff !important;
+      --bym-select-arrow: ${BYM_SELECT_ARROW_LIGHT} !important;
       --player-average-color-background: #000000 !important;
       --ym-background-color-primary-enabled-basic: #000000 !important;
       --ym-background-color-primary-enabled-content: #000000 !important;
       --ym-background-color-primary-enabled-player: #000000 !important;
       --ym-background-color-primary-enabled-popover: #0a0a0a !important;
+      --ym-controls-color-primary-text-enabled_variant: #ffffff !important;
+      --ym-controls-color-primary-text-enabled: rgba(255, 255, 255, 0.65) !important;
+      --ym-controls-color-secondary-on_default-enabled: #e6e6e6 !important;
+      --ym-controls-color-secondary-default-enabled: rgba(255, 255, 255, 0.08) !important;
+      --ym-controls-color-secondary-default-hovered: rgba(255, 255, 255, 0.14) !important;
+      --ym-outline-color-primary-disabled: rgba(255, 255, 255, 0.08) !important;
     }
     body, html, #root, #__next, 
     .deco-pane, .deco-pane-left, .deco-player-bg,
@@ -3850,7 +3869,7 @@ const THEME_CSS = {
     }
   `,
   cyberpunk: `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: #0f081d !important;
       --color-bg-secondary: #180d2b !important;
       --color-bg-tertiary: #24143f !important;
@@ -3862,13 +3881,29 @@ const THEME_CSS = {
       --color-text-primary: #00ffff !important;
       --yp-color-text-primary: #00ffff !important;
       --yp-color-text-secondary: #ff007f !important;
-      --yp-color-text-tertiary: rgba(0, 255, 255, 0.5) !important;
+      --yp-color-text-tertiary: rgba(0, 255, 255, 0.55) !important;
       --yp-color-border-primary: #ff007f33 !important;
+      --bym-text-primary: #00ffff !important;
+      --bym-text-secondary: #ff007f !important;
+      --bym-text-tertiary: rgba(0, 255, 255, 0.6) !important;
+      --bym-bg-secondary: #180d2b !important;
+      --bym-bg-tertiary: #24143f !important;
+      --bym-border-primary: rgba(255, 0, 127, 0.3) !important;
+      --bym-accent: #ff007f !important;
+      --bym-option-bg: #180d2b !important;
+      --bym-option-text: #00ffff !important;
+      --bym-select-arrow: ${BYM_SELECT_ARROW_LIGHT} !important;
       --player-average-color-background: #0f081d !important;
       --ym-background-color-primary-enabled-basic: #0f081d !important;
       --ym-background-color-primary-enabled-content: #0f081d !important;
       --ym-background-color-primary-enabled-player: #0f081d !important;
       --ym-background-color-primary-enabled-popover: #180d2b !important;
+      --ym-controls-color-primary-text-enabled_variant: #00ffff !important;
+      --ym-controls-color-primary-text-enabled: rgba(0, 255, 255, 0.65) !important;
+      --ym-controls-color-secondary-on_default-enabled: #00ffff !important;
+      --ym-controls-color-secondary-default-enabled: #180d2b !important;
+      --ym-controls-color-secondary-default-hovered: #24143f !important;
+      --ym-outline-color-primary-disabled: rgba(255, 0, 127, 0.25) !important;
       --ym-slider-color-primary-enabled: #ff007f !important;
       --ym-slider-color-primary-hovered: #ff3399 !important;
       --ym-slider-color-primary-pressed: #ff66b2 !important;
@@ -3934,7 +3969,7 @@ const THEME_CSS = {
     }
   `,
   nord: `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: #2e3440 !important;
       --color-bg-secondary: #3b4252 !important;
       --color-bg-tertiary: #434c5e !important;
@@ -3946,13 +3981,29 @@ const THEME_CSS = {
       --color-text-primary: #d8dee9 !important;
       --yp-color-text-primary: #d8dee9 !important;
       --yp-color-text-secondary: #e5e9f0 !important;
-      --yp-color-text-tertiary: #4c566a !important;
+      --yp-color-text-tertiary: rgba(216, 222, 233, 0.65) !important;
       --yp-color-border-primary: #4c566a !important;
+      --bym-text-primary: #d8dee9 !important;
+      --bym-text-secondary: rgba(229, 233, 240, 0.78) !important;
+      --bym-text-tertiary: rgba(216, 222, 233, 0.65) !important;
+      --bym-bg-secondary: #3b4252 !important;
+      --bym-bg-tertiary: #434c5e !important;
+      --bym-border-primary: #4c566a !important;
+      --bym-accent: #88c0d0 !important;
+      --bym-option-bg: #3b4252 !important;
+      --bym-option-text: #d8dee9 !important;
+      --bym-select-arrow: ${BYM_SELECT_ARROW_LIGHT} !important;
       --player-average-color-background: #2e3440 !important;
       --ym-background-color-primary-enabled-basic: #2e3440 !important;
       --ym-background-color-primary-enabled-content: #2e3440 !important;
       --ym-background-color-primary-enabled-player: #2e3440 !important;
       --ym-background-color-primary-enabled-popover: #3b4252 !important;
+      --ym-controls-color-primary-text-enabled_variant: #d8dee9 !important;
+      --ym-controls-color-primary-text-enabled: rgba(216, 222, 233, 0.7) !important;
+      --ym-controls-color-secondary-on_default-enabled: #d8dee9 !important;
+      --ym-controls-color-secondary-default-enabled: #3b4252 !important;
+      --ym-controls-color-secondary-default-hovered: #434c5e !important;
+      --ym-outline-color-primary-disabled: #4c566a !important;
       --ym-slider-color-primary-enabled: #88c0d0 !important;
       --ym-slider-color-primary-hovered: #8fbcbb !important;
       --ym-slider-color-primary-pressed: #81a1c1 !important;
@@ -4010,7 +4061,7 @@ const THEME_CSS = {
     }
   `,
   sakura: `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: #fff0f5 !important;
       --color-bg-secondary: #ffe4e1 !important;
       --color-bg-tertiary: #ffdbdb !important;
@@ -4019,14 +4070,32 @@ const THEME_CSS = {
       --yp-color-bg-tertiary: #ffdbdb !important;
       --yp-color-brand: #ff69b4 !important;
       --yp-color-brand-hover: #ff1493 !important;
+      --color-text-primary: #4a3b3c !important;
       --yp-color-text-primary: #4a3b3c !important;
       --yp-color-text-secondary: #6e5c5d !important;
+      --yp-color-text-tertiary: rgba(74, 59, 60, 0.65) !important;
       --yp-color-border-primary: #ffd1d1 !important;
+      --bym-text-primary: #4a3b3c !important;
+      --bym-text-secondary: #6e5c5d !important;
+      --bym-text-tertiary: rgba(74, 59, 60, 0.65) !important;
+      --bym-bg-secondary: #ffe4e1 !important;
+      --bym-bg-tertiary: #ffdbdb !important;
+      --bym-border-primary: #f5b8c6 !important;
+      --bym-accent: #ff1493 !important;
+      --bym-option-bg: #fff0f5 !important;
+      --bym-option-text: #4a3b3c !important;
+      --bym-select-arrow: ${BYM_SELECT_ARROW_DARK} !important;
       --player-average-color-background: #fff0f5 !important;
       --ym-background-color-primary-enabled-basic: #fff0f5 !important;
       --ym-background-color-primary-enabled-content: #fff0f5 !important;
       --ym-background-color-primary-enabled-player: #fff0f5 !important;
       --ym-background-color-primary-enabled-popover: #ffe4e1 !important;
+      --ym-controls-color-primary-text-enabled_variant: #4a3b3c !important;
+      --ym-controls-color-primary-text-enabled: #6e5c5d !important;
+      --ym-controls-color-secondary-on_default-enabled: #4a3b3c !important;
+      --ym-controls-color-secondary-default-enabled: #ffe4e1 !important;
+      --ym-controls-color-secondary-default-hovered: #ffdbdb !important;
+      --ym-outline-color-primary-disabled: #f5b8c6 !important;
       --ym-slider-color-primary-enabled: #ff69b4 !important;
       --ym-slider-color-primary-hovered: #ff1493 !important;
       --ym-slider-color-primary-pressed: #db2777 !important;
@@ -4114,16 +4183,29 @@ function adjustColorBrightness(hex, percent) {
   return `#${rHex}${gHex}${bHex}`;
 }
 
+function isLightHexColor(hex) {
+  if (!isValidHexColor(hex)) return false;
+  const r = parseInt(hex.substring(1, 3), 16);
+  const g = parseInt(hex.substring(3, 5), 16);
+  const b = parseInt(hex.substring(5, 7), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150;
+}
+
 function generateCustomThemeCSS(colors) {
   const bg = isValidHexColor(colors.bg) ? colors.bg : '#000000';
   const accent = isValidHexColor(colors.accent) ? colors.accent : '#ffdb4d';
   const text = isValidHexColor(colors.text) ? colors.text : '#ffffff';
 
+  const bgIsLight = isLightHexColor(bg);
   const bgDarker = adjustColorBrightness(bg, -20);
   const borderCol = adjustColorBrightness(bg, 15);
+  const surfaceBg = bgIsLight ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.08)';
+  const surfaceHover = bgIsLight ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.14)';
+  const surfaceBorder = bgIsLight ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.14)';
+  const selectArrow = bgIsLight ? BYM_SELECT_ARROW_DARK : BYM_SELECT_ARROW_LIGHT;
 
   return `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: ${bg} !important;
       --color-bg-secondary: ${bgDarker} !important;
       --color-bg-tertiary: ${bgDarker} !important;
@@ -4137,11 +4219,27 @@ function generateCustomThemeCSS(colors) {
       --yp-color-text-secondary: ${text}b3 !important;
       --yp-color-text-tertiary: ${text}80 !important;
       --yp-color-border-primary: ${borderCol} !important;
+      --bym-text-primary: ${text} !important;
+      --bym-text-secondary: ${text}b3 !important;
+      --bym-text-tertiary: ${text}99 !important;
+      --bym-bg-secondary: ${surfaceBg} !important;
+      --bym-bg-tertiary: ${surfaceHover} !important;
+      --bym-border-primary: ${surfaceBorder} !important;
+      --bym-accent: ${accent} !important;
+      --bym-option-bg: ${bg} !important;
+      --bym-option-text: ${text} !important;
+      --bym-select-arrow: ${selectArrow} !important;
       --player-average-color-background: ${bg} !important;
       --ym-background-color-primary-enabled-basic: ${bg} !important;
       --ym-background-color-primary-enabled-content: ${bg} !important;
       --ym-background-color-primary-enabled-player: ${bg} !important;
       --ym-background-color-primary-enabled-popover: ${bgDarker} !important;
+      --ym-controls-color-primary-text-enabled_variant: ${text} !important;
+      --ym-controls-color-primary-text-enabled: ${text}b3 !important;
+      --ym-controls-color-secondary-on_default-enabled: ${text} !important;
+      --ym-controls-color-secondary-default-enabled: ${surfaceBg} !important;
+      --ym-controls-color-secondary-default-hovered: ${surfaceHover} !important;
+      --ym-outline-color-primary-disabled: ${surfaceBorder} !important;
       --ym-slider-color-primary-enabled: ${accent} !important;
       --ym-slider-color-primary-hovered: ${accent} !important;
       --ym-slider-color-primary-pressed: ${accent} !important;
@@ -4211,10 +4309,17 @@ function applyThemeCSS(themeName, customColors) {
 
   let styleEl = document.getElementById('ym-theme-styles');
   if (themeName === 'default') {
+    if (document.documentElement) {
+      document.documentElement.removeAttribute('data-bym-theme');
+    }
     if (styleEl) {
       styleEl.remove();
     }
     return;
+  }
+
+  if (document.documentElement) {
+    document.documentElement.setAttribute('data-bym-theme', themeName);
   }
 
   if (!styleEl) {
@@ -4904,7 +5009,7 @@ function injectThemePopover() {
   themeList.className = 'ym-theme-list';
   const themes = [{
     id: 'default',
-    name: 'Стандартная (Тёмная)'
+    name: 'Стандартная'
   }, {
     id: 'oled',
     name: 'OLED Black (Глубокий чёрный)'

@@ -5712,10 +5712,13 @@ let currentTrackMetadata = null;
 
 
 // --- Component: shared/themes.js ---
+const BYM_SELECT_ARROW_LIGHT = `url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+")`;
+const BYM_SELECT_ARROW_DARK = `url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+")`;
+
 const THEME_CSS = {
   default: "",
   oled: `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: #000000 !important;
       --color-bg-secondary: #0a0a0a !important;
       --color-bg-tertiary: #111111 !important;
@@ -5729,12 +5732,28 @@ const THEME_CSS = {
       --color-text-primary: #ffffff !important;
       --yp-color-text-primary: #ffffff !important;
       --yp-color-text-secondary: rgba(255, 255, 255, 0.65) !important;
-      --yp-color-text-tertiary: rgba(255, 255, 255, 0.4) !important;
+      --yp-color-text-tertiary: rgba(255, 255, 255, 0.45) !important;
+      --bym-text-primary: #ffffff !important;
+      --bym-text-secondary: rgba(255, 255, 255, 0.65) !important;
+      --bym-text-tertiary: rgba(255, 255, 255, 0.45) !important;
+      --bym-bg-secondary: rgba(255, 255, 255, 0.08) !important;
+      --bym-bg-tertiary: rgba(255, 255, 255, 0.14) !important;
+      --bym-border-primary: rgba(255, 255, 255, 0.12) !important;
+      --bym-accent: #ffdb4d !important;
+      --bym-option-bg: #141414 !important;
+      --bym-option-text: #ffffff !important;
+      --bym-select-arrow: ${BYM_SELECT_ARROW_LIGHT} !important;
       --player-average-color-background: #000000 !important;
       --ym-background-color-primary-enabled-basic: #000000 !important;
       --ym-background-color-primary-enabled-content: #000000 !important;
       --ym-background-color-primary-enabled-player: #000000 !important;
       --ym-background-color-primary-enabled-popover: #0a0a0a !important;
+      --ym-controls-color-primary-text-enabled_variant: #ffffff !important;
+      --ym-controls-color-primary-text-enabled: rgba(255, 255, 255, 0.65) !important;
+      --ym-controls-color-secondary-on_default-enabled: #e6e6e6 !important;
+      --ym-controls-color-secondary-default-enabled: rgba(255, 255, 255, 0.08) !important;
+      --ym-controls-color-secondary-default-hovered: rgba(255, 255, 255, 0.14) !important;
+      --ym-outline-color-primary-disabled: rgba(255, 255, 255, 0.08) !important;
     }
     body, html, #root, #__next, 
     .deco-pane, .deco-pane-left, .deco-player-bg,
@@ -5786,7 +5805,7 @@ const THEME_CSS = {
     }
   `,
   cyberpunk: `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: #0f081d !important;
       --color-bg-secondary: #180d2b !important;
       --color-bg-tertiary: #24143f !important;
@@ -5798,13 +5817,29 @@ const THEME_CSS = {
       --color-text-primary: #00ffff !important;
       --yp-color-text-primary: #00ffff !important;
       --yp-color-text-secondary: #ff007f !important;
-      --yp-color-text-tertiary: rgba(0, 255, 255, 0.5) !important;
+      --yp-color-text-tertiary: rgba(0, 255, 255, 0.55) !important;
       --yp-color-border-primary: #ff007f33 !important;
+      --bym-text-primary: #00ffff !important;
+      --bym-text-secondary: #ff007f !important;
+      --bym-text-tertiary: rgba(0, 255, 255, 0.6) !important;
+      --bym-bg-secondary: #180d2b !important;
+      --bym-bg-tertiary: #24143f !important;
+      --bym-border-primary: rgba(255, 0, 127, 0.3) !important;
+      --bym-accent: #ff007f !important;
+      --bym-option-bg: #180d2b !important;
+      --bym-option-text: #00ffff !important;
+      --bym-select-arrow: ${BYM_SELECT_ARROW_LIGHT} !important;
       --player-average-color-background: #0f081d !important;
       --ym-background-color-primary-enabled-basic: #0f081d !important;
       --ym-background-color-primary-enabled-content: #0f081d !important;
       --ym-background-color-primary-enabled-player: #0f081d !important;
       --ym-background-color-primary-enabled-popover: #180d2b !important;
+      --ym-controls-color-primary-text-enabled_variant: #00ffff !important;
+      --ym-controls-color-primary-text-enabled: rgba(0, 255, 255, 0.65) !important;
+      --ym-controls-color-secondary-on_default-enabled: #00ffff !important;
+      --ym-controls-color-secondary-default-enabled: #180d2b !important;
+      --ym-controls-color-secondary-default-hovered: #24143f !important;
+      --ym-outline-color-primary-disabled: rgba(255, 0, 127, 0.25) !important;
       --ym-slider-color-primary-enabled: #ff007f !important;
       --ym-slider-color-primary-hovered: #ff3399 !important;
       --ym-slider-color-primary-pressed: #ff66b2 !important;
@@ -5870,7 +5905,7 @@ const THEME_CSS = {
     }
   `,
   nord: `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: #2e3440 !important;
       --color-bg-secondary: #3b4252 !important;
       --color-bg-tertiary: #434c5e !important;
@@ -5882,13 +5917,29 @@ const THEME_CSS = {
       --color-text-primary: #d8dee9 !important;
       --yp-color-text-primary: #d8dee9 !important;
       --yp-color-text-secondary: #e5e9f0 !important;
-      --yp-color-text-tertiary: #4c566a !important;
+      --yp-color-text-tertiary: rgba(216, 222, 233, 0.65) !important;
       --yp-color-border-primary: #4c566a !important;
+      --bym-text-primary: #d8dee9 !important;
+      --bym-text-secondary: rgba(229, 233, 240, 0.78) !important;
+      --bym-text-tertiary: rgba(216, 222, 233, 0.65) !important;
+      --bym-bg-secondary: #3b4252 !important;
+      --bym-bg-tertiary: #434c5e !important;
+      --bym-border-primary: #4c566a !important;
+      --bym-accent: #88c0d0 !important;
+      --bym-option-bg: #3b4252 !important;
+      --bym-option-text: #d8dee9 !important;
+      --bym-select-arrow: ${BYM_SELECT_ARROW_LIGHT} !important;
       --player-average-color-background: #2e3440 !important;
       --ym-background-color-primary-enabled-basic: #2e3440 !important;
       --ym-background-color-primary-enabled-content: #2e3440 !important;
       --ym-background-color-primary-enabled-player: #2e3440 !important;
       --ym-background-color-primary-enabled-popover: #3b4252 !important;
+      --ym-controls-color-primary-text-enabled_variant: #d8dee9 !important;
+      --ym-controls-color-primary-text-enabled: rgba(216, 222, 233, 0.7) !important;
+      --ym-controls-color-secondary-on_default-enabled: #d8dee9 !important;
+      --ym-controls-color-secondary-default-enabled: #3b4252 !important;
+      --ym-controls-color-secondary-default-hovered: #434c5e !important;
+      --ym-outline-color-primary-disabled: #4c566a !important;
       --ym-slider-color-primary-enabled: #88c0d0 !important;
       --ym-slider-color-primary-hovered: #8fbcbb !important;
       --ym-slider-color-primary-pressed: #81a1c1 !important;
@@ -5946,7 +5997,7 @@ const THEME_CSS = {
     }
   `,
   sakura: `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: #fff0f5 !important;
       --color-bg-secondary: #ffe4e1 !important;
       --color-bg-tertiary: #ffdbdb !important;
@@ -5955,14 +6006,32 @@ const THEME_CSS = {
       --yp-color-bg-tertiary: #ffdbdb !important;
       --yp-color-brand: #ff69b4 !important;
       --yp-color-brand-hover: #ff1493 !important;
+      --color-text-primary: #4a3b3c !important;
       --yp-color-text-primary: #4a3b3c !important;
       --yp-color-text-secondary: #6e5c5d !important;
+      --yp-color-text-tertiary: rgba(74, 59, 60, 0.65) !important;
       --yp-color-border-primary: #ffd1d1 !important;
+      --bym-text-primary: #4a3b3c !important;
+      --bym-text-secondary: #6e5c5d !important;
+      --bym-text-tertiary: rgba(74, 59, 60, 0.65) !important;
+      --bym-bg-secondary: #ffe4e1 !important;
+      --bym-bg-tertiary: #ffdbdb !important;
+      --bym-border-primary: #f5b8c6 !important;
+      --bym-accent: #ff1493 !important;
+      --bym-option-bg: #fff0f5 !important;
+      --bym-option-text: #4a3b3c !important;
+      --bym-select-arrow: ${BYM_SELECT_ARROW_DARK} !important;
       --player-average-color-background: #fff0f5 !important;
       --ym-background-color-primary-enabled-basic: #fff0f5 !important;
       --ym-background-color-primary-enabled-content: #fff0f5 !important;
       --ym-background-color-primary-enabled-player: #fff0f5 !important;
       --ym-background-color-primary-enabled-popover: #ffe4e1 !important;
+      --ym-controls-color-primary-text-enabled_variant: #4a3b3c !important;
+      --ym-controls-color-primary-text-enabled: #6e5c5d !important;
+      --ym-controls-color-secondary-on_default-enabled: #4a3b3c !important;
+      --ym-controls-color-secondary-default-enabled: #ffe4e1 !important;
+      --ym-controls-color-secondary-default-hovered: #ffdbdb !important;
+      --ym-outline-color-primary-disabled: #f5b8c6 !important;
       --ym-slider-color-primary-enabled: #ff69b4 !important;
       --ym-slider-color-primary-hovered: #ff1493 !important;
       --ym-slider-color-primary-pressed: #db2777 !important;
@@ -6050,16 +6119,29 @@ function adjustColorBrightness(hex, percent) {
   return `#${rHex}${gHex}${bHex}`;
 }
 
+function isLightHexColor(hex) {
+  if (!isValidHexColor(hex)) return false;
+  const r = parseInt(hex.substring(1, 3), 16);
+  const g = parseInt(hex.substring(3, 5), 16);
+  const b = parseInt(hex.substring(5, 7), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150;
+}
+
 function generateCustomThemeCSS(colors) {
   const bg = isValidHexColor(colors.bg) ? colors.bg : '#000000';
   const accent = isValidHexColor(colors.accent) ? colors.accent : '#ffdb4d';
   const text = isValidHexColor(colors.text) ? colors.text : '#ffffff';
 
+  const bgIsLight = isLightHexColor(bg);
   const bgDarker = adjustColorBrightness(bg, -20);
   const borderCol = adjustColorBrightness(bg, 15);
+  const surfaceBg = bgIsLight ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.08)';
+  const surfaceHover = bgIsLight ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.14)';
+  const surfaceBorder = bgIsLight ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.14)';
+  const selectArrow = bgIsLight ? BYM_SELECT_ARROW_DARK : BYM_SELECT_ARROW_LIGHT;
 
   return `
-    html, body, .ym-dark-theme, .ym-light-theme, [class*="CommonLayout_root"] {
+    html, body, .ym-dark-theme, .ym-light-theme, .ym-black-theme, [class*="CommonLayout_root"] {
       --color-bg-primary: ${bg} !important;
       --color-bg-secondary: ${bgDarker} !important;
       --color-bg-tertiary: ${bgDarker} !important;
@@ -6073,11 +6155,27 @@ function generateCustomThemeCSS(colors) {
       --yp-color-text-secondary: ${text}b3 !important;
       --yp-color-text-tertiary: ${text}80 !important;
       --yp-color-border-primary: ${borderCol} !important;
+      --bym-text-primary: ${text} !important;
+      --bym-text-secondary: ${text}b3 !important;
+      --bym-text-tertiary: ${text}99 !important;
+      --bym-bg-secondary: ${surfaceBg} !important;
+      --bym-bg-tertiary: ${surfaceHover} !important;
+      --bym-border-primary: ${surfaceBorder} !important;
+      --bym-accent: ${accent} !important;
+      --bym-option-bg: ${bg} !important;
+      --bym-option-text: ${text} !important;
+      --bym-select-arrow: ${selectArrow} !important;
       --player-average-color-background: ${bg} !important;
       --ym-background-color-primary-enabled-basic: ${bg} !important;
       --ym-background-color-primary-enabled-content: ${bg} !important;
       --ym-background-color-primary-enabled-player: ${bg} !important;
       --ym-background-color-primary-enabled-popover: ${bgDarker} !important;
+      --ym-controls-color-primary-text-enabled_variant: ${text} !important;
+      --ym-controls-color-primary-text-enabled: ${text}b3 !important;
+      --ym-controls-color-secondary-on_default-enabled: ${text} !important;
+      --ym-controls-color-secondary-default-enabled: ${surfaceBg} !important;
+      --ym-controls-color-secondary-default-hovered: ${surfaceHover} !important;
+      --ym-outline-color-primary-disabled: ${surfaceBorder} !important;
       --ym-slider-color-primary-enabled: ${accent} !important;
       --ym-slider-color-primary-hovered: ${accent} !important;
       --ym-slider-color-primary-pressed: ${accent} !important;
@@ -6147,10 +6245,17 @@ function applyThemeCSS(themeName, customColors) {
 
   let styleEl = document.getElementById('ym-theme-styles');
   if (themeName === 'default') {
+    if (document.documentElement) {
+      document.documentElement.removeAttribute('data-bym-theme');
+    }
     if (styleEl) {
       styleEl.remove();
     }
     return;
+  }
+
+  if (document.documentElement) {
+    document.documentElement.setAttribute('data-bym-theme', themeName);
   }
 
   if (!styleEl) {
@@ -7018,7 +7123,7 @@ function injectThemePopover() {
   themeList.className = 'ym-theme-list';
   const themes = [{
     id: 'default',
-    name: 'Стандартная (Тёмная)'
+    name: 'Стандартная'
   }, {
     id: 'oled',
     name: 'OLED Black (Глубокий чёрный)'
@@ -7756,32 +7861,32 @@ function checkAndInjectSettings() {
     <!-- Заголовок секции BetterYandexMusic -->
     <div style="display: flex; align-items: center; justify-content: space-between; padding: 24px 0 8px 0;">
       <div class="ym-settings-section-title" style="font-size: 17px; font-weight: 700; letter-spacing: -0.2px;">BetterYandexMusic</div>
-      <button type="button" id="ym-settings-whats-new-btn" class="ym-btn" style="padding: 5px 12px; border-radius: 9999px; border: none; background: rgba(255,255,255,0.08); color: #ffdb4d; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: none; transform: none; transition: background 0.15s ease;">
+      <button type="button" id="ym-settings-whats-new-btn" class="ym-btn ym-settings-whats-new-btn" style="padding: 5px 12px; border-radius: 9999px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: none; transform: none; transition: background 0.15s ease;">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
         Что нового (v1.4.0)
       </button>
     </div>
     
     <!-- Секция Масштаб интерфейса -->
-    <div class="ym-settings-item" style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; min-height: 52px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div class="ym-settings-item" style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; min-height: 52px; box-sizing: border-box;">
       <div style="flex: 1; padding-right: 16px;">
         <div class="ym-settings-item-title" style="font-size: 15px; font-weight: 600; margin-bottom: 3px;">Масштаб интерфейса</div>
         <div class="ym-settings-item-status" style="font-size: 13px; line-height: 17px; margin-bottom: 8px;">
           Увеличение или уменьшение размера элементов приложения (<span style="opacity: 0.8;">Ctrl +, Ctrl -, Ctrl 0 или Ctrl + колесо мыши</span>)
         </div>
         <div style="display: flex; align-items: center; gap: 12px; max-width: 480px; margin-top: 10px;">
-          <button type="button" id="ym-scale-dec-btn" class="ym-btn" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; font-size: 16px; font-weight: bold; display: flex; align-items: center; justify-content: center;">−</button>
-          <input type="range" id="ym-scale-slider" min="0.4" max="2.0" step="0.05" value="${savedScale}" style="flex: 1; accent-color: #fc0; cursor: pointer;">
-          <button type="button" id="ym-scale-inc-btn" class="ym-btn" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; font-size: 16px; font-weight: bold; display: flex; align-items: center; justify-content: center;">+</button>
-          <span id="ym-scale-val-label" style="min-width: 52px; font-size: 14px; font-weight: 700; color: #fc0; text-align: center;">${Math.round(savedScale * 100)}%</span>
-          <button type="button" id="ym-scale-reset-btn" class="ym-btn" style="padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); cursor: pointer; font-size: 12px; font-weight: 600;">100%</button>
+          <button type="button" id="ym-scale-dec-btn" class="ym-btn ym-scale-btn" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; display: flex; align-items: center; justify-content: center;">−</button>
+          <input type="range" id="ym-scale-slider" class="ym-scale-slider" min="0.4" max="2.0" step="0.05" value="${savedScale}" style="flex: 1; cursor: pointer;">
+          <button type="button" id="ym-scale-inc-btn" class="ym-btn ym-scale-btn" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; display: flex; align-items: center; justify-content: center;">+</button>
+          <span id="ym-scale-val-label" class="ym-scale-val-label" style="min-width: 52px; font-size: 14px; font-weight: 700; text-align: center;">${Math.round(savedScale * 100)}%</span>
+          <button type="button" id="ym-scale-reset-btn" class="ym-btn ym-scale-btn" style="padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600;">100%</button>
         </div>
         <div style="display: flex; gap: 6px; margin-top: 10px;">
-          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="0.8" style="padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: #bbb; cursor: pointer; font-size: 11px;">80%</button>
-          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="0.9" style="padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: #bbb; cursor: pointer; font-size: 11px;">90%</button>
-          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="1.0" style="padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: #bbb; cursor: pointer; font-size: 11px;">100%</button>
-          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="1.1" style="padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: #bbb; cursor: pointer; font-size: 11px;">110%</button>
-          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="1.25" style="padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: #bbb; cursor: pointer; font-size: 11px;">125%</button>
+          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="0.8" style="padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11px;">80%</button>
+          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="0.9" style="padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11px;">90%</button>
+          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="1.0" style="padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11px;">100%</button>
+          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="1.1" style="padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11px;">110%</button>
+          <button type="button" class="ym-scale-preset-btn ym-btn" data-scale="1.25" style="padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 11px;">125%</button>
         </div>
       </div>
     </div>
@@ -7845,7 +7950,7 @@ function checkAndInjectSettings() {
           Куда сохранять скачанные треки (для альбомов внутри автоматически создаётся своя подпапка)
         </div>
         <div style="max-width: 540px; margin-top: 8px; display: flex; align-items: center; gap: 8px;">
-          <input type="text" id="ym-download-dir-input" class="ym-input" value="${downloadDir}" placeholder="По умолчанию (Загрузки/BetterYandexMusic)" style="flex: 1; min-width: 0; padding: 7px 12px; font-size: 13px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;" readonly>
+          <input type="text" id="ym-download-dir-input" class="ym-input" value="${downloadDir}" placeholder="По умолчанию (Загрузки/BetterYandexMusic)" style="flex: 1; min-width: 0; padding: 7px 12px; font-size: 13px; border-radius: 8px;" readonly>
           <button type="button" id="ym-download-dir-browse-btn" class="ym-btn-secondary" style="white-space: nowrap; padding: 7px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;">Обзор...</button>
           <button type="button" id="ym-download-dir-open-btn" class="ym-btn-secondary" style="white-space: nowrap; padding: 7px 10px; border-radius: 8px; font-size: 13px; cursor: pointer;" title="Открыть папку в Проводнике">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
@@ -7902,7 +8007,7 @@ function checkAndInjectSettings() {
         <!-- Поля ввода собственных ключей Last.fm -->
         <div id="ym-lastfm-keys-container" style="max-width: 420px; margin-bottom: 12px; display: ${lastfmSessionKey ? 'none' : 'block'};">
           <div class="ym-settings-item-subtext" style="font-size:11px; margin-bottom: 6px;">
-            Создайте приложение на <a href="https://www.last.fm/api/account/create" target="_blank" style="color: #ffdb4d; text-decoration: underline;">last.fm/api/account/create</a> и укажите ключи ниже:
+            Создайте приложение на <a href="https://www.last.fm/api/account/create" target="_blank" class="ym-settings-link">last.fm/api/account/create</a> и укажите ключи ниже:
           </div>
           <div style="display: flex; gap: 8px; margin-bottom: 8px;">
             <input type="text" id="ym-lastfm-apikey" value="${lastfmApiKey}" placeholder="API Key" class="ym-input" style="flex: 1; min-width: 0;">
@@ -7949,36 +8054,150 @@ function checkAndInjectSettings() {
       </div>
     </div>
 
-    </div>
-
     <style>
-      /* Использование CSS-переменных Яндекс Музыки для автоматической адаптации к любой теме (темной, светлой, кастомным) */
-      .ym-settings-section-title {
-        color: var(--yp-color-text-primary, var(--color-text-primary, #ffffff)) !important;
+      /* Изолированные токены для секции настроек BYM:
+         1) При активной теме BYM (data-bym-theme) берутся --bym-* из themes.js.
+         2) В стандартном режиме берутся нативные токены Яндекс Музыки (--ym-controls-color-*),
+            что исключает конфликт с внешними переменными вроде --color-text-primary в браузере
+            и с классом .ym-light-theme при включении темных/черных тем BYM. */
+      #ym-scrobbler-settings-block {
+        --ym-set-text-primary: var(--bym-text-primary, var(--ym-controls-color-primary-text-enabled_variant, #ffffff));
+        --ym-set-text-secondary: var(--bym-text-secondary, var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.6)));
+        --ym-set-text-tertiary: var(--bym-text-tertiary, var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.5)));
+        --ym-set-bg-secondary: var(--bym-bg-secondary, var(--ym-controls-color-secondary-default-enabled, rgba(255, 255, 255, 0.08)));
+        --ym-set-bg-tertiary: var(--bym-bg-tertiary, var(--ym-controls-color-secondary-default-hovered, rgba(255, 255, 255, 0.14)));
+        --ym-set-divider: var(--bym-border-primary, var(--ym-outline-color-primary-disabled, rgba(255, 255, 255, 0.08)));
+        --ym-set-border: var(--bym-border-primary, var(--ym-controls-color-secondary-outline-disabled_stroke, rgba(255, 255, 255, 0.14)));
+        --ym-set-accent: var(--bym-accent, #ffdb4d);
+        --ym-set-accent-text: var(--bym-accent, #ffdb4d);
+        --ym-set-option-bg: var(--bym-option-bg, #202020);
+        --ym-set-option-text: var(--bym-option-text, #ffffff);
+        --ym-set-select-arrow: var(--bym-select-arrow, url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+"));
+        --ym-set-switch-bg: rgba(128, 128, 128, 0.25);
+        color: var(--ym-set-text-primary);
       }
-      .ym-settings-item-title {
-        color: var(--yp-color-text-primary, var(--color-text-primary, #ffffff)) !important;
+
+      /* Системная светлая тема (только когда не выбрана кастомная тема BYM и нет явного темного/черного класса) */
+      @media (prefers-color-scheme: light) {
+        :where(:root:not([data-bym-theme]):not(.ym-dark-theme):not(.ym-black-theme) body:not(.ym-dark-theme):not(.ym-black-theme)) #ym-scrobbler-settings-block {
+          --ym-set-text-primary: var(--ym-controls-color-primary-text-enabled_variant, #1a1a1a);
+          --ym-set-text-secondary: var(--ym-controls-color-primary-text-enabled, rgba(0, 0, 0, 0.6));
+          --ym-set-text-tertiary: var(--ym-controls-color-primary-text-enabled, rgba(0, 0, 0, 0.5));
+          --ym-set-bg-secondary: var(--ym-controls-color-secondary-default-enabled, rgba(0, 0, 0, 0.05));
+          --ym-set-bg-tertiary: var(--ym-controls-color-secondary-default-hovered, rgba(0, 0, 0, 0.1));
+          --ym-set-divider: var(--ym-outline-color-primary-disabled, rgba(0, 0, 0, 0.08));
+          --ym-set-border: var(--ym-controls-color-secondary-outline-disabled_stroke, rgba(0, 0, 0, 0.15));
+          --ym-set-accent-text: #9a6700;
+          --ym-set-option-bg: #ffffff;
+          --ym-set-option-text: #1a1a1a;
+          --ym-set-select-arrow: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
+          --ym-set-switch-bg: rgba(0, 0, 0, 0.15);
+        }
       }
-      .ym-settings-item-status {
-        color: var(--yp-color-text-secondary, rgba(255, 255, 255, 0.45)) !important;
+
+      /* Нативная светлая тема Яндекс Музыки (только когда не активна кастомная тема BYM) */
+      :root:not([data-bym-theme]) .ym-light-theme #ym-scrobbler-settings-block,
+      html.ym-light-theme:not([data-bym-theme]) #ym-scrobbler-settings-block {
+        --ym-set-text-primary: var(--ym-controls-color-primary-text-enabled_variant, #1a1a1a);
+        --ym-set-text-secondary: var(--ym-controls-color-primary-text-enabled, rgba(0, 0, 0, 0.6));
+        --ym-set-text-tertiary: var(--ym-controls-color-primary-text-enabled, rgba(0, 0, 0, 0.5));
+        --ym-set-bg-secondary: var(--ym-controls-color-secondary-default-enabled, rgba(0, 0, 0, 0.05));
+        --ym-set-bg-tertiary: var(--ym-controls-color-secondary-default-hovered, rgba(0, 0, 0, 0.1));
+        --ym-set-divider: var(--ym-outline-color-primary-disabled, rgba(0, 0, 0, 0.08));
+        --ym-set-border: var(--ym-controls-color-secondary-outline-disabled_stroke, rgba(0, 0, 0, 0.15));
+        --ym-set-accent-text: #9a6700;
+        --ym-set-option-bg: #ffffff;
+        --ym-set-option-text: #1a1a1a;
+        --ym-set-select-arrow: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
+        --ym-set-switch-bg: rgba(0, 0, 0, 0.15);
       }
-      .ym-settings-strong {
-        color: var(--yp-color-text-primary, var(--color-text-primary, #ffffff)) !important;
+
+      /* Нативная темная или черная тема Яндекс Музыки (перекрывает системный prefers-color-scheme: light) */
+      :root:not([data-bym-theme]) .ym-dark-theme #ym-scrobbler-settings-block,
+      :root:not([data-bym-theme]) .ym-black-theme #ym-scrobbler-settings-block,
+      html.ym-dark-theme:not([data-bym-theme]) #ym-scrobbler-settings-block,
+      html.ym-black-theme:not([data-bym-theme]) #ym-scrobbler-settings-block {
+        --ym-set-text-primary: var(--ym-controls-color-primary-text-enabled_variant, #ffffff);
+        --ym-set-text-secondary: var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.6));
+        --ym-set-text-tertiary: var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.5));
+        --ym-set-bg-secondary: var(--ym-controls-color-secondary-default-enabled, rgba(255, 255, 255, 0.08));
+        --ym-set-bg-tertiary: var(--ym-controls-color-secondary-default-hovered, rgba(255, 255, 255, 0.14));
+        --ym-set-divider: var(--ym-outline-color-primary-disabled, rgba(255, 255, 255, 0.08));
+        --ym-set-border: var(--ym-controls-color-secondary-outline-disabled_stroke, rgba(255, 255, 255, 0.14));
+        --ym-set-accent-text: #ffdb4d;
+        --ym-set-option-bg: #202020;
+        --ym-set-option-text: #ffffff;
+        --ym-set-select-arrow: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
+        --ym-set-switch-bg: rgba(128, 128, 128, 0.25);
+      }
+
+      #ym-scrobbler-settings-block .ym-settings-section-title {
+        color: var(--ym-set-text-primary) !important;
+      }
+      #ym-scrobbler-settings-block .ym-settings-item-title {
+        color: var(--ym-set-text-primary) !important;
+      }
+      #ym-scrobbler-settings-block .ym-settings-item-status {
+        color: var(--ym-set-text-secondary) !important;
+      }
+      #ym-scrobbler-settings-block .ym-settings-item-status span {
+        color: inherit !important;
+      }
+      #ym-scrobbler-settings-block .ym-settings-strong {
+        color: var(--ym-set-text-primary) !important;
         font-weight: 600;
       }
-      .ym-settings-item-subtext {
-        color: var(--yp-color-text-tertiary, rgba(255, 255, 255, 0.4)) !important;
+      #ym-scrobbler-settings-block .ym-settings-item-subtext {
+        color: var(--ym-set-text-tertiary) !important;
       }
-      .ym-settings-item {
-        border-bottom: 1px solid var(--yp-color-border-primary, rgba(255, 255, 255, 0.06)) !important;
+      #ym-scrobbler-settings-block .ym-settings-link {
+        color: var(--ym-set-accent-text) !important;
+        text-decoration: underline;
       }
-      .ym-settings-divider {
-        background: var(--yp-color-border-primary, rgba(255, 255, 255, 0.06)) !important;
+      #ym-scrobbler-settings-block .ym-settings-whats-new-btn {
+        background: var(--ym-set-bg-secondary) !important;
+        color: var(--ym-set-accent-text) !important;
+      }
+      #ym-scrobbler-settings-block .ym-settings-whats-new-btn:hover {
+        background: var(--ym-set-bg-tertiary) !important;
+      }
+      #ym-scrobbler-settings-block .ym-settings-whats-new-btn svg {
+        color: inherit !important;
+        stroke: currentColor !important;
+      }
+      #ym-scrobbler-settings-block .ym-scale-btn {
+        background: var(--ym-set-bg-secondary) !important;
+        border: 1px solid var(--ym-set-border) !important;
+        color: var(--ym-set-text-primary) !important;
+      }
+      #ym-scrobbler-settings-block .ym-scale-btn:hover {
+        background: var(--ym-set-bg-tertiary) !important;
+      }
+      #ym-scrobbler-settings-block .ym-scale-slider {
+        accent-color: var(--ym-set-accent);
+      }
+      #ym-scrobbler-settings-block .ym-scale-val-label {
+        color: var(--ym-set-accent-text) !important;
+      }
+      #ym-scrobbler-settings-block .ym-scale-preset-btn {
+        background: var(--ym-set-bg-secondary) !important;
+        border: 1px solid var(--ym-set-border) !important;
+        color: var(--ym-set-text-secondary) !important;
+      }
+      #ym-scrobbler-settings-block .ym-scale-preset-btn:hover {
+        background: var(--ym-set-bg-tertiary) !important;
+        color: var(--ym-set-text-primary) !important;
+      }
+      #ym-scrobbler-settings-block .ym-settings-item {
+        border-bottom: 1px solid var(--ym-set-divider) !important;
+      }
+      #ym-scrobbler-settings-block .ym-settings-divider {
+        background: var(--ym-set-divider) !important;
       }
 
       /* Кнопки в стиле Яндекс Музыки */
-      .ym-btn-primary {
-        background: var(--yp-color-brand, #ffdb4d) !important;
+      #ym-scrobbler-settings-block .ym-btn-primary {
+        background: var(--ym-set-accent) !important;
         color: #000000 !important;
         border: none;
         padding: 6px 16px;
@@ -7989,17 +8208,17 @@ function checkAndInjectSettings() {
         transition: transform 0.1s, opacity 0.15s;
         font-family: inherit;
       }
-      .ym-btn-primary:hover {
+      #ym-scrobbler-settings-block .ym-btn-primary:hover {
         opacity: 0.9;
       }
-      .ym-btn-primary:active {
+      #ym-scrobbler-settings-block .ym-btn-primary:active {
         transform: scale(0.97);
       }
       
-      .ym-btn-secondary {
-        background: var(--yp-color-bg-secondary, rgba(255, 255, 255, 0.08)) !important;
-        color: var(--yp-color-text-primary, var(--color-text-primary, #ffffff)) !important;
-        border: 1px solid var(--yp-color-border-primary, rgba(255, 255, 255, 0.12)) !important;
+      #ym-scrobbler-settings-block .ym-btn-secondary {
+        background: var(--ym-set-bg-secondary) !important;
+        color: var(--ym-set-text-primary) !important;
+        border: 1px solid var(--ym-set-border) !important;
         padding: 6px 16px;
         border-radius: 20px;
         font-weight: 600;
@@ -8008,18 +8227,18 @@ function checkAndInjectSettings() {
         transition: transform 0.1s, background 0.15s;
         font-family: inherit;
       }
-      .ym-btn-secondary:hover {
-        background: var(--yp-color-bg-tertiary, rgba(255, 255, 255, 0.14)) !important;
+      #ym-scrobbler-settings-block .ym-btn-secondary:hover {
+        background: var(--ym-set-bg-tertiary) !important;
       }
-      .ym-btn-secondary:active {
+      #ym-scrobbler-settings-block .ym-btn-secondary:active {
         transform: scale(0.97);
       }
 
       /* Инпуты */
-      .ym-input {
-        background: var(--yp-color-bg-secondary, rgba(255, 255, 255, 0.06)) !important;
-        border: 1px solid var(--yp-color-border-primary, rgba(255, 255, 255, 0.12)) !important;
-        color: var(--yp-color-text-primary, var(--color-text-primary, #ffffff)) !important;
+      #ym-scrobbler-settings-block .ym-input {
+        background: var(--ym-set-bg-secondary) !important;
+        border: 1px solid var(--ym-set-border) !important;
+        color: var(--ym-set-text-primary) !important;
         padding: 7px 14px;
         border-radius: 20px;
         font-size: 13px;
@@ -8029,35 +8248,35 @@ function checkAndInjectSettings() {
         box-sizing: border-box;
         width: 100%;
       }
-      .ym-input:focus {
-        border-color: var(--yp-color-brand, #ffdb4d) !important;
-        background: var(--yp-color-bg-tertiary, rgba(255, 255, 255, 0.09)) !important;
+      #ym-scrobbler-settings-block .ym-input:focus {
+        border-color: var(--ym-set-accent) !important;
+        background: var(--ym-set-bg-tertiary) !important;
       }
-      .ym-input::placeholder {
-        color: var(--yp-color-text-tertiary, rgba(255, 255, 255, 0.3)) !important;
+      #ym-scrobbler-settings-block .ym-input::placeholder {
+        color: var(--ym-set-text-tertiary) !important;
       }
 
       /* Свичи (Тумблеры) в стиле Яндекс Музыки (Желтые при включении) */
-      .ym-switch {
+      #ym-scrobbler-settings-block .ym-switch {
         position: relative;
         display: inline-block;
         width: 38px;
         height: 20px;
       }
-      .ym-switch input {
+      #ym-scrobbler-settings-block .ym-switch input {
         opacity: 0;
         width: 0;
         height: 0;
       }
-      .ym-slider {
+      #ym-scrobbler-settings-block .ym-slider {
         position: absolute;
         cursor: pointer;
         top: 0; left: 0; right: 0; bottom: 0;
-        background-color: rgba(128, 128, 128, 0.25) !important;
+        background-color: var(--ym-set-switch-bg) !important;
         transition: background-color 0.2s;
         border-radius: 20px;
       }
-      .ym-slider:before {
+      #ym-scrobbler-settings-block .ym-slider:before {
         position: absolute;
         content: "";
         height: 14px;
@@ -8068,20 +8287,20 @@ function checkAndInjectSettings() {
         transition: transform 0.2s, background-color 0.2s;
         border-radius: 50%;
       }
-      .ym-switch input:checked + .ym-slider {
-        background-color: var(--yp-color-brand, #ffdb4d) !important;
+      #ym-scrobbler-settings-block .ym-switch input:checked + .ym-slider {
+        background-color: var(--ym-set-accent) !important;
       }
-      .ym-switch input:checked + .ym-slider:before {
+      #ym-scrobbler-settings-block .ym-switch input:checked + .ym-slider:before {
         transform: translateX(18px);
         background-color: #000000;
       }
 
       /* Селект */
-      .ym-select {
-        background-color: var(--yp-color-bg-secondary, rgba(255, 255, 255, 0.06)) !important;
-        border: 1px solid var(--yp-color-border-primary, rgba(255, 255, 255, 0.12)) !important;
-        color: var(--yp-color-text-primary, var(--color-text-primary, #ffffff)) !important;
-        padding: 7px 14px;
+      #ym-scrobbler-settings-block .ym-select {
+        background-color: var(--ym-set-bg-secondary) !important;
+        border: 1px solid var(--ym-set-border) !important;
+        color: var(--ym-set-text-primary) !important;
+        padding: 7px 36px 7px 14px;
         border-radius: 8px;
         font-size: 13px;
         outline: none;
@@ -8092,78 +8311,18 @@ function checkAndInjectSettings() {
         cursor: pointer;
         appearance: none;
         -webkit-appearance: none;
-        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
+        background-image: var(--ym-set-select-arrow);
         background-repeat: no-repeat;
         background-position: right 14px center;
         background-size: 16px;
       }
-      .ym-select:focus {
-        border-color: var(--yp-color-brand, #ffdb4d) !important;
-        background-color: var(--yp-color-bg-tertiary, rgba(255, 255, 255, 0.09)) !important;
+      #ym-scrobbler-settings-block .ym-select:focus {
+        border-color: var(--ym-set-accent) !important;
+        background-color: var(--ym-set-bg-tertiary) !important;
       }
-      .ym-select option {
-        background: #202020;
-        color: #fff;
-      }
-
-      /* Светлая тема Яндекс Музыки (класс .ym-light-theme, как в themes.js) */
-      .ym-light-theme .ym-settings-section-title {
-        color: #000000 !important;
-      }
-      .ym-light-theme .ym-settings-item-title {
-        color: #000000 !important;
-      }
-      .ym-light-theme .ym-settings-item-status {
-        color: rgba(0, 0, 0, 0.6) !important;
-      }
-      .ym-light-theme .ym-settings-strong {
-        color: #000000 !important;
-      }
-      .ym-light-theme .ym-settings-item-subtext {
-        color: rgba(0, 0, 0, 0.5) !important;
-      }
-      .ym-light-theme .ym-settings-item {
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
-      }
-      .ym-light-theme .ym-settings-divider {
-        background: rgba(0, 0, 0, 0.08) !important;
-      }
-      .ym-light-theme .ym-btn-secondary {
-        background: rgba(0, 0, 0, 0.04) !important;
-        color: #000000 !important;
-        border: 1px solid rgba(0, 0, 0, 0.15) !important;
-      }
-      .ym-light-theme .ym-btn-secondary:hover {
-        background: rgba(0, 0, 0, 0.09) !important;
-      }
-      .ym-light-theme .ym-input {
-        background: rgba(0, 0, 0, 0.04) !important;
-        border: 1px solid rgba(0, 0, 0, 0.15) !important;
-        color: #000000 !important;
-      }
-      .ym-light-theme .ym-input:focus {
-        border-color: rgba(0, 0, 0, 0.4) !important;
-        background: rgba(0, 0, 0, 0.07) !important;
-      }
-      .ym-light-theme .ym-input::placeholder {
-        color: rgba(0, 0, 0, 0.4) !important;
-      }
-      .ym-light-theme .ym-select {
-        background-color: rgba(0, 0, 0, 0.04) !important;
-        border: 1px solid rgba(0, 0, 0, 0.15) !important;
-        color: #000000 !important;
-        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
-      }
-      .ym-light-theme .ym-select:focus {
-        border-color: rgba(0, 0, 0, 0.4) !important;
-        background-color: rgba(0, 0, 0, 0.07) !important;
-      }
-      .ym-light-theme .ym-select option {
-        background: #ffffff;
-        color: #000000;
-      }
-      .ym-light-theme .ym-slider {
-        background-color: rgba(0, 0, 0, 0.15) !important;
+      #ym-scrobbler-settings-block .ym-select option {
+        background: var(--ym-set-option-bg);
+        color: var(--ym-set-option-text);
       }
     </style>
   `;
