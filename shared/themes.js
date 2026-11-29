@@ -62,7 +62,7 @@ const THEME_CSS = {
       background: #000000 !important;
     }
     [class*="CommonLayout_root"], [class*="DefaultLayout_root"],
-    [class*="Content_root"], [class*="Content_main"], [class*="VibePage_root"] {
+    [class^="Content_root"], [class*=" Content_root"], [class^="Content_main"], [class*=" Content_main"], [class*="VibePage_root"] {
       --vibe-gradient-stop-0: #000000 !important;
       --vibe-gradient-stop-1: #000000 !important;
       --vibe-gradient-stop-2: #000000 !important;
@@ -162,7 +162,7 @@ const THEME_CSS = {
       background: #0f081d !important;
     }
     [class*="CommonLayout_root"], [class*="DefaultLayout_root"],
-    [class*="Content_root"], [class*="Content_main"], [class*="VibePage_root"] {
+    [class^="Content_root"], [class*=" Content_root"], [class^="Content_main"], [class*=" Content_main"], [class*="VibePage_root"] {
       --vibe-gradient-stop-0: #0f081d !important;
       --vibe-gradient-stop-1: #0f081d !important;
       --vibe-gradient-stop-2: #0f081d !important;
@@ -254,7 +254,7 @@ const THEME_CSS = {
       background: #2e3440 !important;
     }
     [class*="CommonLayout_root"], [class*="DefaultLayout_root"],
-    [class*="Content_root"], [class*="Content_main"], [class*="VibePage_root"] {
+    [class^="Content_root"], [class*=" Content_root"], [class^="Content_main"], [class*=" Content_main"], [class*="VibePage_root"] {
       --vibe-gradient-stop-0: #2e3440 !important;
       --vibe-gradient-stop-1: #2e3440 !important;
       --vibe-gradient-stop-2: #2e3440 !important;
@@ -346,7 +346,7 @@ const THEME_CSS = {
       color: #4a3b3c !important;
     }
     [class*="CommonLayout_root"], [class*="DefaultLayout_root"],
-    [class*="Content_root"], [class*="Content_main"], [class*="VibePage_root"] {
+    [class^="Content_root"], [class*=" Content_root"], [class^="Content_main"], [class*=" Content_main"], [class*="VibePage_root"] {
       --vibe-gradient-stop-0: #fff0f5 !important;
       --vibe-gradient-stop-1: #fff0f5 !important;
       --vibe-gradient-stop-2: #fff0f5 !important;
@@ -479,7 +479,7 @@ function generateCustomThemeCSS(colors) {
       border-color: ${borderCol} !important;
     }
     [class*="CommonLayout_root"], [class*="DefaultLayout_root"],
-    [class*="Content_root"], [class*="Content_main"], [class*="VibePage_root"] {
+    [class^="Content_root"], [class*=" Content_root"], [class^="Content_main"], [class*=" Content_main"], [class*="VibePage_root"] {
       --vibe-gradient-stop-0: ${bg} !important;
       --vibe-gradient-stop-1: ${bg} !important;
       --vibe-gradient-stop-2: ${bg} !important;
@@ -559,7 +559,9 @@ function applyThemeCSS(themeName, customColors) {
   }
 
   cssText += `
-    [class*="VibePlayerBar_root"] {
+    [class*="VibePlayerBar_root"],
+    [class*="VibePlayerbarTimecodeContent_root"],
+    [data-test-id="VIBE_PLAYERBAR_TIMECODE_SLIDER"] {
       background-color: revert !important;
       background: revert !important;
       border-color: revert !important;

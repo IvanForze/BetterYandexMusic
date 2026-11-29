@@ -2,54 +2,46 @@
     .ym-vibe-popover {
       position: fixed;
       z-index: 999999;
-      width: 380px;
-      max-height: 500px;
+      width: 360px;
+      max-height: 460px;
       display: flex;
       flex-direction: column;
-      background: rgba(20, 20, 24, 0.92);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
-      color: #ffffff;
+      background: var(--ym-background-color-primary-enabled-popover, #1a1a1a);
+      border: 1px solid var(--ym-outline-color-primary-disabled, rgba(255, 255, 255, 0.08));
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      color: var(--ym-controls-color-primary-text-enabled_variant, #e6e6e6);
       font-family: "YS Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       box-sizing: border-box;
       overflow: hidden;
-      animation: ymVibePopoverIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      transform-origin: top center;
+      animation: ymVibePopoverIn 0.12s ease-out forwards;
     }
     .ym-vibe-popover.closing {
-      animation: ymVibePopoverOut 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
+      animation: ymVibePopoverOut 0.1s ease-in forwards;
     }
     @keyframes ymVibePopoverIn {
       from {
         opacity: 0;
-        transform: scale(0.95) translateY(-6px);
       }
       to {
         opacity: 1;
-        transform: scale(1) translateY(0);
       }
     }
     @keyframes ymVibePopoverOut {
       from {
         opacity: 1;
-        transform: scale(1) translateY(0);
       }
       to {
         opacity: 0;
-        transform: scale(0.95) translateY(-6px);
       }
     }
 
     /* Popover Header */
     .ym-vibe-popover-header {
-      padding: 16px 18px 10px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 14px 8px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .ym-vibe-popover-title-row {
       display: flex;
@@ -57,82 +49,85 @@
       justify-content: space-between;
     }
     .ym-vibe-popover-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-      font-family: "YSMusic Headline", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ym-controls-color-primary-text-enabled_variant, #e6e6e6);
+      font-family: inherit;
       display: flex;
       align-items: center;
       gap: 8px;
     }
     .ym-vibe-popover-close-btn {
-      background: none;
+      background: transparent;
       border: none;
-      color: rgba(255, 255, 255, 0.4);
-      font-size: 15px;
+      color: var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.5));
+      font-size: 14px;
       cursor: pointer;
-      padding: 4px;
-      border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: color 0.12s ease, background-color 0.12s ease;
       line-height: 1;
+      padding: 0;
     }
     .ym-vibe-popover-close-btn:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.1);
+      color: var(--ym-controls-color-primary-text-enabled_variant, #ffffff);
+      background-color: var(--ym-controls-color-secondary-default-enabled, rgba(255, 255, 255, 0.08));
     }
 
     /* Categories Bar */
     .ym-vibe-categories-bar {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       overflow-y: hidden;
-      padding: 4px 2px 6px 2px;
+      padding: 2px 0 4px 0;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      cursor: grab;
       user-select: none;
     }
     .ym-vibe-categories-bar::-webkit-scrollbar {
       display: none;
     }
     .ym-vibe-cat-chip {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--ym-controls-color-secondary-default-enabled, rgba(255, 255, 255, 0.08));
+      border: none;
       border-radius: 9999px;
-      padding: 4px 11px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.7);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 16px;
+      color: var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.65));
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: background-color 0.12s ease, color 0.12s ease;
       font-family: inherit;
     }
     .ym-vibe-cat-chip:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+      background: var(--ym-controls-color-secondary-default-hovered, rgba(255, 255, 255, 0.14));
+      color: var(--ym-controls-color-primary-text-enabled_variant, #ffffff);
     }
     .ym-vibe-cat-chip.active {
-      background: #ffdb4d;
-      border-color: #ffdb4d;
-      color: #000000;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(255, 219, 77, 0.3);
+      background: var(--ym-controls-color-primary-text-enabled_variant, #e6e6e6);
+      color: var(--ym-background-color-primary-enabled-popover, #121212);
+      font-weight: 600;
     }
 
     /* List Container */
     .ym-vibe-popover-list {
       flex: 1;
       overflow-y: auto;
-      max-height: 330px;
-      padding: 8px 10px 12px 14px;
+      max-height: 340px;
+      padding: 4px 8px 10px 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
     }
     .ym-vibe-popover-list::-webkit-scrollbar {
       width: 5px;
@@ -141,34 +136,34 @@
       background: transparent;
     }
     .ym-vibe-popover-list::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(128, 128, 128, 0.3);
       border-radius: 9999px;
     }
     .ym-vibe-popover-list::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 219, 77, 0.6);
+      background: rgba(128, 128, 128, 0.5);
     }
 
-    /* Item Card */
+    /* Item Row */
     .ym-vibe-item-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 12px;
+      padding: 8px;
+      border-radius: 10px;
       cursor: pointer;
       background: transparent;
-      border: 1px solid transparent;
-      transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
+      border: none;
+      transition: background-color 0.12s ease;
       position: relative;
     }
     .ym-vibe-item-card:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.1);
-      transform: translateX(2px);
+      background-color: var(--ym-surface-color-primary-enabled-list, rgba(255, 255, 255, 0.08));
+    }
+    .ym-vibe-item-card:active {
+      background-color: var(--ym-controls-color-secondary-default-hovered, rgba(255, 255, 255, 0.12));
     }
     .ym-vibe-item-card:hover .ym-vibe-item-play-btn {
-      opacity: 1;
-      transform: scale(1);
+      opacity: 0.75;
     }
     .ym-vibe-item-left {
       display: flex;
@@ -180,16 +175,15 @@
     .ym-vibe-item-cover {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
+      border-radius: 8px;
       object-fit: cover;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--ym-controls-color-secondary-default-enabled, rgba(255, 255, 255, 0.06));
     }
     .ym-vibe-item-cover-placeholder {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
+      border-radius: 8px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -202,44 +196,43 @@
       gap: 2px;
     }
     .ym-vibe-item-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 18px;
+      color: var(--ym-controls-color-primary-text-enabled_variant, #e6e6e6);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .ym-vibe-item-desc {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.45);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.5));
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .ym-vibe-item-play-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #ffdb4d;
-      color: #000000;
+      width: 24px;
+      height: 24px;
+      background: transparent;
+      color: var(--ym-controls-color-primary-text-enabled_variant, #e6e6e6);
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transform: scale(0.85);
-      transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
+      transition: opacity 0.12s ease;
       flex-shrink: 0;
       margin-left: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
     .ym-vibe-item-play-btn svg {
-      margin-left: 2px;
+      margin-left: 1px;
     }
 
     .ym-vibe-empty {
-      padding: 30px 16px;
+      padding: 28px 16px;
       text-align: center;
-      color: rgba(255, 255, 255, 0.45);
+      color: var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.5));
       font-size: 13px;
       line-height: 1.5;
     }

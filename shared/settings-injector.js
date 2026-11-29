@@ -297,7 +297,7 @@ function checkAndInjectSettings() {
       </div>
       <div style="padding-top: 2px;">
         <label class="ym-switch">
-          <input type="checkbox" id="ym-lastfm-toggle" ${lastfmEnabled ? 'checked' : ''}>
+          <input type="checkbox" role="switch" id="ym-lastfm-toggle" ${lastfmEnabled ? 'checked' : ''}>
           <span class="ym-slider"></span>
         </label>
       </div>
@@ -320,7 +320,7 @@ function checkAndInjectSettings() {
       </div>
       <div style="padding-top: 2px;">
         <label class="ym-switch">
-          <input type="checkbox" id="ym-listenbrainz-toggle" ${listenbrainzEnabled ? 'checked' : ''}>
+          <input type="checkbox" role="switch" id="ym-listenbrainz-toggle" ${listenbrainzEnabled ? 'checked' : ''}>
           <span class="ym-slider"></span>
         </label>
       </div>
@@ -528,43 +528,75 @@ function checkAndInjectSettings() {
         color: var(--ym-set-text-tertiary) !important;
       }
 
-      /* Свичи (Тумблеры) в стиле Яндекс Музыки (Желтые при включении) */
+      /* Свичи (Тумблеры) 1-в-1 как нативный switch Яндекс Музыки */
       #ym-scrobbler-settings-block .ym-switch {
         position: relative;
         display: inline-block;
-        width: 38px;
-        height: 20px;
+        width: 2rem;
+        height: 1.25rem;
+        flex-shrink: 0;
       }
       #ym-scrobbler-settings-block .ym-switch input {
+        position: absolute;
         opacity: 0;
         width: 0;
         height: 0;
+        margin: 0;
       }
       #ym-scrobbler-settings-block .ym-slider {
         position: absolute;
+        inset: 0;
         cursor: pointer;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background-color: var(--ym-set-switch-bg) !important;
-        transition: background-color 0.2s;
-        border-radius: 20px;
+        border: none;
+        padding: 0;
+        overflow: hidden;
+        border-radius: var(--ym-radius-size-xxxl, 6.25rem);
+        background-color: var(--ym-controls-color-secondary-default-enabled, hsla(0, 0%, 100%, 0.08)) !important;
+        backdrop-filter: saturate(180%) blur(0.9375rem);
+        -webkit-backdrop-filter: saturate(180%) blur(0.9375rem);
+        transition: background-color var(--ym-duration-transition, 0.3s);
+      }
+      #ym-scrobbler-settings-block .ym-switch:hover .ym-slider {
+        background-color: var(--ym-controls-color-secondary-default-hovered, hsla(0, 0%, 100%, 0.12)) !important;
+      }
+      #ym-scrobbler-settings-block .ym-switch input:focus-visible + .ym-slider {
+        background-color: var(--ym-controls-color-secondary-default-hovered, hsla(0, 0%, 100%, 0.12)) !important;
+        box-shadow: 0 0 0 0.125rem var(--ym-controls-color-secondary-default-focused_stroke, hsla(0, 0%, 100%, 0.5));
       }
       #ym-scrobbler-settings-block .ym-slider:before {
         position: absolute;
         content: "";
-        height: 14px;
-        width: 14px;
-        left: 3px;
-        bottom: 3px;
-        background-color: #ffffff;
-        transition: transform 0.2s, background-color 0.2s;
-        border-radius: 50%;
+        width: 1rem;
+        height: 1rem;
+        top: 0.125rem;
+        left: 0.125rem;
+        border-radius: var(--ym-radius-size-round, 50%);
+        background-color: var(--ym-controls-color-secondary-on_default-enabled_variant, hsla(0, 0%, 100%, 0.5));
+        transition: transform var(--ym-duration-transition, 0.3s), background-color var(--ym-duration-transition, 0.3s);
+      }
+      #ym-scrobbler-settings-block .ym-switch:hover input:not(:checked) + .ym-slider:before,
+      #ym-scrobbler-settings-block .ym-switch input:not(:checked):focus-visible + .ym-slider:before {
+        background-color: var(--ym-controls-color-secondary-on_default-hovered, #e6e6e6);
       }
       #ym-scrobbler-settings-block .ym-switch input:checked + .ym-slider {
-        background-color: var(--ym-set-accent) !important;
+        background-color: var(--ym-controls-color-primary-default-enabled, #ff0) !important;
+      }
+      #ym-scrobbler-settings-block .ym-switch:hover input:checked + .ym-slider {
+        background-color: var(--ym-controls-color-primary-default-hovered, #dada0b) !important;
+      }
+      #ym-scrobbler-settings-block .ym-switch input:checked:focus-visible + .ym-slider {
+        background-color: var(--ym-controls-color-primary-default-hovered, #dada0b) !important;
+        box-shadow: 0 0 0 0.125rem var(--ym-controls-color-primary-default-focused_stroke, rgba(255, 255, 0, 0.5));
       }
       #ym-scrobbler-settings-block .ym-switch input:checked + .ym-slider:before {
-        transform: translateX(18px);
-        background-color: #000000;
+        transform: translateX(var(--ym-spacer-size-m, 0.75rem));
+        background-color: var(--ym-controls-color-primary-on_default-enabled, #000000);
+      }
+      @media screen and (prefers-reduced-motion: reduce) {
+        #ym-scrobbler-settings-block .ym-slider,
+        #ym-scrobbler-settings-block .ym-slider:before {
+          transition: none;
+        }
       }
 
       /* Селект */

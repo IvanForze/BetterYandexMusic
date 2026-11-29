@@ -5,7 +5,9 @@
   // 4. Activate / Play a Vibe Item safely via Swiper navigation and fresh active slide
   function activateVibeItem(item) {
     if (!item) return;
-    closePopover();
+    if (typeof closeVibePopover === 'function') {
+      closeVibePopover();
+    }
 
     const swiper = getSwiperInstance();
     if (swiper && typeof swiper.slideToLoop === 'function') {

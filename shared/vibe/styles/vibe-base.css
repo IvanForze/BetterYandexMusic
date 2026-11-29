@@ -208,7 +208,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: none !important;
-      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+      transition: background-color 0.15s ease;
       user-select: none;
       z-index: 10;
     }
@@ -217,8 +217,7 @@
       border: none !important;
       color: #ffffff !important;
       box-shadow: none !important;
-      transform: translateY(-1px);
     }
     .ym-vibe-settings-trigger-btn:active {
-      transform: translateY(0) scale(0.98);
+      background: rgba(255, 255, 255, 0.18);
     }

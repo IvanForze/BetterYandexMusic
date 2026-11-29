@@ -1622,14 +1622,14 @@ function injectStyles() {
       justify-content: center !important;
       background: transparent !important;
       border: none !important;
-      color: rgba(255, 255, 255, 0.55) !important;
+      color: var(--bym-text-secondary, var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.55))) !important;
       width: 32px !important;
       height: 32px !important;
       padding: 0 !important;
       margin: 0 4px !important;
       border-radius: 50% !important;
       cursor: pointer !important;
-      opacity: 0.75 !important;
+      opacity: 0.85 !important;
       transition: opacity 0.15s ease, color 0.15s ease !important;
       outline: none !important;
       vertical-align: middle !important;
@@ -1640,15 +1640,17 @@ function injectStyles() {
       width: 17px !important;
       height: 17px !important;
       display: block !important;
+      color: inherit !important;
+      stroke: currentColor !important;
     }
     /* Hover and active states */
     [class*="CommonTrack_root"]:hover .ym-track-row-download-btn,
     [class*="HorizontalCardContainer_root"]:hover .ym-track-row-download-btn,
     .ym-track-row-download-btn.ym-row-dl-active {
-      opacity: 0.9 !important;
+      opacity: 1 !important;
     }
     .ym-track-row-download-btn:hover {
-      color: #ffffff !important;
+      color: var(--bym-text-primary, var(--ym-controls-color-primary-text-enabled_variant, #ffffff)) !important;
       opacity: 1 !important;
       transform: none !important;
     }
@@ -1656,15 +1658,19 @@ function injectStyles() {
       transform: none !important;
     }
     .ym-track-row-download-btn.ym-row-dl-loading {
-      color: #ffdb4d !important;
+      color: var(--bym-accent, #ffdb4d) !important;
       opacity: 1 !important;
       pointer-events: none !important;
       transform: none !important;
     }
     .ym-track-row-download-btn.ym-row-dl-success {
-      color: #ffdb4d !important;
+      color: var(--bym-accent, #ffdb4d) !important;
       opacity: 1 !important;
       transform: none !important;
+    }
+    :root:not([data-bym-theme]) .ym-light-theme .ym-track-row-download-btn.ym-row-dl-loading,
+    :root:not([data-bym-theme]) .ym-light-theme .ym-track-row-download-btn.ym-row-dl-success {
+      color: #c48f00 !important;
     }
     .ym-track-row-download-btn.ym-row-dl-error {
       color: #ff4d4d !important;

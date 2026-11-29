@@ -136,7 +136,7 @@
   function positionVibePopover(popover, anchorBtn) {
     if (!popover || !anchorBtn) return;
     const rect = anchorBtn.getBoundingClientRect();
-    const popoverWidth = 380;
+    const popoverWidth = 360;
     const padding = 16;
 
     let top = rect.bottom + 10;
@@ -224,7 +224,7 @@
     const popover = document.getElementById('ym-vibe-popover');
     if (popover) {
       popover.classList.add('closing');
-      setTimeout(() => popover.remove(), 160);
+      setTimeout(() => popover.remove(), 110);
     }
     document.removeEventListener('click', onVibeDocClickClose);
     document.removeEventListener('keydown', onVibeEscClose);

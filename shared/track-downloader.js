@@ -1574,7 +1574,7 @@ function injectTrackRowDownloadButtons() {
         const res = await downloadTrack(meta);
         btn.classList.remove('ym-row-dl-loading');
         btn.classList.add('ym-row-dl-success');
-        btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffdb4d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
         showDownloadToast(`Сохранено: ${res.fileName || (meta.artist + ' - ' + meta.title)}`, 'success');
         setTimeout(() => {
           btn.classList.remove('ym-row-dl-success');
