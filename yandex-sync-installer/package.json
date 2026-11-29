@@ -1,6 +1,6 @@
 {
   "name": "better-yandex-music-installer",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Installer and patcher for BetterYandexMusic sync",
   "main": "main.js",
   "scripts": {

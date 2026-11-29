@@ -966,7 +966,7 @@ function checkAndInjectSettings() {
       <div class="ym-settings-section-title" style="font-size: 17px; font-weight: 700; letter-spacing: -0.2px;">BetterYandexMusic</div>
       <button type="button" id="ym-settings-whats-new-btn" class="ym-btn ym-settings-whats-new-btn" style="padding: 5px 12px; border-radius: 9999px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: none; transform: none; transition: background 0.15s ease;">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-        Что нового (v1.4.0)
+        Что нового (v1.4.1)
       </button>
     </div>
     
@@ -9433,13 +9433,24 @@ if (document.readyState === 'loading') {
 // ==========================================
 
 (function() {
-  const BYM_VERSION = '1.4.0';
+  const BYM_VERSION = '1.4.1';
   const GITHUB_REPO = 'IvanForze/BetterYandexMusic';
   const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 часов между фоновыми запросами
 
   let updateInfo = null; // { hasUpdate, latestVersion, htmlUrl, name, body, publishedAt }
 
   const BYM_RELEASES = [
+    {
+      version: '1.4.1',
+      date: '29 ноября 2026 г.',
+      changes: [
+        'Исправлен чёрный текст на тёмном и чёрном фоне на странице настроек в браузерной версии (включая OLED Black поверх светлой темы Яндекс Музыки).',
+        'Восстановлено переключение режимов «Моей волны» в меню «Настройка волны» и обновлено оформление меню в более нативном стиле без лишних анимаций при наведении.',
+        'Исправлена видимость кнопок скачивания треков в списках при использовании светлой темы.',
+        'Устранено случайное изменение фона элемента таймкода трека на главной странице в кастомных темах.',
+        'Тумблеры на странице настроек приведены в полное соответствие с оригинальными переключателями Яндекс Музыки, а пункт темы переименован в «Стандартная».'
+      ]
+    },
     {
       version: '1.4.0',
       date: '18 октября 2026 г.',

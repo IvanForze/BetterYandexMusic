@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.4.0-cc00ff?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/Version-1.4.1-cc00ff?style=for-the-badge" alt="Version">
   <a href="../../releases"><img src="https://img.shields.io/github/downloads/IvanForze/BetterYandexMusic/total.svg?style=for-the-badge&logo=github&color=0969da" alt="Total Downloads"></a>
   <img src="https://img.shields.io/badge/Node.js-16%2B-green?style=for-the-badge&logo=node.js&logoColor=white&color=339933" alt="Node Version">
   <img src="https://img.shields.io/badge/Socket.io-v4-black?style=for-the-badge&logo=socket.io&logoColor=white&color=010101" alt="Socket.io Version">
@@ -203,24 +203,24 @@ BetterYandexMusic расширяет возможности Яндекс Муз�
        1. Установите библиотеку FUSE и выдайте права на запуск файла (нужно выполнить 1 раз):
           ```bash
           sudo apt install -y libfuse2
-          chmod +x "BetterYandexMusic Installer-1.4.0.AppImage"
+          chmod +x "BetterYandexMusic Installer-1.4.1.AppImage"
           ```
        2. Выдайте права на папку Яндекс Музыки вашему пользователю (чтобы установщику не требовался root доступ):
           ```bash
           sudo chown -R $USER:$USER "/opt/Яндекс Музыка"
           ```
-       3. Запускайте установщик обычным двойным кликом или `./"BetterYandexMusic Installer-1.4.0.AppImage"`.
+       3. Запускайте установщик обычным двойным кликом или `./"BetterYandexMusic Installer-1.4.1.AppImage"`.
      * **Вариант Б (Запуск без установки дополнительных пакетов):**
        Запустите AppImage в режиме прямой распаковки:
        ```bash
-       sudo ./"BetterYandexMusic Installer-1.4.0.AppImage" --appimage-extract-and-run --no-sandbox
+       sudo ./"BetterYandexMusic Installer-1.4.1.AppImage" --appimage-extract-and-run --no-sandbox
        ```
      * **Вариант В (.deb пакет для Debian / Ubuntu / Kali):**
        Скачайте `.deb` файл из релизов и установите через пакетный менеджер:
        ```bash
-       sudo dpkg -i "BetterYandexMusic Installer-1.4.0-x64.deb"
+       sudo dpkg -i "BetterYandexMusic Installer-1.4.1-x64.deb"
        # или
-       sudo apt install ./"BetterYandexMusic Installer-1.4.0-x64.deb"
+       sudo apt install ./"BetterYandexMusic Installer-1.4.1-x64.deb"
        ```
    * **macOS:** Скачайте `BetterYandexMusic Installer.dmg`, откройте его и перетащите приложение в папку "Программы" (Applications).
      > [!WARNING]
