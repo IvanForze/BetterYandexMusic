@@ -22,7 +22,7 @@
 - [x] Discord Rich Presence (`apps/electron/src/discord-rpc.ts` в Electron preload + тумблер в `/settings` для десктопа)
 - [x] Синхронизированные тексты (`lyrics` — парсер LRC, клиент LRCLib, поповер с автоскроллом, клик-перемоткой, ручным поиском и настройкой в `/settings`)
 - [x] Полноэкранный плеер (`fullscreen` — split-режим, синхронизированные тексты LRCLib внутри фуллскрина, кнопка переключения и пункт «Развернуть на весь экран» в контекстном меню)
-- [ ] Перевод текстов, оценки РЗТ и Genius (`translation`, `rzt-api`, `genius-api`)
+- [x] Перевод текстов, оценки РЗТ и Genius (`translation`, `rzt`, `genius` — Google Translate для кастомных и нативных текстов, кружки оценок РЗТ, безопасный санитайзер HTML и панель аннотаций Genius)
 
 ## Волна 3 — Крупные подсистемы
 - [ ] Local Wrapped (`wrapped-db`, трекер, графики, UI на Preact, stories)

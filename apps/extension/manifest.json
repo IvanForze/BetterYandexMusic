@@ -17,6 +17,11 @@
     "https://risazatvorchestvo.com/*",
     "https://genius.com/*",
     "https://*.genius.com/*",
+    "https://*.rapgenius.com/*",
+    "https://i.imgur.com/*",
+    "https://upload.wikimedia.org/*",
+    "https://*.giphy.com/*",
+    "https://i.ytimg.com/*",
     "https://api.github.com/*"
   ],
   "background": {

@@ -1,5 +1,12 @@
 import { seekNativePlayback } from '@bym/ym-bridge';
 import { useEffect, useRef } from 'preact/hooks';
+import { GeniusLyricsRenderer } from '../genius/GeniusLyricsRenderer.tsx';
+import { findGeniusReferentForLine } from '../genius/sanitize.ts';
+import {
+  geniusModeSignal,
+  geniusStateSignal,
+  selectedGeniusAnnotationSignal,
+} from '../genius/state.ts';
 import {
   activeLyricIndexSignal,
   lyricsPopoverAnchorSignal,
@@ -7,6 +14,7 @@ import {
   lyricsPopoverOpenSignal,
   lyricsStateSignal,
 } from '../lyrics/state.ts';
+import { translatedLyricsSignal, translationEnabledSignal } from '../translation/state.ts';
 
 const SCROLL_PAUSE_MS = 7000;
 const CLICK_PAUSE_MS = 1000;
@@ -14,6 +22,11 @@ const CLICK_PAUSE_MS = 1000;
 export function FullscreenLyricsView() {
   const lyricsState = lyricsStateSignal.value;
   const activeIdx = activeLyricIndexSignal.value;
+  const isGeniusMode = geniusModeSignal.value;
+  const geniusState = geniusStateSignal.value;
+  const selectedAnnotation = selectedGeniusAnnotationSignal.value;
+  const translationEnabled = translationEnabledSignal.value;
+  const translatedEntry = translatedLyricsSignal.value;
 
   const containerRef = useRef<HTMLDivElement>(null);
   const pauseUntilRef = useRef<number>(0);
@@ -28,6 +41,7 @@ export function FullscreenLyricsView() {
   };
 
   useEffect(() => {
+    if (isGeniusMode && geniusState.lyricsHtml) return;
     if (lyricsState.status !== 'synced' || activeIdx < 0) return;
     const container = containerRef.current;
     if (!container) return;
@@ -52,7 +66,11 @@ export function FullscreenLyricsView() {
       behavior: isFirstScrollForTrack ? 'auto' : 'smooth',
     });
     hasScrolledTrackRef.current = lyricsState.trackId;
-  }, [lyricsState.status, lyricsState.trackId, activeIdx]);
+  }, [isGeniusMode, geniusState.lyricsHtml, lyricsState.status, lyricsState.trackId, activeIdx]);
+
+  if (isGeniusMode && geniusState.lyricsHtml) {
+    return <GeniusLyricsRenderer />;
+  }
 
   const onUserScroll = () => {
     pauseUntilRef.current = Date.now() + SCROLL_PAUSE_MS;
@@ -62,11 +80,18 @@ export function FullscreenLyricsView() {
     pauseUntilRef.current = Date.now() + CLICK_PAUSE_MS;
   };
 
+  const translatedLines =
+    translationEnabled && translatedEntry && translatedEntry.trackId === lyricsState.trackId
+      ? translatedEntry.lines
+      : null;
+
+  const hasTranslationClass = translationEnabled ? ' ym-has-translation' : '';
+
   if (lyricsState.status === 'loading') {
     return (
       <div
         ref={containerRef}
-        class="ym-fullscreen-lyrics-container ym-fullscreen-lyrics-container--static"
+        class={`ym-fullscreen-lyrics-container ym-fullscreen-lyrics-container--static${hasTranslationClass}`}
       >
         <div class="ym-fullscreen-lyrics-empty">Загрузка текста...</div>
       </div>
@@ -77,30 +102,53 @@ export function FullscreenLyricsView() {
     return (
       <div
         ref={containerRef}
-        class="ym-fullscreen-lyrics-container"
+        class={`ym-fullscreen-lyrics-container${hasTranslationClass}`}
         data-track-id={lyricsState.trackId ?? ''}
         onWheel={onUserScroll}
         onTouchMove={onUserScroll}
         onMouseDown={onUserMouseDown}
       >
-        {lyricsState.result.synced.map((line, idx) => (
-          <button
-            key={`${line.time}-${idx}`}
-            type="button"
-            data-idx={idx}
-            data-time={line.time}
-            class={
-              idx === activeIdx ? 'ym-fullscreen-lyric-line active' : 'ym-fullscreen-lyric-line'
-            }
-            onClick={(event) => {
-              event.stopPropagation();
-              pauseUntilRef.current = 0;
-              seekNativePlayback(line.time, true);
-            }}
-          >
-            <div class="ym-fullscreen-lyric-original">{line.text || '...'}</div>
-          </button>
-        ))}
+        {lyricsState.result.synced.map((line, idx) => {
+          const translatedText = translatedLines?.[idx] ?? '';
+          const geniusRef = isGeniusMode
+            ? findGeniusReferentForLine(line.text, geniusState.referents)
+            : null;
+          const isSelectedRef = Boolean(
+            geniusRef && selectedAnnotation?.referentId === geniusRef.id,
+          );
+
+          const classes = ['ym-fullscreen-lyric-line'];
+          if (idx === activeIdx) classes.push('active');
+          if (geniusRef) classes.push('ym-lyric-annotated');
+          if (isSelectedRef) classes.push('ym-genius-annotation-selected');
+
+          return (
+            <button
+              key={`${line.time}-${idx}`}
+              type="button"
+              data-idx={idx}
+              data-time={line.time}
+              class={classes.join(' ')}
+              onClick={(event) => {
+                event.stopPropagation();
+                pauseUntilRef.current = 0;
+                if (isGeniusMode) {
+                  selectedGeniusAnnotationSignal.value = {
+                    referentId: geniusRef?.id ?? null,
+                    quote: line.text,
+                  };
+                } else {
+                  seekNativePlayback(line.time, true);
+                }
+              }}
+            >
+              <div class="ym-fullscreen-lyric-original">{line.text || '...'}</div>
+              {translatedText && (
+                <div class="ym-fullscreen-lyric-translation">{translatedText}</div>
+              )}
+            </button>
+          );
+        })}
 
         <div class="ym-fullscreen-lyrics-footer">
           <button type="button" class="ym-fullscreen-lyrics-search-btn" onClick={openManualSearch}>
@@ -115,14 +163,20 @@ export function FullscreenLyricsView() {
     return (
       <div
         ref={containerRef}
-        class="ym-fullscreen-lyrics-container ym-fullscreen-lyrics-container--static"
+        class={`ym-fullscreen-lyrics-container ym-fullscreen-lyrics-container--static${hasTranslationClass}`}
         data-track-id={lyricsState.trackId ?? ''}
       >
-        {lyricsState.result.plain.map((line, idx) => (
-          <div key={`${idx}-${line}`} class="ym-fullscreen-lyric-line static">
-            <div class="ym-fullscreen-lyric-original">{line || '\u00A0'}</div>
-          </div>
-        ))}
+        {lyricsState.result.plain.map((line, idx) => {
+          const translatedText = translatedLines?.[idx] ?? '';
+          return (
+            <div key={`${idx}-${line}`} class="ym-fullscreen-lyric-line static">
+              <div class="ym-fullscreen-lyric-original">{line || '\u00A0'}</div>
+              {translatedText && (
+                <div class="ym-fullscreen-lyric-translation">{translatedText}</div>
+              )}
+            </div>
+          );
+        })}
 
         <div class="ym-fullscreen-lyrics-footer">
           <button type="button" class="ym-fullscreen-lyrics-search-btn" onClick={openManualSearch}>

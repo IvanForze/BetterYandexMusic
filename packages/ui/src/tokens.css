@@ -95,3 +95,74 @@ html.theme-light:not([data-bym-theme]) .bym-popover,
   text-decoration: none;
   cursor: pointer;
 }
+
+/* Native 1:1 Yandex Music toggle switch (shared globally across /settings and popovers) */
+.bym-switch {
+  position: relative;
+  display: inline-block;
+  width: 2rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.bym-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.bym-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--ym-radius-size-xxxl, 6.25rem);
+  background-color: var(--ym-controls-color-secondary-default-enabled, hsla(0, 0%, 100%, 0.08));
+  backdrop-filter: saturate(180%) blur(0.9375rem);
+  -webkit-backdrop-filter: saturate(180%) blur(0.9375rem);
+  transition: background-color var(--ym-duration-transition, 0.3s);
+}
+
+.bym-switch:hover .bym-slider {
+  background-color: var(--ym-controls-color-secondary-default-hovered, hsla(0, 0%, 100%, 0.12));
+}
+
+.bym-slider::before {
+  position: absolute;
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  top: 0.125rem;
+  left: 0.125rem;
+  border-radius: var(--ym-radius-size-round, 50%);
+  background-color: var(
+    --ym-controls-color-secondary-on_default-enabled_variant,
+    hsla(0, 0%, 100%, 0.5)
+  );
+  transition: transform var(--ym-duration-transition, 0.3s), background-color
+    var(--ym-duration-transition, 0.3s);
+}
+
+.bym-switch input:checked + .bym-slider {
+  background-color: var(--ym-controls-color-primary-default-enabled, #ff0);
+}
+
+.bym-switch:hover input:checked + .bym-slider {
+  background-color: var(--ym-controls-color-primary-default-hovered, #dada0b);
+}
+
+.bym-switch input:checked + .bym-slider::before {
+  transform: translateX(var(--ym-spacer-size-m, 0.75rem));
+  background-color: var(--ym-controls-color-primary-on_default-enabled, #000000);
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .bym-slider,
+  .bym-slider::before {
+    transition: none;
+  }
+}

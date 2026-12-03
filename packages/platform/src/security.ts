@@ -14,6 +14,11 @@ const ALLOWED_HTTPS_HOST_SUFFIXES = [
   'api.listenbrainz.org',
   'risazatvorchestvo.com',
   'genius.com',
+  'rapgenius.com',
+  'imgur.com',
+  'wikimedia.org',
+  'giphy.com',
+  'ytimg.com',
   'api.github.com',
 ] as const;
 

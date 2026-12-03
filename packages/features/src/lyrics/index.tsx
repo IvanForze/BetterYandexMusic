@@ -8,6 +8,7 @@ import {
 } from '@bym/ym-bridge';
 import { effect } from '@preact/signals';
 import { saveCustomLyricsVisible } from '../fullscreen/state.ts';
+import { geniusModeSignal } from '../genius/state.ts';
 import type { BymFeature } from '../registry.ts';
 import { LyricsPopover } from './LyricsPopover.tsx';
 import { type LrclibApiRecord, LrclibClient, normalizeLrclibRecord } from './client.ts';
@@ -277,9 +278,10 @@ export const lyricsFeature: BymFeature = {
     let lastAutoFetchKey = '';
     const stopFetchEffect = effect(() => {
       const mode = lyricsModeSignal.value;
+      const isGenius = geniusModeSignal.value;
       const track = currentTrack.value;
 
-      if (mode === 'disabled') {
+      if (mode === 'disabled' && !isGenius) {
         lastAutoFetchKey = '';
         fetchSeq++;
         lyricsPopoverOpenSignal.value = false;
@@ -296,14 +298,14 @@ export const lyricsFeature: BymFeature = {
         return;
       }
 
-      if (!shouldUseCustomLyrics(mode, track)) {
+      if (!isGenius && !shouldUseCustomLyrics(mode, track)) {
         lastAutoFetchKey = '';
         lyricsPopoverOpenSignal.value = false;
         resetLyricsState();
         return;
       }
 
-      const key = `${track.id}:${mode}`;
+      const key = `${track.id}:${isGenius ? 'genius' : mode}`;
       if (key === lastAutoFetchKey) return;
       lastAutoFetchKey = key;
 

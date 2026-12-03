@@ -5,15 +5,18 @@ import { DomObserver, playerSnapshot, startPlayerTracking } from '@bym/ym-bridge
 import { effect } from '@preact/signals';
 import { discordRpcSettingsFeature } from './discord-rpc/index.tsx';
 import { fullscreenFeature } from './fullscreen/index.tsx';
+import { geniusFeature } from './genius/index.tsx';
 import { lyricsFeature } from './lyrics/index.tsx';
 import { qualityIndicatorFeature } from './quality-indicator/index.tsx';
 import { type BymFeature, FeatureRegistry } from './registry.ts';
 import { releaseNotesFeature } from './release-notes/index.tsx';
+import { rztFeature } from './rzt/index.tsx';
 import { scaleChangerFeature } from './scale-changer/index.tsx';
 import { scrobblerFeature } from './scrobbler/index.tsx';
 import { settingsFeature } from './settings/index.tsx';
 import { sleepTimerFeature } from './sleep-timer/index.tsx';
 import { themesFeature } from './themes/index.tsx';
+import { translationFeature } from './translation/index.tsx';
 
 export interface BootstrapHandle {
   registry: FeatureRegistry;
@@ -31,6 +34,9 @@ const DEFAULT_FEATURES: BymFeature[] = [
   discordRpcSettingsFeature,
   lyricsFeature,
   fullscreenFeature,
+  translationFeature,
+  rztFeature,
+  geniusFeature,
 ];
 
 /**

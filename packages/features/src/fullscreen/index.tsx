@@ -2,6 +2,7 @@ import { injectStyle } from '@bym/ui';
 import { YM_SELECTORS, currentTrack } from '@bym/ym-bridge';
 import { effect } from '@preact/signals';
 import { render } from 'preact';
+import { geniusModeSignal } from '../genius/state.ts';
 import { lyricsModeSignal, shouldUseCustomLyrics } from '../lyrics/state.ts';
 import type { BymFeature } from '../registry.ts';
 import { FullscreenLyricsView } from './FullscreenLyricsView.tsx';
@@ -324,7 +325,7 @@ export const fullscreenFeature: BymFeature = {
             const target = m.target instanceof Element ? m.target : m.target.parentElement;
             return Boolean(
               target?.closest(
-                `[${CUSTOM_MOUNT_ATTR}="true"], .${CUSTOM_TOGGLE_CLASS}, .ym-fullscreen-lyrics-container`,
+                `[${CUSTOM_MOUNT_ATTR}="true"], .${CUSTOM_TOGGLE_CLASS}, .ym-fullscreen-lyrics-container, [data-bym-translate-controls-mount="true"], [data-bym-rzt-mount="true"], [data-bym-genius-panel-mount="true"], .ym-fullscreen-genius-btn, .ym-native-lyrics-translation`,
               ),
             );
           });
@@ -358,16 +359,17 @@ export const fullscreenFeature: BymFeature = {
 
       const mode = lyricsModeSignal.value;
       const track = currentTrack.value;
+      const isGenius = geniusModeSignal.value;
       const baseShouldUse = shouldUseCustomLyrics(mode, track);
       const hasNativeSyncedDom = Boolean(nativeSyncLyrics);
-      const useCustom = baseShouldUse && (mode === 'always' || !hasNativeSyncedDom);
+      const useCustom = isGenius || (baseShouldUse && (mode === 'always' || !hasNativeSyncedDom));
 
       if (!useCustom) {
         cleanupCustomUi(fsRoot);
         return;
       }
 
-      const isVisible = fullscreenCustomLyricsVisibleSignal.value;
+      const isVisible = isGenius || fullscreenCustomLyricsVisibleSignal.value;
 
       // 1. Inject or update custom sync lyrics toggle button in fullscreen controls
       if (controlsRoot) {
@@ -460,8 +462,8 @@ export const fullscreenFeature: BymFeature = {
       additionalContent.classList.add(SPLIT_CLASS);
       infoContainer?.classList.add(SPLIT_CLASS);
 
-      // Hide native lyrics container in `always` mode so it does not overlap ours
-      if (mode === 'always' && nativeSyncLyrics) {
+      // Hide native lyrics container in `always` or Genius mode so it does not overlap ours
+      if ((mode === 'always' || isGenius) && nativeSyncLyrics) {
         if (hiddenNativeSyncLyrics && hiddenNativeSyncLyrics !== nativeSyncLyrics) {
           hiddenNativeSyncLyrics.style.removeProperty('display');
         }
@@ -497,11 +499,12 @@ export const fullscreenFeature: BymFeature = {
       scheduleSync();
     });
 
-    // React when track, mode, or custom lyrics visibility changes
+    // React when track, mode, Genius mode, or custom lyrics visibility changes
     const stopStateEffect = effect(() => {
       void lyricsModeSignal.value;
       void currentTrack.value;
       void fullscreenCustomLyricsVisibleSignal.value;
+      void geniusModeSignal.value;
       scheduleSync();
     });
 

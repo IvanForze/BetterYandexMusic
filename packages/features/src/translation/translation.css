@@ -1,0 +1,186 @@
+/* Translate button inside FullscreenPlayerDesktopControls_root (top-left of cover) */
+.ym-fullscreen-translate-btn {
+  position: absolute !important;
+  top: 16px !important;
+  left: 16px !important;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  background: rgba(26, 26, 26, 0.9) !important;
+  border: none !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 100000 !important;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+  outline: none !important;
+  padding: 0 !important;
+}
+
+.ym-fullscreen-translate-btn:hover:not(.active) {
+  background: rgba(40, 40, 40, 0.9) !important;
+  transform: scale(1.05) !important;
+}
+
+.ym-fullscreen-translate-btn.active {
+  background: #ffdb4d !important;
+  color: #000000 !important;
+  box-shadow: 0 0 12px rgba(255, 219, 77, 0.4) !important;
+}
+
+.ym-fullscreen-translate-btn.active:hover {
+  transform: scale(1.05) !important;
+}
+
+/* Hide translate controls when Play Queue is open */
+[class*="FullscreenPlayerDesktop_root"]:has(
+    [class*="FullscreenPlayerDesktopControls_playQueueButton"][aria-pressed="true"]
+  )
+  .ym-fullscreen-translate-btn,
+[class*="FullscreenPlayerDesktop_root"]:has(
+    [class*="FullscreenPlayerDesktopControls_playQueueButton"][aria-pressed="true"]
+  )
+  .ym-fullscreen-translate-popover {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Glassmorphic translation settings popover (anchored right next to top-left translate button) */
+.ym-fullscreen-translate-popover {
+  position: absolute;
+  top: 16px;
+  left: 92px;
+  width: 272px;
+  background: rgba(24, 24, 28, 0.86);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  padding: 8px;
+  color: #ffffff;
+  font-family: var(--bym-font);
+  font-size: 13px;
+  z-index: 100001;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  margin: 0;
+  animation: bym-translate-pop 0.16s ease-out;
+}
+
+@keyframes bym-translate-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ym-fullscreen-translate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px 4px;
+}
+
+.ym-fullscreen-translate-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.ym-fullscreen-translate-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 6px 6px;
+}
+
+.ym-fullscreen-translate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ym-translate-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffdb4d;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 26px 6px 10px;
+  border-radius: 12px;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkYjRkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 14px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ym-translate-select:hover,
+.ym-translate-select:focus {
+  border-color: rgba(255, 219, 77, 0.55);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.ym-translate-select option {
+  background: #1c1c20;
+  color: #ffffff;
+}
+
+/* Custom fullscreen lyrics translation subtitle */
+.ym-fullscreen-lyric-translation {
+  font-family: "YSMusic Headline", "YS Text", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 0.78em;
+  opacity: 0.92;
+  margin-top: 6px;
+  color: rgb(255, 219, 77);
+  line-height: 1.35;
+}
+
+/* Native Yandex Music synced lyrics translation styles */
+.ym-translation-active [class*="SyncLyricsLine_root"] {
+  font-weight: 500 !important;
+  transform: scale(0.9) !important;
+  transform-origin: center !important;
+  display: inline-block !important;
+}
+
+.ym-native-lyrics-translation {
+  font-family: "YSMusic Headline", "YS Text", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 0.8em;
+  opacity: 0.92;
+  color: rgb(255, 219, 77);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  line-height: 1.4;
+  margin-top: 4px;
+  pointer-events: none;
+}
