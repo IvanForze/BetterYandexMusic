@@ -23,6 +23,15 @@ export const settingsFeature: BymFeature = {
   init(ctx) {
     const removeCss = injectStyle(SETTINGS_STYLE_ID, SETTINGS_STYLES);
     let mountedContainer: HTMLDivElement | null = null;
+    let routeObserver: MutationObserver | null = null;
+    let mountScheduled = false;
+
+    const stopRouteObserver = () => {
+      if (routeObserver) {
+        routeObserver.disconnect();
+        routeObserver = null;
+      }
+    };
 
     const unmount = () => {
       if (mountedContainer) {
@@ -34,6 +43,7 @@ export const settingsFeature: BymFeature = {
 
     const tryMount = (listContainer?: Element | null) => {
       if (!isSettingsRoute(window.location.pathname)) {
+        stopRouteObserver();
         unmount();
         return;
       }
@@ -53,10 +63,11 @@ export const settingsFeature: BymFeature = {
 
       const block = document.createElement('div');
       block.id = SETTINGS_ROOT_ID;
+      block.style.width = '100%';
 
-      const firstItem = targetList.querySelector('div, li');
-      if (firstItem) {
-        targetList.insertBefore(block, firstItem);
+      const firstChild = targetList.firstElementChild;
+      if (firstChild) {
+        targetList.insertBefore(block, firstChild);
       } else {
         targetList.appendChild(block);
       }
@@ -65,11 +76,50 @@ export const settingsFeature: BymFeature = {
       render(<SettingsPanel store={ctx.settingsStore} platformKind={ctx.platformKind} />, block);
     };
 
+    const scheduleMount = () => {
+      if (mountScheduled) return;
+      mountScheduled = true;
+      const run = () => {
+        mountScheduled = false;
+        tryMount();
+      };
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(run);
+      } else {
+        queueMicrotask(run);
+      }
+    };
+
+    const ensureRouteObserver = () => {
+      if (routeObserver || !isSettingsRoute(window.location.pathname)) return;
+      const root = document.body;
+      if (!root) return;
+
+      routeObserver = new MutationObserver((mutations) => {
+        if (!isSettingsRoute(window.location.pathname)) {
+          stopRouteObserver();
+          unmount();
+          return;
+        }
+        if (mountedContainer && document.contains(mountedContainer)) return;
+
+        const isInternalOnly = mutations.every((m) => {
+          const target = m.target instanceof Element ? m.target : m.target.parentElement;
+          return Boolean(target?.closest(`#${SETTINGS_ROOT_ID}`));
+        });
+        if (isInternalOnly) return;
+        scheduleMount();
+      });
+      routeObserver.observe(root, { childList: true, subtree: true });
+    };
+
     const stopRoute = ctx.dom.onRouteChange((pathname) => {
       if (!isSettingsRoute(pathname)) {
+        stopRouteObserver();
         unmount();
       } else {
-        tryMount();
+        ensureRouteObserver();
+        scheduleMount();
       }
     });
 
@@ -77,17 +127,10 @@ export const settingsFeature: BymFeature = {
       tryMount(el);
     });
 
-    // Fallback check in case YM renders settings without `SETTINGS_LIST` test id
-    const stopBodyFallback = ctx.dom.onElement('main', () => {
-      if (isSettingsRoute(window.location.pathname)) {
-        tryMount();
-      }
-    });
-
     return () => {
       stopRoute();
       stopElement();
-      stopBodyFallback();
+      stopRouteObserver();
       unmount();
       removeCss();
     };

@@ -1,0 +1,364 @@
+.bym-lyrics-popover {
+  position: fixed;
+  width: 340px;
+  height: 500px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 120px);
+  margin: 0;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid var(--bym-popover-border);
+  background: var(--bym-popover-bg);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: 0 16px 48px var(--bym-popover-shadow);
+  color: var(--bym-popover-text);
+  font-family: var(--bym-font);
+  font-weight: 500;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  animation: bym-lyrics-fade-in 0.16s ease-out;
+}
+
+@keyframes bym-lyrics-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bym-lyrics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--bym-popover-border);
+  padding: 6px 10px 10px;
+  flex-shrink: 0;
+}
+
+.bym-lyrics-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bym-lyrics-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bym-popover-text);
+}
+
+.bym-lyrics-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 219, 77, 0.14);
+  color: var(--bym-popover-active);
+  border: 1px solid rgba(255, 219, 77, 0.25);
+}
+
+.bym-lyrics-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bym-lyrics-icon-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--bym-popover-close-btn);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.bym-lyrics-icon-btn:hover {
+  color: var(--bym-popover-close-btn-hover);
+  background: var(--bym-popover-item-bg);
+}
+
+.bym-lyrics-icon-btn[aria-pressed="true"] {
+  color: var(--bym-popover-active);
+  border-color: var(--bym-popover-item-border);
+  background: var(--bym-popover-item-bg);
+}
+
+.bym-lyrics-close-btn {
+  font-size: 18px;
+  padding: 2px 7px;
+  line-height: 1;
+}
+
+.bym-lyrics-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  padding: 0 6px 6px;
+  min-height: 0;
+}
+
+.bym-lyrics-track-info {
+  font-size: 12px;
+  color: var(--bym-popover-text-muted);
+  margin-bottom: 8px;
+  padding: 0 6px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.bym-lyrics-track-info strong {
+  color: var(--bym-popover-text);
+  font-weight: 600;
+}
+
+.bym-lyric-lines-container {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 140px 8px;
+  scroll-behavior: smooth;
+  min-height: 0;
+}
+
+.bym-lyric-lines-container--plain {
+  padding: 12px 10px 24px;
+  gap: 6px;
+}
+
+.bym-lyric-lines-container::-webkit-scrollbar,
+.bym-lyrics-search-results::-webkit-scrollbar {
+  width: 4px;
+}
+
+.bym-lyric-lines-container::-webkit-scrollbar-track,
+.bym-lyrics-search-results::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bym-lyric-lines-container::-webkit-scrollbar-thumb,
+.bym-lyrics-search-results::-webkit-scrollbar-thumb {
+  background: var(--bym-popover-border);
+  border-radius: 4px;
+}
+
+.bym-lyric-line {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--bym-popover-text-muted);
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s
+    ease;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.45;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.bym-lyric-line:hover {
+  color: var(--bym-popover-text);
+  background: var(--bym-popover-item-bg);
+}
+
+.bym-lyric-line.active {
+  color: var(--bym-popover-active);
+  font-size: 17px;
+  font-weight: 800;
+  text-shadow: 0 0 12px rgba(255, 219, 77, 0.35);
+  transform: scale(1.03);
+  background: rgba(255, 219, 77, 0.05);
+}
+
+.bym-lyric-plain-line {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--bym-popover-text);
+  text-align: center;
+  min-height: 10px;
+}
+
+.bym-lyrics-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--bym-popover-text-muted);
+  font-size: 13px;
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.bym-lyrics-search-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+.bym-lyrics-search-form {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.bym-lyrics-search-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--bym-popover-item-bg);
+  border: 1px solid var(--bym-popover-item-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--bym-popover-text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.bym-lyrics-search-input:focus {
+  border-color: var(--bym-popover-active);
+}
+
+.bym-lyrics-search-submit {
+  appearance: none;
+  border: 1px solid var(--bym-popover-item-border);
+  background: var(--bym-popover-item-hover-bg);
+  color: var(--bym-popover-text);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.bym-lyrics-search-submit:hover {
+  border-color: var(--bym-popover-active);
+}
+
+.bym-lyrics-search-submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.bym-lyrics-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.bym-lyrics-search-item {
+  appearance: none;
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--bym-popover-item-bg);
+  border: 1px solid var(--bym-popover-item-border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.bym-lyrics-search-item:hover {
+  background: var(--bym-popover-item-hover-bg);
+  border-color: var(--bym-popover-active);
+}
+
+.bym-lyrics-search-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bym-lyrics-search-item-title {
+  font-weight: 600;
+  color: var(--bym-popover-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bym-lyrics-search-item-meta {
+  color: var(--bym-popover-text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bym-lyrics-search-item-artist {
+  color: var(--bym-popover-text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Patched native lyrics button in player bar */
+[data-bym-lyrics-patched="true"] {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+[data-bym-lyrics-patched="true"] svg {
+  color: #ffdb4d !important;
+  fill: currentColor !important;
+}
+
+.bym-lyrics-trigger-overlay {
+  position: fixed;
+  z-index: 999990;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}

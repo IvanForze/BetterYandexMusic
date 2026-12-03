@@ -20,9 +20,10 @@ function snapshotsEqual(a: PlayerSnapshot, b: PlayerSnapshot): boolean {
   return (
     a.ready === b.ready &&
     a.isPlaying === b.isPlaying &&
-    Math.floor(a.positionSec) === Math.floor(b.positionSec) &&
+    Math.round(a.positionSec * 4) === Math.round(b.positionSec * 4) &&
     Math.floor(a.durationSec) === Math.floor(b.durationSec) &&
     a.track?.id === b.track?.id &&
+    a.track?.hasLyrics === b.track?.hasLyrics &&
     a.track?.quality === b.track?.quality &&
     a.track?.bitrate === b.track?.bitrate
   );
@@ -32,7 +33,7 @@ function snapshotsEqual(a: PlayerSnapshot, b: PlayerSnapshot): boolean {
  * Starts reactive synchronization of Sonata player state into Preact Signals.
  * Uses a single lightweight poll loop shared by all features (instead of per-feature intervals).
  */
-export function startPlayerTracking(intervalMs = 500): CleanupFn {
+export function startPlayerTracking(intervalMs = 250): CleanupFn {
   const poll = () => {
     try {
       const next = extractPlayerSnapshot(getActivePlayer());

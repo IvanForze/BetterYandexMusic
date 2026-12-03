@@ -1,0 +1,300 @@
+/* Fullscreen player custom synced lyrics container */
+.ym-fullscreen-lyrics-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  max-height: 600px;
+  overflow-y: auto;
+  padding: min(40vh, 300px) 12%;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+  mask-image: linear-gradient(to bottom, transparent 0%, white 15%, white 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    white 15%,
+    white 85%,
+    transparent 100%
+  );
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.ym-fullscreen-lyrics-container--static {
+  padding: 40px 12% 80px;
+}
+
+.ym-fullscreen-lyrics-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide custom lyrics when native Play Queue is active */
+[class*="FullscreenPlayerDesktop_root"]:has(
+    [class*="FullscreenPlayerDesktopControls_playQueueButton"][aria-pressed="true"]
+  )
+  .ym-fullscreen-lyrics-container {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateX(-20px) !important;
+}
+
+.ym-fullscreen-lyric-line {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  padding: 0;
+  font-family: "YSMusic Headline", "YS Text", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 28px;
+  line-height: 1.4;
+  color: rgb(230, 230, 230) !important;
+  opacity: 0.35 !important;
+  margin-bottom: 32px;
+  text-align: center !important;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s
+    cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ym-fullscreen-lyric-line:hover {
+  opacity: 0.85 !important;
+}
+
+.ym-fullscreen-lyric-line.active {
+  color: rgb(230, 230, 230) !important;
+  opacity: 1 !important;
+  transform: scale(1.18) !important;
+}
+
+.ym-fullscreen-lyric-line.active + .ym-fullscreen-lyric-line {
+  color: rgb(230, 230, 230) !important;
+  opacity: 0.6 !important;
+}
+
+.ym-fullscreen-lyric-line.static {
+  opacity: 0.85 !important;
+  cursor: default;
+  margin-bottom: 18px;
+}
+
+.ym-fullscreen-lyric-line.static:hover {
+  opacity: 1 !important;
+}
+
+.ym-fullscreen-lyric-original {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  transition: font-weight 0.2s ease, font-size 0.2s ease;
+}
+
+.ym-fullscreen-lyrics-container.ym-has-translation .ym-fullscreen-lyric-original {
+  font-weight: 500 !important;
+  font-size: 0.9em !important;
+}
+
+.ym-fullscreen-lyrics-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: "YSMusic Headline", "YS Text", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ym-fullscreen-lyrics-search-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: var(--bym-font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.ym-fullscreen-lyrics-search-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffdb4d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ym-fullscreen-lyrics-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* Split mode layout override when custom lyrics are injected */
+[class*="FullscreenPlayerDesktopContent_root"].ym-force-split {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 60px !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 0 40px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  transform: none !important;
+  left: 0 !important;
+  top: 0 !important;
+}
+
+[class*="FullscreenPlayerDesktopContent_fullscreenContent"].ym-force-split {
+  width: 100% !important;
+  max-width: 400px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  transform: none !important;
+  left: 0 !important;
+  top: 0 !important;
+  height: auto !important;
+}
+
+[class*="FullscreenPlayerDesktopContent_additionalContent"].ym-force-split {
+  width: 100% !important;
+  max-width: 600px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  height: 80vh !important;
+  position: relative !important;
+  transform: none !important;
+  left: 0 !important;
+}
+
+[class*="FullscreenPlayerDesktopContent_additionalContent"].ym-force-split
+  > :not(.ym-fullscreen-lyrics-container):not([data-bym-fs-lyrics-mount="true"]) {
+  display: none !important;
+}
+
+.ym-force-split [class*="FullscreenPlayerDesktopPoster_root"] {
+  width: 100% !important;
+  max-width: 400px !important;
+  margin: 0 auto !important;
+  position: relative !important;
+}
+
+.ym-force-split [class*="FullscreenPlayerDesktopPoster_cover"] {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+[class*="FullscreenPlayerDesktopContent_info"].ym-force-split {
+  width: 100% !important;
+  max-width: 400px !important;
+  margin: 20px auto 0 auto !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+.ym-force-split [class*="FullscreenPlayerDesktopContent_sliderContainer"] {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: auto auto !important;
+  width: 100% !important;
+  max-width: 400px !important;
+  margin: 12px 0 0 0 !important;
+  height: 42px !important;
+}
+
+.ym-force-split [class*="FullscreenPlayerDesktopContent_sliderContainer"] input {
+  grid-column: 1 / span 2 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.ym-force-split
+  [class*="FullscreenPlayerDesktopContent_sliderContainer"]
+  [class*="Timecode_root_start"] {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  justify-self: start !important;
+  margin-top: 4px !important;
+}
+
+.ym-force-split
+  [class*="FullscreenPlayerDesktopContent_sliderContainer"]
+  [class*="Timecode_root_end"] {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  justify-self: end !important;
+  margin-top: 4px !important;
+}
+
+.ym-force-split [class*="Meta_root"] {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+/* Custom Sync Lyrics Toggle Button inside Fullscreen Controls */
+.bym-custom-sync-lyrics-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.bym-custom-sync-lyrics-btn svg {
+  display: block !important;
+}
+
+.bym-custom-sync-lyrics-btn.active svg {
+  color: #ffdb4d !important;
+}
+
+/* Fallback positioning when native syncLyricsButton class cannot be read from stylesheets */
+.bym-custom-sync-lyrics-btn--fallback {
+  position: absolute !important;
+  bottom: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 64px !important;
+  height: 64px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(26, 26, 26, 0.9) !important;
+  color: #ffffff !important;
+  z-index: 10 !important;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+
+.bym-custom-sync-lyrics-btn--fallback:hover {
+  background: rgba(40, 40, 40, 0.95) !important;
+  transform: translateX(-50%) scale(1.05) !important;
+}

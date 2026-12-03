@@ -4,6 +4,8 @@ import { NavbarManager, injectBaseTokens } from '@bym/ui';
 import { DomObserver, playerSnapshot, startPlayerTracking } from '@bym/ym-bridge';
 import { effect } from '@preact/signals';
 import { discordRpcSettingsFeature } from './discord-rpc/index.tsx';
+import { fullscreenFeature } from './fullscreen/index.tsx';
+import { lyricsFeature } from './lyrics/index.tsx';
 import { qualityIndicatorFeature } from './quality-indicator/index.tsx';
 import { type BymFeature, FeatureRegistry } from './registry.ts';
 import { releaseNotesFeature } from './release-notes/index.tsx';
@@ -27,6 +29,8 @@ const DEFAULT_FEATURES: BymFeature[] = [
   releaseNotesFeature,
   scrobblerFeature,
   discordRpcSettingsFeature,
+  lyricsFeature,
+  fullscreenFeature,
 ];
 
 /**
@@ -45,9 +49,14 @@ export async function bootstrapBymPage(
   const navbar = new NavbarManager(dom);
   navbar.start();
 
-  const stopPlayer = startPlayerTracking(500);
+  const stopPlayer = startPlayerTracking(250);
+  let lastForwardedKey = '';
   const stopForwarding = effect(() => {
-    platform.emit('PLAYER_STATE_CHANGED', playerSnapshot.value);
+    const snap = playerSnapshot.value;
+    const key = `${snap.ready}:${snap.isPlaying}:${Math.floor(snap.positionSec)}:${Math.floor(snap.durationSec)}:${snap.track?.id ?? ''}:${snap.track?.quality ?? ''}:${snap.track?.bitrate ?? 0}`;
+    if (key === lastForwardedKey) return;
+    lastForwardedKey = key;
+    platform.emit('PLAYER_STATE_CHANGED', snap);
   });
 
   const registry = new FeatureRegistry();

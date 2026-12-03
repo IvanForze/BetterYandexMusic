@@ -8,6 +8,8 @@ interface ExtendedPlayerState {
 interface ExtendedSonataPlayer {
   setVolume?: (vol: number) => void;
   pause?: () => void;
+  setProgress?: (seconds: number) => void;
+  resume?: () => Promise<void> | void;
 }
 
 interface ExtendedPlaybackController {
@@ -158,4 +160,115 @@ export function pauseNativePlayback(): boolean {
     }
   }
   return false;
+}
+
+/**
+ * Seeks Yandex Music playback to the given timestamp (in seconds) and optionally resumes playback.
+ */
+export function seekNativePlayback(seconds: number, resumeIfPaused = true): boolean {
+  const targetSec = Math.max(0, seconds);
+  try {
+    const activePlayer = getActivePlayer() as ExtendedSonataPlayer | null;
+    if (activePlayer?.setProgress) {
+      activePlayer.setProgress(targetSec);
+      if (resumeIfPaused && activePlayer.resume) {
+        void Promise.resolve(activePlayer.resume()).catch(() => {});
+      }
+      return true;
+    }
+  } catch {
+    // Fall through to native audio element
+  }
+
+  const nativeAudio = document.querySelector<HTMLMediaElement>(
+    'audio:not(#ym-sync-custom-audio), video:not(#ym-sync-custom-audio)',
+  );
+  if (nativeAudio && Number.isFinite(nativeAudio.duration)) {
+    nativeAudio.currentTime = Math.min(targetSec, nativeAudio.duration);
+    if (resumeIfPaused && nativeAudio.paused) {
+      void nativeAudio.play().catch(() => {});
+    }
+    return true;
+  }
+
+  return false;
+}
+
+function dispatchNativeClick(el: Element): void {
+  el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+  el.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true }));
+  if (el instanceof HTMLElement) {
+    el.click();
+  }
+}
+
+/**
+ * Returns true if Yandex Music's native desktop fullscreen player is currently open.
+ */
+export function isFullscreenOpen(): boolean {
+  return Boolean(document.querySelector(YM_SELECTORS.fullscreenRoot));
+}
+
+/**
+ * Opens Yandex Music's native fullscreen player by clicking the dedicated button or player cover.
+ */
+export function openNativeFullscreen(): boolean {
+  const dedicatedBtn = document.querySelector(YM_SELECTORS.fullscreenOpenButton);
+  if (dedicatedBtn) {
+    dispatchNativeClick(dedicatedBtn);
+    return true;
+  }
+
+  const coverImg = document.querySelector(
+    '[class*="AlbumCover_coverContainer"] img, [class*="VibePlayerBar_"] [class*="AlbumCover_cover"] img',
+  );
+  if (coverImg) {
+    dispatchNativeClick(coverImg);
+    return true;
+  }
+
+  const coverContainer = document.querySelector(
+    '[class*="coverContainer"], [class*="PlayerBarDesktopWithBackgroundProgressBar_coverContainer"]',
+  );
+  const coverBtn = coverContainer?.querySelector('button');
+  if (coverBtn) {
+    dispatchNativeClick(coverBtn);
+    return true;
+  }
+
+  const fallbacks = [
+    '[class*="PlayerBarDesktop_cover"]',
+    '[class*="PlayerBar_cover"]',
+    '[class*="PlayerBar_trackCover"]',
+    '[class*="VibePlayerBar_cover"]',
+    '[class*="PlayerBarDesktop_root"] img',
+    '[class*="PlayerBar_"] img',
+    '[class*="VibePlayerBar_"] img',
+  ];
+  for (const selector of fallbacks) {
+    const el = document.querySelector(selector);
+    if (!el) continue;
+    let current: Element | null = el;
+    for (let i = 0; i < 5 && current && current !== document.body; i++) {
+      dispatchNativeClick(current);
+      current = current.parentElement;
+    }
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Toggles Yandex Music's native desktop fullscreen player.
+ */
+export function toggleNativeFullscreen(): boolean {
+  if (isFullscreenOpen()) {
+    const closeBtn = document.querySelector(YM_SELECTORS.fullscreenCloseButton);
+    if (closeBtn) {
+      dispatchNativeClick(closeBtn);
+      return true;
+    }
+  }
+  return openNativeFullscreen();
 }

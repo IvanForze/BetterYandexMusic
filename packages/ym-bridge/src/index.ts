@@ -1,6 +1,14 @@
-export { YM_SELECTORS, findSettingsListContainer } from './selectors.ts';
+export { YM_SELECTORS, findSettingsListContainer, findPlayerLyricsButton } from './selectors.ts';
 export { getSonataCore, getActivePlayer, getRootModel, resetFiberCache } from './fiber.ts';
-export { getNativeVolume, setNativeVolume, pauseNativePlayback } from './controls.ts';
+export {
+  getNativeVolume,
+  setNativeVolume,
+  pauseNativePlayback,
+  seekNativePlayback,
+  isFullscreenOpen,
+  openNativeFullscreen,
+  toggleNativeFullscreen,
+} from './controls.ts';
 export { extractTrackSnapshot, extractPlayerSnapshot } from './track.ts';
 export {
   playerSnapshot,

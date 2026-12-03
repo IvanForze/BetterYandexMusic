@@ -1,5 +1,5 @@
 import { injectStyle } from '@bym/ui';
-import { YM_SELECTORS } from '@bym/ym-bridge';
+import { YM_SELECTORS, findPlayerLyricsButton } from '@bym/ym-bridge';
 import { render } from 'preact';
 import type { BymFeature } from '../registry.ts';
 import { QualityBadge } from './QualityBadge.tsx';
@@ -7,18 +7,6 @@ import qualityCss from './quality-indicator.css?inline';
 
 const HOST_ID = 'bym-quality-indicator-host';
 const STYLE_ID = 'bym-quality-indicator-styles';
-
-function findBottomPlayerLyricsButton(): Element | null {
-  const playerBars = document.querySelectorAll(YM_SELECTORS.playerBar);
-  for (const bar of playerBars) {
-    if (bar.closest(YM_SELECTORS.playerBarExcludedAncestors)) continue;
-    const lyricsBtn = bar.querySelector(YM_SELECTORS.playerLyricsButton);
-    if (lyricsBtn && !lyricsBtn.closest(YM_SELECTORS.playerBarExcludedAncestors)) {
-      return lyricsBtn;
-    }
-  }
-  return null;
-}
 
 /**
  * Displays a compact Lossless / HQ / Standard codec badge inside Yandex Music's
@@ -41,17 +29,19 @@ export const qualityIndicatorFeature: BymFeature = {
     };
 
     const tryMount = () => {
+      const lyricsBtn = findPlayerLyricsButton();
+      const parent = lyricsBtn?.parentNode;
+      if (!lyricsBtn || !parent) return;
+
       if (
         mountedHost &&
         document.contains(mountedHost) &&
+        mountedHost.parentNode === parent &&
+        mountedHost.nextSibling === lyricsBtn &&
         !mountedHost.closest(YM_SELECTORS.playerBarExcludedAncestors)
       ) {
         return;
       }
-
-      const lyricsBtn = findBottomPlayerLyricsButton();
-      const parent = lyricsBtn?.parentNode;
-      if (!lyricsBtn || !parent) return;
 
       unmount();
 
@@ -70,11 +60,15 @@ export const qualityIndicatorFeature: BymFeature = {
 
     const stopPlayerWatch = ctx.dom.onElement(YM_SELECTORS.playerBar, tryMount);
     const stopLyricsBtnWatch = ctx.dom.onElement(YM_SELECTORS.playerLyricsButton, tryMount);
+    const stopRouteWatch = ctx.dom.onRouteChange(() => {
+      window.setTimeout(tryMount, 50);
+    });
     tryMount();
 
     return () => {
       stopPlayerWatch();
       stopLyricsBtnWatch();
+      stopRouteWatch();
       unmount();
       removeCss();
     };
