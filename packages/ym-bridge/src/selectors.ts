@@ -25,6 +25,7 @@ export const YM_SELECTORS = {
     'button[aria-label*="текстомузыку"], button[aria-label*="Lyrics"], [class*="lyricsButton"], [class*="LyricsButton"]',
   playerPauseButton:
     '[class*="BaseSonataControlsDesktop_playButton"], [aria-label="Пауза"], [aria-label="Pause"]',
+  releaseNotesButton: '[data-test-id="RELEASE_NOTES_BUTTON"]',
   playerProbe:
     '[class*="player"], [class*="Player"], [class*="Bar_root"], [data-test-id="PLAY_BUTTON"]',
 } as const;

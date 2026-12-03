@@ -5,6 +5,7 @@ import { DomObserver, playerSnapshot, startPlayerTracking } from '@bym/ym-bridge
 import { effect } from '@preact/signals';
 import { qualityIndicatorFeature } from './quality-indicator/index.tsx';
 import { type BymFeature, FeatureRegistry } from './registry.ts';
+import { releaseNotesFeature } from './release-notes/index.tsx';
 import { scaleChangerFeature } from './scale-changer/index.tsx';
 import { settingsFeature } from './settings/index.tsx';
 import { sleepTimerFeature } from './sleep-timer/index.tsx';
@@ -21,6 +22,7 @@ const DEFAULT_FEATURES: BymFeature[] = [
   themesFeature,
   sleepTimerFeature,
   qualityIndicatorFeature,
+  releaseNotesFeature,
 ];
 
 /**
