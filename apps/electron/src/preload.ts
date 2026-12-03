@@ -1,5 +1,12 @@
 import { type ElectronPreloadBridge, assertAllowedProxyUrl } from '@bym/platform';
-import type { BridgeEventMap, BridgeEventName, BridgeMethod, BridgeRequestMap } from '@bym/types';
+import type {
+  BridgeEventMap,
+  BridgeEventName,
+  BridgeMethod,
+  BridgeRequestMap,
+  PlayerSnapshot,
+} from '@bym/types';
+import { DiscordRpcController } from './discord-rpc.ts';
 
 interface ElectronPreloadModule {
   contextBridge?: {
@@ -16,6 +23,17 @@ const electron = require('electron') as ElectronPreloadModule;
 
 const APP_VERSION = '1.4.1';
 const listeners = new Map<BridgeEventName, Set<(payload: unknown) => void>>();
+
+const discordRpc = new DiscordRpcController();
+let initialDiscordEnabled = true;
+try {
+  if (typeof localStorage !== 'undefined') {
+    initialDiscordEnabled = localStorage.getItem('ymDiscordRpcEnabled') !== 'false';
+  }
+} catch {
+  initialDiscordEnabled = true;
+}
+discordRpc.start(initialDiscordEnabled);
 
 async function handleInvoke<M extends BridgeMethod>(
   method: M,
@@ -52,7 +70,15 @@ const bridgeApi: ElectronPreloadBridge = {
   version: APP_VERSION,
   invoke: handleInvoke,
   emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]) {
-    // Hook point for Wave 2 Node-side consumers (e.g. Discord Rich Presence)
+    if (event === 'PLAYER_STATE_CHANGED') {
+      discordRpc.onPlayerState(payload as PlayerSnapshot);
+    } else if (event === 'SETTINGS_CHANGED') {
+      const change = payload as BridgeEventMap['SETTINGS_CHANGED'];
+      if (change.key === 'ymDiscordRpcEnabled') {
+        discordRpc.setEnabled(change.value !== false && change.value !== 'false');
+      }
+    }
+
     const set = listeners.get(event);
     if (!set) return;
     for (const cb of set) {

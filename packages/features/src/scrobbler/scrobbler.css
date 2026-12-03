@@ -1,0 +1,53 @@
+#bym-settings-root .bym-scrobbler-block {
+  max-width: 440px;
+}
+
+#bym-settings-root .bym-scrobbler-status {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--bym-set-text-secondary);
+  margin-bottom: 8px;
+}
+
+#bym-settings-root .bym-scrobbler-status strong {
+  color: var(--bym-set-text-primary);
+  font-weight: 600;
+}
+
+#bym-settings-root .bym-scrobbler-hint {
+  font-size: 11px;
+  color: var(--bym-set-text-tertiary);
+  margin-bottom: 6px;
+}
+
+#bym-settings-root .bym-scrobbler-link {
+  color: var(--bym-set-accent-text);
+  text-decoration: underline;
+}
+
+#bym-settings-root .bym-scrobbler-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+#bym-settings-root .bym-scrobbler-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#bym-settings-root .bym-scrobbler-msg {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+#bym-settings-root .bym-scrobbler-msg--error {
+  color: #ff6b6b;
+}
+
+#bym-settings-root .bym-scrobbler-msg--ok {
+  color: #10b981;
+}

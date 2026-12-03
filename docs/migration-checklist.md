@@ -18,8 +18,8 @@
 - [x] Уведомления об обновлениях (`release-notes` — модалка «Что нового», кнопка в `/settings`, тост и GitHub Releases)
 
 ## Волна 2 — Интеграции и тексты
-- [ ] Скробблер Last.fm / ListenBrainz (`scrobbler`)
-- [ ] Discord Rich Presence в `apps/electron` preload (`discord`)
+- [x] Скробблер Last.fm / ListenBrainz (`scrobbler` — MD5, API через `PlatformBridge`, трекер, секция «Скроблинг» в `/settings`)
+- [x] Discord Rich Presence (`apps/electron/src/discord-rpc.ts` в Electron preload + тумблер в `/settings` для десктопа)
 - [ ] Синхронизированные тексты (`lrclib`, сайдбар, подсветка)
 - [ ] Полноэкранный плеер (`fullscreen`)
 - [ ] Перевод текстов, оценки РЗТ и Genius (`translation`, `rzt-api`, `genius-api`)
