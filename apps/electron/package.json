@@ -1,0 +1,15 @@
+{
+  "name": "@bym/electron",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bym/features": "workspace:*",
+    "@bym/platform": "workspace:*",
+    "@bym/types": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

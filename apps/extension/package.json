@@ -1,0 +1,17 @@
+{
+  "name": "@bym/extension",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bym/features": "workspace:*",
+    "@bym/platform": "workspace:*",
+    "@bym/types": "workspace:*",
+    "preact": "^10.26.4"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "dev": "tsx scripts/build.ts --watch",
+    "typecheck": "tsc --noEmit"
+  }
+}

@@ -1,0 +1,97 @@
+:root {
+  --bym-popover-bg: rgba(28, 28, 32, 0.78);
+  --bym-popover-border: rgba(255, 255, 255, 0.08);
+  --bym-popover-text: #ffffff;
+  --bym-popover-text-muted: rgba(255, 255, 255, 0.6);
+  --bym-popover-item-bg: rgba(255, 255, 255, 0.04);
+  --bym-popover-item-border: rgba(255, 255, 255, 0.06);
+  --bym-popover-item-hover-bg: rgba(255, 255, 255, 0.09);
+  --bym-popover-item-hover-border: rgba(255, 255, 255, 0.12);
+  --bym-popover-close-btn: #a0a0a5;
+  --bym-popover-close-btn-hover: #ffffff;
+  --bym-popover-shadow: rgba(0, 0, 0, 0.5);
+  --bym-popover-active: #ffdb4d;
+  --bym-font: "YS Text", "Yandex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :where(
+      :root:not([data-bym-theme]):not(.ym-dark-theme):not(.ym-black-theme)
+        body:not(.ym-dark-theme):not(.ym-black-theme)
+    )
+    .bym-popover {
+    --bym-popover-bg: rgba(255, 255, 255, 0.85);
+    --bym-popover-border: rgba(0, 0, 0, 0.08);
+    --bym-popover-text: #111111;
+    --bym-popover-text-muted: rgba(0, 0, 0, 0.58);
+    --bym-popover-item-bg: rgba(0, 0, 0, 0.03);
+    --bym-popover-item-border: rgba(0, 0, 0, 0.06);
+    --bym-popover-item-hover-bg: rgba(0, 0, 0, 0.06);
+    --bym-popover-item-hover-border: rgba(0, 0, 0, 0.1);
+    --bym-popover-close-btn: rgba(0, 0, 0, 0.45);
+    --bym-popover-close-btn-hover: #000000;
+    --bym-popover-shadow: rgba(0, 0, 0, 0.14);
+    --bym-popover-active: #b89200;
+  }
+}
+
+:root:not([data-bym-theme]) .ym-light-theme .bym-popover,
+html.ym-light-theme:not([data-bym-theme]) .bym-popover,
+html.theme-light:not([data-bym-theme]) .bym-popover,
+[data-theme="light"]:not([data-bym-theme]) .bym-popover {
+  --bym-popover-bg: rgba(255, 255, 255, 0.85);
+  --bym-popover-border: rgba(0, 0, 0, 0.08);
+  --bym-popover-text: #111111;
+  --bym-popover-text-muted: rgba(0, 0, 0, 0.58);
+  --bym-popover-item-bg: rgba(0, 0, 0, 0.03);
+  --bym-popover-item-border: rgba(0, 0, 0, 0.06);
+  --bym-popover-item-hover-bg: rgba(0, 0, 0, 0.06);
+  --bym-popover-item-hover-border: rgba(0, 0, 0, 0.1);
+  --bym-popover-close-btn: rgba(0, 0, 0, 0.45);
+  --bym-popover-close-btn-hover: #000000;
+  --bym-popover-shadow: rgba(0, 0, 0, 0.14);
+  --bym-popover-active: #b89200;
+}
+
+.bym-popover {
+  position: fixed;
+  z-index: 999999;
+  width: 290px;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid var(--bym-popover-border);
+  background: var(--bym-popover-bg);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: 0 16px 48px var(--bym-popover-shadow);
+  color: var(--bym-popover-text);
+  font-family: var(--bym-font);
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.bym-navbar-item-injected.bym-collapsed .bym-navbar-text {
+  display: none !important;
+}
+
+:where(.bym-navbar-btn) {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.bym-navbar-link-fallback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}

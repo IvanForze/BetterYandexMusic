@@ -1,0 +1,62 @@
+import type {
+  AppInfo,
+  BridgeEventMap,
+  BridgeEventName,
+  BridgeMethod,
+  BridgeRequestMap,
+  CleanupFn,
+  FileDialogResult,
+  NetFetchRequest,
+  NetFetchResponse,
+  PlatformKind,
+} from '@bym/types';
+
+export interface StorageAdapter {
+  get<T>(key: string, fallback: T): Promise<T>;
+  set<T>(key: string, value: T): Promise<void>;
+  remove(key: string): Promise<void>;
+}
+
+export interface NetAdapter {
+  fetch(req: NetFetchRequest): Promise<NetFetchResponse>;
+}
+
+export interface FileDialogAdapter {
+  selectDirectory(options?: { title?: string; defaultPath?: string }): Promise<FileDialogResult>;
+  showSaveDialog(options?: { title?: string; defaultPath?: string }): Promise<FileDialogResult>;
+}
+
+export interface PlatformBridge {
+  readonly kind: PlatformKind;
+  readonly storage: StorageAdapter;
+  readonly net: NetAdapter;
+  readonly files: FileDialogAdapter;
+  getAppInfo(): Promise<AppInfo>;
+  emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]): void;
+  on<E extends BridgeEventName>(
+    event: E,
+    listener: (payload: BridgeEventMap[E]) => void,
+  ): CleanupFn;
+  dispose(): void;
+}
+
+/** Shape exposed to Electron's page world by bym-preload.cjs */
+export interface ElectronPreloadBridge {
+  readonly platform: 'electron';
+  readonly version: string;
+  invoke<M extends BridgeMethod>(
+    method: M,
+    params: BridgeRequestMap[M]['params'],
+  ): Promise<BridgeRequestMap[M]['result']>;
+  emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]): void;
+  on<E extends BridgeEventName>(
+    event: E,
+    listener: (payload: BridgeEventMap[E]) => void,
+  ): CleanupFn;
+}
+
+declare global {
+  interface Window {
+    __bymBridge?: ElectronPreloadBridge;
+  }
+}

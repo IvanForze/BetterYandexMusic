@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "BetterYandexMusic",
+  "version": "1.4.1",
+  "description": "Кастомизация, совместное прослушивание и расширения для Яндекс Музыки.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://music.yandex.ru/*",
+    "*://*.music.yandex.ru/*",
+    "https://lrclib.net/*",
+    "https://soundcloud.com/*",
+    "https://api-v2.soundcloud.com/*",
+    "https://*.sndcdn.com/*",
+    "https://translate.googleapis.com/*",
+    "https://ws.audioscrobbler.com/*",
+    "https://api.listenbrainz.org/*",
+    "https://risazatvorchestvo.com/*",
+    "https://genius.com/*",
+    "https://*.genius.com/*",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://music.yandex.ru/*"],
+      "js": ["isolated.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://music.yandex.ru/*"],
+      "js": ["main.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

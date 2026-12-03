@@ -1,0 +1,16 @@
+{
+  "name": "@bym/ym-bridge",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@bym/types": "workspace:*",
+    "@preact/signals": "^2.0.1"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

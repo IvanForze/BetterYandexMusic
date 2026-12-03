@@ -1,0 +1,20 @@
+{
+  "name": "@bym/features",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@bym/platform": "workspace:*",
+    "@bym/types": "workspace:*",
+    "@bym/ui": "workspace:*",
+    "@bym/ym-bridge": "workspace:*",
+    "@preact/signals": "^2.0.1",
+    "preact": "^10.26.4"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

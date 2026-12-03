@@ -1,0 +1,122 @@
+.bym-scale-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: rgba(20, 20, 26, 0.88);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 14px;
+  font-family: "Yandex Sans Text", "YS Text", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 999999;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s
+    cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bym-scale-toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.bym-scale-toast-percent {
+  color: #ffcc00;
+}
+
+#bym-settings-root .bym-scale-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin-top: 10px;
+}
+
+#bym-settings-root .bym-scale-step-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--bym-set-border);
+  background: var(--bym-set-bg-secondary);
+  color: var(--bym-set-text-primary);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+  font-family: inherit;
+}
+
+#bym-settings-root .bym-scale-step-btn:hover {
+  background: var(--bym-set-bg-tertiary);
+}
+
+#bym-settings-root .bym-scale-slider {
+  flex: 1;
+  cursor: pointer;
+  accent-color: var(--bym-set-accent);
+}
+
+#bym-settings-root .bym-scale-value {
+  min-width: 52px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--bym-set-accent-text);
+}
+
+#bym-settings-root .bym-scale-reset-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--bym-set-border);
+  background: var(--bym-set-bg-secondary);
+  color: var(--bym-set-text-primary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+  font-family: inherit;
+}
+
+#bym-settings-root .bym-scale-reset-btn:hover {
+  background: var(--bym-set-bg-tertiary);
+}
+
+#bym-settings-root .bym-scale-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+#bym-settings-root .bym-scale-preset-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--bym-set-border);
+  background: var(--bym-set-bg-secondary);
+  color: var(--bym-set-text-secondary);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  font-family: inherit;
+}
+
+#bym-settings-root .bym-scale-preset-btn:hover,
+#bym-settings-root .bym-scale-preset-btn--active {
+  background: var(--bym-set-bg-tertiary);
+  color: var(--bym-set-text-primary);
+}

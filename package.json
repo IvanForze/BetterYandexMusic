@@ -1,35 +1,38 @@
 {
   "name": "betteryandexmusic",
   "version": "1.4.1",
-  "description": "Better Yandex Music",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "start:tunnel": "node server-tunnel.js",
-    "build": "node build.js",
-    "build:deb": "node build.js && npm --prefix yandex-sync-installer run dist:deb",
-    "build:appimage": "node build.js && npm --prefix yandex-sync-installer run dist:appimage",
-    "build:linux": "node build.js && npm --prefix yandex-sync-installer run dist:linux",
-    "build:win": "node build.js && npm --prefix yandex-sync-installer run dist:win",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
+  "private": true,
+  "description": "BetterYandexMusic — TypeScript + Preact + Vite monorepo",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "type": "commonjs",
-  "dependencies": {
-    "cloudflared": "^0.7.1",
-    "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "socket.io": "^4.8.3"
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm run build:extension && pnpm run build:electron && pnpm run build:installer",
+    "build:extension": "pnpm --filter @bym/extension build",
+    "build:electron": "pnpm --filter @bym/electron build",
+    "build:installer": "pnpm --filter @bym/electron build && pnpm --filter @bym/installer build",
+    "dev:extension": "pnpm --filter @bym/extension dev",
+    "dev:installer": "pnpm --filter @bym/installer dev",
+    "patch:desktop": "pnpm --filter @bym/electron build && pnpm --filter @bym/patcher patch",
+    "unpatch:desktop": "pnpm --filter @bym/patcher unpatch",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
-    "@babel/generator": "^7.29.7",
-    "@babel/parser": "^7.29.7",
-    "@babel/traverse": "^7.29.7",
-    "@vercel/ncc": "^0.44.1"
-  },
-  "overrides": {
-    "axios": "^1.7.4"
+    "@biomejs/biome": "^1.9.4",
+    "@preact/preset-vite": "^2.10.2",
+    "@types/chrome": "^0.0.320",
+    "@types/node": "^22.15.0",
+    "happy-dom": "^17.4.4",
+    "preact": "^10.26.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
   }
 }

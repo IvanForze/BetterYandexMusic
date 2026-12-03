@@ -1,0 +1,57 @@
+{
+  "name": "@bym/installer",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "description": "Installer and patcher for BetterYandexMusic",
+  "dependencies": {
+    "@bym/patcher": "workspace:*",
+    "@electron/asar": "^3.2.14",
+    "@electron/fuses": "^1.8.0",
+    "preact": "^10.26.4"
+  },
+  "devDependencies": {
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "dev": "tsx scripts/build.ts && electron .",
+    "dist:mac": "pnpm run build && electron-builder --mac",
+    "dist:win": "pnpm run build && electron-builder --win",
+    "dist:linux": "pnpm run build && electron-builder --linux",
+    "typecheck": "tsc --noEmit"
+  },
+  "build": {
+    "appId": "com.better.yandexmusic.installer",
+    "productName": "BetterYandexMusic Installer",
+    "files": ["dist/**/*", "public/**/*"],
+    "directories": {
+      "output": "release"
+    },
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": ["bym-preload.cjs", "bym-page.js"]
+      }
+    ],
+    "mac": {
+      "target": ["dmg"],
+      "icon": "public/Icon-iOS-Default-1024x1024@1x.png"
+    },
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64", "arm64"] }],
+      "icon": "public/Icon.png"
+    },
+    "linux": {
+      "category": "Audio",
+      "target": [
+        { "target": "AppImage", "arch": ["x64", "arm64"] },
+        { "target": "deb", "arch": ["x64", "arm64"] }
+      ],
+      "icon": "public/Icon.png"
+    }
+  }
+}

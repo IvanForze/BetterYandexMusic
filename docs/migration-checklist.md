@@ -1,0 +1,32 @@
+# Чеклист переноса фич
+
+## Этап 0 — Фундамент
+- [x] Monorepo (`pnpm workspaces`) + TypeScript (`strict: true`) + Vite + Preact + Biome + Vitest
+- [x] `@bym/types` — типы Sonata, RootModel, IPC-сообщений, настроек и `FeatureModule`
+- [x] `@bym/platform` — `PlatformBridge` для Extension и Electron (совместимые ключи хранилища)
+- [x] `@bym/ym-bridge` — `getSonataCore`, `getActivePlayer`, `getRootModel`, реактивный `playerStore` (Signals), единый `DomObserver`
+- [x] `@bym/ui` — Preact-монтирование, CSS-токены, менеджер кнопок навбара, компоненты настроек
+- [x] `@bym/patcher` — единый движок патчинга `app.asar` с бесшовным обновлением старых установок
+- [x] `apps/extension` (MV3), `apps/electron` (`bym-preload.cjs` + `bym-page.js`), `apps/installer` (Electron + Preact)
+
+## Волна 1 — Базовые фичи
+- [x] Модульный реестр настроек в `/settings` (`settings` feature + UI-примитивы 1-в-1 в стиле ЯМ)
+- [x] Масштабирование интерфейса (`scale-changer` — горячие клавиши, колесо мыши, HUD-тост и настройки)
+- [x] Темы оформления + поповер тем (`themes` — пресеты, кастомная палитра, кнопка в навбаре и Preact-поповер)
+- [ ] Таймер сна (`sleep-timer`)
+- [ ] Индикатор качества (`quality-indicator`)
+- [ ] Уведомления об обновлениях (`release-notes`)
+
+## Волна 2 — Интеграции и тексты
+- [ ] Скробблер Last.fm / ListenBrainz (`scrobbler`)
+- [ ] Discord Rich Presence в `apps/electron` preload (`discord`)
+- [ ] Синхронизированные тексты (`lrclib`, сайдбар, подсветка)
+- [ ] Полноэкранный плеер (`fullscreen`)
+- [ ] Перевод текстов, оценки РЗТ и Genius (`translation`, `rzt-api`, `genius-api`)
+
+## Волна 3 — Крупные подсистемы
+- [ ] Local Wrapped (`wrapped-db`, трекер, графики, UI на Preact, stories)
+- [ ] SoundCloud (`api`, `search`, `import`, `custom-audio`, `player-faker`)
+- [ ] Загрузчик треков и альбомов (`auth`, `api`, `decrypt`, `tags/zip`, `queue`, UI)
+- [ ] Моя волна / Vibe Enhancer (`vibe-core`, `vibe-popover`, `vibe-feed`, секции)
+- [ ] Совместная синхронизация (сервер + `sync-popover` + `socket-client`)

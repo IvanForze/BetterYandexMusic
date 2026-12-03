@@ -1,0 +1,361 @@
+/*
+ * Isolated theme tokens for BetterYandexMusic settings block inside `/settings`.
+ * 1) When a custom BYM theme is active (`[data-bym-theme]`), uses `--bym-*` variables.
+ * 2) Otherwise inherits native Yandex Music tokens (`--ym-controls-color-*`),
+ *    supporting both native dark/black and light themes seamlessly.
+ */
+#bym-settings-root {
+  --bym-set-text-primary: var(
+    --bym-text-primary,
+    var(--ym-controls-color-primary-text-enabled_variant, #ffffff)
+  );
+  --bym-set-text-secondary: var(
+    --bym-text-secondary,
+    var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.6))
+  );
+  --bym-set-text-tertiary: var(
+    --bym-text-tertiary,
+    var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.5))
+  );
+  --bym-set-bg-secondary: var(
+    --bym-bg-secondary,
+    var(--ym-controls-color-secondary-default-enabled, rgba(255, 255, 255, 0.08))
+  );
+  --bym-set-bg-tertiary: var(
+    --bym-bg-tertiary,
+    var(--ym-controls-color-secondary-default-hovered, rgba(255, 255, 255, 0.14))
+  );
+  --bym-set-divider: var(
+    --bym-border-primary,
+    var(--ym-outline-color-primary-disabled, rgba(255, 255, 255, 0.08))
+  );
+  --bym-set-border: var(
+    --bym-border-primary,
+    var(--ym-controls-color-secondary-outline-disabled_stroke, rgba(255, 255, 255, 0.14))
+  );
+  --bym-set-accent: var(--bym-accent, #ffdb4d);
+  --bym-set-accent-text: var(--bym-accent, #ffdb4d);
+  --bym-set-option-bg: var(--bym-option-bg, #202020);
+  --bym-set-option-text: var(--bym-option-text, #ffffff);
+  --bym-set-select-arrow: var(
+    --bym-select-arrow,
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+")
+  );
+
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Yandex Sans Text", "YS Text", Arial, sans-serif;
+  color: var(--bym-set-text-primary);
+}
+
+@media (prefers-color-scheme: light) {
+  :where(
+      :root:not([data-bym-theme]):not(.ym-dark-theme):not(.ym-black-theme)
+        body:not(.ym-dark-theme):not(.ym-black-theme)
+    )
+    #bym-settings-root {
+    --bym-set-text-primary: var(--ym-controls-color-primary-text-enabled_variant, #1a1a1a);
+    --bym-set-text-secondary: var(--ym-controls-color-primary-text-enabled, rgba(0, 0, 0, 0.6));
+    --bym-set-text-tertiary: var(--ym-controls-color-primary-text-enabled, rgba(0, 0, 0, 0.5));
+    --bym-set-bg-secondary: var(--ym-controls-color-secondary-default-enabled, rgba(0, 0, 0, 0.05));
+    --bym-set-bg-tertiary: var(--ym-controls-color-secondary-default-hovered, rgba(0, 0, 0, 0.1));
+    --bym-set-divider: var(--ym-outline-color-primary-disabled, rgba(0, 0, 0, 0.08));
+    --bym-set-border: var(
+      --ym-controls-color-secondary-outline-disabled_stroke,
+      rgba(0, 0, 0, 0.15)
+    );
+    --bym-set-accent-text: #9a6700;
+    --bym-set-option-bg: #ffffff;
+    --bym-set-option-text: #1a1a1a;
+    --bym-set-select-arrow: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
+  }
+}
+
+:root:not([data-bym-theme]) .ym-light-theme #bym-settings-root,
+html.ym-light-theme:not([data-bym-theme]) #bym-settings-root {
+  --bym-set-text-primary: var(--ym-controls-color-primary-text-enabled_variant, #1a1a1a);
+  --bym-set-text-secondary: var(--ym-controls-color-primary-text-enabled, rgba(0, 0, 0, 0.6));
+  --bym-set-text-tertiary: var(--ym-controls-color-primary-text-enabled, rgba(0, 0, 0, 0.5));
+  --bym-set-bg-secondary: var(--ym-controls-color-secondary-default-enabled, rgba(0, 0, 0, 0.05));
+  --bym-set-bg-tertiary: var(--ym-controls-color-secondary-default-hovered, rgba(0, 0, 0, 0.1));
+  --bym-set-divider: var(--ym-outline-color-primary-disabled, rgba(0, 0, 0, 0.08));
+  --bym-set-border: var(--ym-controls-color-secondary-outline-disabled_stroke, rgba(0, 0, 0, 0.15));
+  --bym-set-accent-text: #9a6700;
+  --bym-set-option-bg: #ffffff;
+  --bym-set-option-text: #1a1a1a;
+  --bym-set-select-arrow: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
+}
+
+:root:not([data-bym-theme]) .ym-dark-theme #bym-settings-root,
+:root:not([data-bym-theme]) .ym-black-theme #bym-settings-root,
+html.ym-dark-theme:not([data-bym-theme]) #bym-settings-root,
+html.ym-black-theme:not([data-bym-theme]) #bym-settings-root {
+  --bym-set-text-primary: var(--ym-controls-color-primary-text-enabled_variant, #ffffff);
+  --bym-set-text-secondary: var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.6));
+  --bym-set-text-tertiary: var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.5));
+  --bym-set-bg-secondary: var(
+    --ym-controls-color-secondary-default-enabled,
+    rgba(255, 255, 255, 0.08)
+  );
+  --bym-set-bg-tertiary: var(
+    --ym-controls-color-secondary-default-hovered,
+    rgba(255, 255, 255, 0.14)
+  );
+  --bym-set-divider: var(--ym-outline-color-primary-disabled, rgba(255, 255, 255, 0.08));
+  --bym-set-border: var(
+    --ym-controls-color-secondary-outline-disabled_stroke,
+    rgba(255, 255, 255, 0.14)
+  );
+  --bym-set-accent-text: #ffdb4d;
+  --bym-set-option-bg: #202020;
+  --bym-set-option-text: #ffffff;
+  --bym-set-select-arrow: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iNiA5IDEyIDE1IDE4IDkiPjwvcG9seWxpbmU+PC9zdmc+");
+}
+
+#bym-settings-root .bym-settings-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 0 8px;
+}
+
+#bym-settings-root .bym-settings-group:not(:first-child) .bym-settings-group-header {
+  padding-top: 16px;
+}
+
+#bym-settings-root .bym-settings-group-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--bym-set-text-primary);
+}
+
+#bym-settings-root .bym-settings-group-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#bym-settings-root .bym-settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 0;
+  min-height: 52px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--bym-set-divider);
+}
+
+#bym-settings-root .bym-settings-item-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16px;
+}
+
+#bym-settings-root .bym-settings-item-right {
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+#bym-settings-root .bym-settings-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--bym-set-text-primary);
+}
+
+#bym-settings-root .bym-settings-item-desc {
+  font-size: 13px;
+  line-height: 17px;
+  margin-bottom: 8px;
+  color: var(--bym-set-text-secondary);
+}
+
+#bym-settings-root .bym-settings-item-body {
+  margin-top: 8px;
+}
+
+#bym-settings-root .bym-settings-btn-primary {
+  background: var(--bym-set-accent);
+  color: #000000;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+  font-family: inherit;
+}
+
+#bym-settings-root .bym-settings-btn-primary:hover {
+  opacity: 0.9;
+}
+
+#bym-settings-root .bym-settings-btn-primary:active {
+  transform: scale(0.97);
+}
+
+#bym-settings-root .bym-settings-btn-secondary {
+  background: var(--bym-set-bg-secondary);
+  color: var(--bym-set-text-primary);
+  border: 1px solid var(--bym-set-border);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+  font-family: inherit;
+}
+
+#bym-settings-root .bym-settings-btn-secondary:hover {
+  background: var(--bym-set-bg-tertiary);
+}
+
+#bym-settings-root .bym-settings-btn-pill {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--bym-set-bg-secondary);
+  color: var(--bym-set-accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease;
+  font-family: inherit;
+}
+
+#bym-settings-root .bym-settings-btn-pill:hover {
+  background: var(--bym-set-bg-tertiary);
+}
+
+#bym-settings-root .bym-settings-input {
+  background: var(--bym-set-bg-secondary);
+  border: 1px solid var(--bym-set-border);
+  color: var(--bym-set-text-primary);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#bym-settings-root .bym-settings-input:focus {
+  border-color: var(--bym-set-accent);
+  background: var(--bym-set-bg-tertiary);
+}
+
+#bym-settings-root .bym-settings-input::placeholder {
+  color: var(--bym-set-text-tertiary);
+}
+
+#bym-settings-root .bym-settings-select {
+  background-color: var(--bym-set-bg-secondary);
+  border: 1px solid var(--bym-set-border);
+  color: var(--bym-set-text-primary);
+  padding: 7px 36px 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: var(--bym-set-select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+#bym-settings-root .bym-settings-select:focus {
+  border-color: var(--bym-set-accent);
+  background-color: var(--bym-set-bg-tertiary);
+}
+
+#bym-settings-root .bym-settings-select option {
+  background: var(--bym-set-option-bg);
+  color: var(--bym-set-option-text);
+}
+
+/* Native 1:1 Yandex Music toggle switch */
+#bym-settings-root .bym-switch {
+  position: relative;
+  display: inline-block;
+  width: 2rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+#bym-settings-root .bym-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+#bym-settings-root .bym-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--ym-radius-size-xxxl, 6.25rem);
+  background-color: var(--ym-controls-color-secondary-default-enabled, hsla(0, 0%, 100%, 0.08));
+  backdrop-filter: saturate(180%) blur(0.9375rem);
+  -webkit-backdrop-filter: saturate(180%) blur(0.9375rem);
+  transition: background-color var(--ym-duration-transition, 0.3s);
+}
+
+#bym-settings-root .bym-switch:hover .bym-slider {
+  background-color: var(--ym-controls-color-secondary-default-hovered, hsla(0, 0%, 100%, 0.12));
+}
+
+#bym-settings-root .bym-slider::before {
+  position: absolute;
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  top: 0.125rem;
+  left: 0.125rem;
+  border-radius: var(--ym-radius-size-round, 50%);
+  background-color: var(
+    --ym-controls-color-secondary-on_default-enabled_variant,
+    hsla(0, 0%, 100%, 0.5)
+  );
+  transition: transform var(--ym-duration-transition, 0.3s), background-color
+    var(--ym-duration-transition, 0.3s);
+}
+
+#bym-settings-root .bym-switch input:checked + .bym-slider {
+  background-color: var(--ym-controls-color-primary-default-enabled, #ff0);
+}
+
+#bym-settings-root .bym-switch:hover input:checked + .bym-slider {
+  background-color: var(--ym-controls-color-primary-default-hovered, #dada0b);
+}
+
+#bym-settings-root .bym-switch input:checked + .bym-slider::before {
+  transform: translateX(var(--ym-spacer-size-m, 0.75rem));
+  background-color: var(--ym-controls-color-primary-on_default-enabled, #000000);
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  #bym-settings-root .bym-slider,
+  #bym-settings-root .bym-slider::before {
+    transition: none;
+  }
+}

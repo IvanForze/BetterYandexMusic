@@ -1,0 +1,90 @@
+import { type ElectronPreloadBridge, assertAllowedProxyUrl } from '@bym/platform';
+import type { BridgeEventMap, BridgeEventName, BridgeMethod, BridgeRequestMap } from '@bym/types';
+
+interface ElectronPreloadModule {
+  contextBridge?: {
+    exposeInMainWorld(apiKey: string, api: unknown): void;
+  };
+  ipcRenderer: {
+    invoke(channel: string, payload?: unknown): Promise<unknown>;
+  };
+}
+
+// Loaded dynamically inside Yandex Music's Electron preload runtime
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const electron = require('electron') as ElectronPreloadModule;
+
+const APP_VERSION = '1.4.1';
+const listeners = new Map<BridgeEventName, Set<(payload: unknown) => void>>();
+
+async function handleInvoke<M extends BridgeMethod>(
+  method: M,
+  params: BridgeRequestMap[M]['params'],
+): Promise<BridgeRequestMap[M]['result']> {
+  switch (method) {
+    case 'GET_APP_INFO':
+      return { version: APP_VERSION, platform: 'electron' } as BridgeRequestMap[M]['result'];
+    case 'NET_FETCH': {
+      const req = params as BridgeRequestMap['NET_FETCH']['params'];
+      assertAllowedProxyUrl(req.url);
+      return (await electron.ipcRenderer.invoke(
+        'bym-net-fetch',
+        req,
+      )) as BridgeRequestMap[M]['result'];
+    }
+    case 'SELECT_DIRECTORY':
+      return (await electron.ipcRenderer.invoke(
+        'bym-select-directory',
+        params,
+      )) as BridgeRequestMap[M]['result'];
+    case 'SHOW_SAVE_DIALOG':
+      return (await electron.ipcRenderer.invoke(
+        'bym-show-save-dialog',
+        params,
+      )) as BridgeRequestMap[M]['result'];
+    default:
+      throw new Error(`Unsupported Electron preload method: ${method}`);
+  }
+}
+
+const bridgeApi: ElectronPreloadBridge = {
+  platform: 'electron',
+  version: APP_VERSION,
+  invoke: handleInvoke,
+  emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]) {
+    // Hook point for Wave 2 Node-side consumers (e.g. Discord Rich Presence)
+    const set = listeners.get(event);
+    if (!set) return;
+    for (const cb of set) {
+      try {
+        cb(payload);
+      } catch (err) {
+        console.error(`[BYM Preload] Event listener error for ${event}:`, err);
+      }
+    }
+  },
+  on<E extends BridgeEventName>(event: E, listener: (payload: BridgeEventMap[E]) => void) {
+    let set = listeners.get(event);
+    if (!set) {
+      set = new Set();
+      listeners.set(event, set);
+    }
+    const wrapped = listener as (payload: unknown) => void;
+    set.add(wrapped);
+    return () => {
+      set?.delete(wrapped);
+    };
+  },
+};
+
+try {
+  if (electron.contextBridge && typeof electron.contextBridge.exposeInMainWorld === 'function') {
+    electron.contextBridge.exposeInMainWorld('__bymBridge', bridgeApi);
+  } else if (typeof window !== 'undefined') {
+    window.__bymBridge = bridgeApi;
+  }
+} catch {
+  if (typeof window !== 'undefined') {
+    window.__bymBridge = bridgeApi;
+  }
+}

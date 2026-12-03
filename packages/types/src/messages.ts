@@ -1,0 +1,102 @@
+import type { PlayerSnapshot } from './sonata.ts';
+
+export type PlatformKind = 'extension' | 'electron';
+
+export const BYM_BRIDGE_CHANNEL = 'bym-bridge' as const;
+
+export interface NetFetchRequest {
+  url: string;
+  method?: 'GET' | 'POST';
+  headers?: Record<string, string>;
+  body?: string;
+  responseType?: 'text' | 'json' | 'base64';
+  timeoutMs?: number;
+}
+
+export interface NetFetchResponse {
+  ok: boolean;
+  status: number;
+  body: string;
+  contentType?: string;
+}
+
+export interface AppInfo {
+  version: string;
+  platform: PlatformKind;
+}
+
+export interface FileDialogResult {
+  canceled: boolean;
+  filePath?: string;
+}
+
+/**
+ * Strongly-typed RPC contract between the YM Page (MAIN world)
+ * and the privileged host (Extension Background/Isolated or Electron Preload).
+ */
+export interface BridgeRequestMap {
+  GET_APP_INFO: {
+    params: undefined;
+    result: AppInfo;
+  };
+  STORAGE_GET: {
+    params: { key: string };
+    result: { value: unknown };
+  };
+  STORAGE_SET: {
+    params: { key: string; value: unknown };
+    result: { ok: true };
+  };
+  STORAGE_REMOVE: {
+    params: { key: string };
+    result: { ok: true };
+  };
+  NET_FETCH: {
+    params: NetFetchRequest;
+    result: NetFetchResponse;
+  };
+  SELECT_DIRECTORY: {
+    params: { title?: string; defaultPath?: string };
+    result: FileDialogResult;
+  };
+  SHOW_SAVE_DIALOG: {
+    params: { title?: string; defaultPath?: string };
+    result: FileDialogResult;
+  };
+}
+
+export type BridgeMethod = keyof BridgeRequestMap;
+
+export interface BridgeEventMap {
+  PLAYER_STATE_CHANGED: PlayerSnapshot;
+  SETTINGS_CHANGED: { key: string; value: unknown };
+}
+
+export type BridgeEventName = keyof BridgeEventMap;
+
+export interface BridgeRequestEnvelope<M extends BridgeMethod = BridgeMethod> {
+  channel: typeof BYM_BRIDGE_CHANNEL;
+  direction: 'page-to-host';
+  kind: 'request';
+  id: string;
+  method: M;
+  params: BridgeRequestMap[M]['params'];
+}
+
+export interface BridgeResponseEnvelope<M extends BridgeMethod = BridgeMethod> {
+  channel: typeof BYM_BRIDGE_CHANNEL;
+  direction: 'host-to-page';
+  kind: 'response';
+  id: string;
+  ok: boolean;
+  result?: BridgeRequestMap[M]['result'];
+  error?: string;
+}
+
+export interface BridgeEventEnvelope<E extends BridgeEventName = BridgeEventName> {
+  channel: typeof BYM_BRIDGE_CHANNEL;
+  direction: 'page-to-host' | 'host-to-page';
+  kind: 'event';
+  event: E;
+  payload: BridgeEventMap[E];
+}
