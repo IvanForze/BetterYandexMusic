@@ -206,7 +206,7 @@ export class NavbarManager {
               title={nextTitle}
               style={{ WebkitLineClamp: 1 }}
             >
-              {item.label}
+              {item.renderLabel ? item.renderLabel() : item.label}
             </span>
           </div>
         </button>,

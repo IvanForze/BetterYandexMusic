@@ -1,0 +1,124 @@
+.bym-sleep-popover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px 6px;
+}
+
+.bym-sleep-popover-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--bym-popover-text);
+}
+
+.bym-sleep-close-btn {
+  background: none;
+  border: none;
+  color: var(--bym-popover-close-btn);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+  transition: color 0.2s ease;
+}
+
+.bym-sleep-close-btn:hover {
+  color: var(--bym-popover-close-btn-hover);
+}
+
+.bym-sleep-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 10px 10px;
+}
+
+.bym-sleep-status {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bym-popover-text);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.bym-sleep-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.bym-sleep-preset-btn {
+  padding: 8px;
+  background: var(--bym-popover-item-bg);
+  border: 1px solid var(--bym-popover-item-border);
+  color: var(--bym-popover-text);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.bym-sleep-preset-btn:hover {
+  background: var(--bym-popover-item-hover-bg);
+  border-color: var(--bym-popover-item-hover-border);
+}
+
+.bym-sleep-custom-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.bym-sleep-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--bym-popover-item-bg);
+  border: 1px solid var(--bym-popover-item-border);
+  color: var(--bym-popover-text);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.bym-sleep-input:focus {
+  border-color: var(--bym-popover-active);
+}
+
+.bym-sleep-ok-btn {
+  padding: 8px 14px;
+  background: var(--bym-accent, #ffdb4d);
+  color: #000000;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.bym-sleep-ok-btn:hover {
+  opacity: 0.9;
+}
+
+.bym-sleep-cancel-btn {
+  margin-top: 4px;
+  padding: 10px;
+  background: rgba(255, 60, 60, 0.18);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 60, 60, 0.3);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.bym-sleep-cancel-btn:hover {
+  background: rgba(255, 60, 60, 0.28);
+}

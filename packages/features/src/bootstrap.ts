@@ -3,9 +3,11 @@ import type { CleanupFn } from '@bym/types';
 import { NavbarManager, injectBaseTokens } from '@bym/ui';
 import { DomObserver, playerSnapshot, startPlayerTracking } from '@bym/ym-bridge';
 import { effect } from '@preact/signals';
+import { qualityIndicatorFeature } from './quality-indicator/index.tsx';
 import { type BymFeature, FeatureRegistry } from './registry.ts';
 import { scaleChangerFeature } from './scale-changer/index.tsx';
 import { settingsFeature } from './settings/index.tsx';
+import { sleepTimerFeature } from './sleep-timer/index.tsx';
 import { themesFeature } from './themes/index.tsx';
 
 export interface BootstrapHandle {
@@ -13,7 +15,13 @@ export interface BootstrapHandle {
   dispose: CleanupFn;
 }
 
-const DEFAULT_FEATURES: BymFeature[] = [settingsFeature, scaleChangerFeature, themesFeature];
+const DEFAULT_FEATURES: BymFeature[] = [
+  settingsFeature,
+  scaleChangerFeature,
+  themesFeature,
+  sleepTimerFeature,
+  qualityIndicatorFeature,
+];
 
 /**
  * Single shared page-world bootstrap used by BOTH:

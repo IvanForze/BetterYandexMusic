@@ -17,6 +17,14 @@ export const YM_SELECTORS = {
     'Язык',
     'Качество звука',
   ] as const,
+  playerBar:
+    '[class*="PlayerBarDesktopWithBackgroundProgressBar_player"], [class*="PlayerBarDesktop_root"], [class*="PlayerBar_root"], [class*="PlayerBar_player"], [class*="PlayerBarDesktop_player"]',
+  playerBarExcludedAncestors:
+    '[class*="FullscreenPlayerDesktop_root"], [class*="FullscreenPlayer_root"], [class*="VibePlayer_root"], [class*="FullscreenPlayer"], [class*="VibePlayer"]',
+  playerLyricsButton:
+    'button[aria-label*="текстомузыку"], button[aria-label*="Lyrics"], [class*="lyricsButton"], [class*="LyricsButton"]',
+  playerPauseButton:
+    '[class*="BaseSonataControlsDesktop_playButton"], [aria-label="Пауза"], [aria-label="Pause"]',
   playerProbe:
     '[class*="player"], [class*="Player"], [class*="Bar_root"], [data-test-id="PLAY_BUTTON"]',
 } as const;

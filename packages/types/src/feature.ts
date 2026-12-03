@@ -1,4 +1,4 @@
-import type { VNode } from 'preact';
+import type { ComponentChild, VNode } from 'preact';
 import type { PlatformKind } from './messages.ts';
 
 export interface NavbarItemDefinition {
@@ -7,6 +7,8 @@ export interface NavbarItemDefinition {
   title?: string;
   order?: number;
   renderIcon: () => VNode;
+  /** Optional dynamic label renderer (e.g. reactive countdown via Preact Signals) */
+  renderLabel?: () => ComponentChild;
   onClick: (anchor: HTMLElement) => void;
 }
 
