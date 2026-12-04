@@ -17,6 +17,7 @@ import { settingsFeature } from './settings/index.tsx';
 import { sleepTimerFeature } from './sleep-timer/index.tsx';
 import { themesFeature } from './themes/index.tsx';
 import { translationFeature } from './translation/index.tsx';
+import { wrappedFeature } from './wrapped/index.tsx';
 
 export interface BootstrapHandle {
   registry: FeatureRegistry;
@@ -37,6 +38,7 @@ const DEFAULT_FEATURES: BymFeature[] = [
   translationFeature,
   rztFeature,
   geniusFeature,
+  wrappedFeature,
 ];
 
 /**

@@ -25,7 +25,7 @@
 - [x] Перевод текстов, оценки РЗТ и Genius (`translation`, `rzt`, `genius` — Google Translate для кастомных и нативных текстов, кружки оценок РЗТ, безопасный санитайзер HTML и панель аннотаций Genius)
 
 ## Волна 3 — Крупные подсистемы
-- [ ] Local Wrapped (`wrapped-db`, трекер, графики, UI на Preact, stories)
+- [x] Local Wrapped (`wrapped` — совместимая IndexedDB-база, трекер Sonata, SVG-графики, 53-недельная heatmap, экспорт/импорт JSON и «Итоги в Историях»)
 - [ ] SoundCloud (`api`, `search`, `import`, `custom-audio`, `player-faker`)
 - [ ] Загрузчик треков и альбомов (`auth`, `api`, `decrypt`, `tags/zip`, `queue`, UI)
 - [ ] Моя волна / Vibe Enhancer (`vibe-core`, `vibe-popover`, `vibe-feed`, секции)

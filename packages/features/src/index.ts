@@ -32,6 +32,8 @@ export {
   selectedGeniusAnnotationSignal,
   type GeniusState,
 } from './genius/state.ts';
+export { wrappedFeature } from './wrapped/index.tsx';
+export { openWrappedModal, closeWrappedModal, wrappedOpenSignal } from './wrapped/state.ts';
 export {
   lyricsModeSignal,
   lyricsStateSignal,
