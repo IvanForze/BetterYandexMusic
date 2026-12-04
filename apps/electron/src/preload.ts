@@ -7,6 +7,11 @@ import type {
   PlayerSnapshot,
 } from '@bym/types';
 import { DiscordRpcController } from './discord-rpc.ts';
+import {
+  downloadTrackNatively,
+  getDefaultDownloadDir,
+  openSafeDownloadDirectory,
+} from './native-downloader.ts';
 
 interface ElectronPreloadModule {
   contextBridge?: {
@@ -14,6 +19,10 @@ interface ElectronPreloadModule {
   };
   ipcRenderer: {
     invoke(channel: string, payload?: unknown): Promise<unknown>;
+  };
+  shell?: {
+    openPath(path: string): Promise<string>;
+    showItemInFolder(fullPath: string): void;
   };
 }
 
@@ -50,16 +59,36 @@ async function handleInvoke<M extends BridgeMethod>(
         req,
       )) as BridgeRequestMap[M]['result'];
     }
-    case 'SELECT_DIRECTORY':
-      return (await electron.ipcRenderer.invoke(
-        'bym-select-directory',
-        params,
-      )) as BridgeRequestMap[M]['result'];
+    case 'SELECT_DIRECTORY': {
+      const raw = (await electron.ipcRenderer.invoke('bym-select-directory', params)) as
+        | { canceled?: boolean; filePath?: string; filePaths?: string[] }
+        | undefined;
+      return {
+        canceled: Boolean(raw?.canceled),
+        filePath: raw?.filePath ?? raw?.filePaths?.[0],
+      } as BridgeRequestMap[M]['result'];
+    }
     case 'SHOW_SAVE_DIALOG':
       return (await electron.ipcRenderer.invoke(
         'bym-show-save-dialog',
         params,
       )) as BridgeRequestMap[M]['result'];
+    case 'GET_DEFAULT_DOWNLOAD_DIR':
+      return { defaultDir: getDefaultDownloadDir() } as BridgeRequestMap[M]['result'];
+    case 'OPEN_DIRECTORY': {
+      const req = params as BridgeRequestMap['OPEN_DIRECTORY']['params'];
+      return openSafeDownloadDirectory(req?.folderPath, (dir) =>
+        electron.shell?.openPath(dir),
+      ) as BridgeRequestMap[M]['result'];
+    }
+    case 'DOWNLOAD_TRACK_NATIVE': {
+      const req = params as BridgeRequestMap['DOWNLOAD_TRACK_NATIVE']['params'];
+      return (await downloadTrackNatively(req, (filePath) =>
+        electron.shell?.showItemInFolder(filePath),
+      )) as BridgeRequestMap[M]['result'];
+    }
+    case 'GET_YM_OAUTH_TOKEN':
+      return { token: null } as BridgeRequestMap[M]['result'];
     default:
       throw new Error(`Unsupported Electron preload method: ${method}`);
   }

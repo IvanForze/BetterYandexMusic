@@ -16,6 +16,7 @@ import { scrobblerFeature } from './scrobbler/index.tsx';
 import { settingsFeature } from './settings/index.tsx';
 import { sleepTimerFeature } from './sleep-timer/index.tsx';
 import { themesFeature } from './themes/index.tsx';
+import { trackDownloaderFeature } from './track-downloader/index.tsx';
 import { translationFeature } from './translation/index.tsx';
 import { wrappedFeature } from './wrapped/index.tsx';
 
@@ -39,6 +40,7 @@ const DEFAULT_FEATURES: BymFeature[] = [
   rztFeature,
   geniusFeature,
   wrappedFeature,
+  trackDownloaderFeature,
 ];
 
 /**

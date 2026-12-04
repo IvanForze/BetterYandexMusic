@@ -114,6 +114,19 @@ export function createExtensionPlatformBridge(): PlatformBridge {
     files: {
       selectDirectory: async () => ({ canceled: true }),
       showSaveDialog: async () => ({ canceled: true }),
+      getDefaultDownloadDir: async () => '',
+      openDirectory: async () => ({ ok: false, error: 'Unsupported in browser extension' }),
+      downloadTrackNative: async () => ({ ok: false, error: 'Unsupported in browser extension' }),
+    },
+    auth: {
+      getYmOAuthToken: async () => {
+        try {
+          const res = await callHost('GET_YM_OAUTH_TOKEN', undefined);
+          return res.token ?? null;
+        } catch {
+          return null;
+        }
+      },
     },
     getAppInfo: () => callHost('GET_APP_INFO', undefined),
     emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]) {

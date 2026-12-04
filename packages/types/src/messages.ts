@@ -30,6 +30,42 @@ export interface FileDialogResult {
   filePath?: string;
 }
 
+export interface NativeTrackDownloadInfo {
+  url: string;
+  key?: string;
+  codec?: string;
+  bitrate?: number;
+  quality?: string;
+  trackId?: string;
+}
+
+export interface NativeTrackDownloadMetadata {
+  trackId: string;
+  title: string;
+  artist: string;
+  album?: string;
+  year?: string;
+  coverUri?: string;
+  customDownloadDir?: string;
+  subFolder?: string;
+  isBatch?: boolean;
+  trackIndex?: number;
+  totalTracks?: number;
+  autoOpenFolder?: boolean;
+}
+
+export interface NativeTrackDownloadRequest {
+  downloadInfo: NativeTrackDownloadInfo;
+  metadata: NativeTrackDownloadMetadata;
+}
+
+export interface NativeTrackDownloadResult {
+  ok: boolean;
+  filePath?: string;
+  fileName?: string;
+  error?: string;
+}
+
 /**
  * Strongly-typed RPC contract between the YM Page (MAIN world)
  * and the privileged host (Extension Background/Isolated or Electron Preload).
@@ -62,6 +98,22 @@ export interface BridgeRequestMap {
   SHOW_SAVE_DIALOG: {
     params: { title?: string; defaultPath?: string };
     result: FileDialogResult;
+  };
+  GET_DEFAULT_DOWNLOAD_DIR: {
+    params: undefined;
+    result: { defaultDir: string };
+  };
+  OPEN_DIRECTORY: {
+    params: { folderPath?: string };
+    result: { ok: boolean; error?: string };
+  };
+  DOWNLOAD_TRACK_NATIVE: {
+    params: NativeTrackDownloadRequest;
+    result: NativeTrackDownloadResult;
+  };
+  GET_YM_OAUTH_TOKEN: {
+    params: undefined;
+    result: { token: string | null };
   };
 }
 

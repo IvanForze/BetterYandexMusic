@@ -41,6 +41,11 @@ async function handleRequest<M extends BridgeMethod>(
       if (!res?.ok) throw new Error(res?.error ?? 'Proxy fetch failed');
       return res.result as BridgeRequestMap[M]['result'];
     }
+    case 'GET_YM_OAUTH_TOKEN': {
+      const res = await chrome.runtime.sendMessage({ type: 'GET_YM_OAUTH_TOKEN' });
+      if (!res?.ok) return { token: null } as BridgeRequestMap[M]['result'];
+      return res.result as BridgeRequestMap[M]['result'];
+    }
     default:
       throw new Error(`Unsupported extension bridge method: ${method}`);
   }

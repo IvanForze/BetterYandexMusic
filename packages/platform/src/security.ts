@@ -5,6 +5,10 @@
 const ALLOWED_HTTPS_HOST_SUFFIXES = [
   'music.yandex.ru',
   'music.yandex.net',
+  'avatars.yandex.net',
+  'storage.yandex.net',
+  'mds.yandex.net',
+  'strm.yandex.net',
   'yandex.ru',
   'lrclib.net',
   'soundcloud.com',

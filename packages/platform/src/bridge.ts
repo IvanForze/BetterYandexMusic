@@ -6,6 +6,8 @@ import type {
   BridgeRequestMap,
   CleanupFn,
   FileDialogResult,
+  NativeTrackDownloadRequest,
+  NativeTrackDownloadResult,
   NetFetchRequest,
   NetFetchResponse,
   PlatformKind,
@@ -24,6 +26,13 @@ export interface NetAdapter {
 export interface FileDialogAdapter {
   selectDirectory(options?: { title?: string; defaultPath?: string }): Promise<FileDialogResult>;
   showSaveDialog(options?: { title?: string; defaultPath?: string }): Promise<FileDialogResult>;
+  getDefaultDownloadDir(): Promise<string>;
+  openDirectory(folderPath?: string): Promise<{ ok: boolean; error?: string }>;
+  downloadTrackNative(req: NativeTrackDownloadRequest): Promise<NativeTrackDownloadResult>;
+}
+
+export interface AuthAdapter {
+  getYmOAuthToken(): Promise<string | null>;
 }
 
 export interface PlatformBridge {
@@ -31,6 +40,7 @@ export interface PlatformBridge {
   readonly storage: StorageAdapter;
   readonly net: NetAdapter;
   readonly files: FileDialogAdapter;
+  readonly auth: AuthAdapter;
   getAppInfo(): Promise<AppInfo>;
   emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]): void;
   on<E extends BridgeEventName>(

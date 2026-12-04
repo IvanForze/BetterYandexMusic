@@ -47,6 +47,22 @@ export function createElectronPlatformBridge(): PlatformBridge {
     files: {
       selectDirectory: (options = {}) => getNative().invoke('SELECT_DIRECTORY', options),
       showSaveDialog: (options = {}) => getNative().invoke('SHOW_SAVE_DIALOG', options),
+      getDefaultDownloadDir: async () => {
+        const res = await getNative().invoke('GET_DEFAULT_DOWNLOAD_DIR', undefined);
+        return res.defaultDir;
+      },
+      openDirectory: (folderPath) => getNative().invoke('OPEN_DIRECTORY', { folderPath }),
+      downloadTrackNative: (req) => getNative().invoke('DOWNLOAD_TRACK_NATIVE', req),
+    },
+    auth: {
+      getYmOAuthToken: async () => {
+        try {
+          const res = await getNative().invoke('GET_YM_OAUTH_TOKEN', undefined);
+          return res.token ?? null;
+        } catch {
+          return null;
+        }
+      },
     },
     getAppInfo: () => getNative().invoke('GET_APP_INFO', undefined),
     emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]) {

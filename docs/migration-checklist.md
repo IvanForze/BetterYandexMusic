@@ -27,6 +27,6 @@
 ## Волна 3 — Крупные подсистемы
 - [x] Local Wrapped (`wrapped` — совместимая IndexedDB-база, трекер Sonata, SVG-графики, 53-недельная heatmap, экспорт/импорт JSON и «Итоги в Историях»)
 - [ ] SoundCloud (`api`, `search`, `import`, `custom-audio`, `player-faker`)
-- [ ] Загрузчик треков и альбомов (`auth`, `api`, `decrypt`, `tags/zip`, `queue`, UI)
+- [x] Загрузчик треков и альбомов (`track-downloader` — OAuth/перехват потоков, HMAC-SHA256, AES-CTR дешифровка, ID3v2.3/обложки, чанкованный PKZIP, очередь с виджетом прогресса, кнопки в плеере/строках/заголовках/контекстном меню и настройки в `/settings`)
 - [ ] Моя волна / Vibe Enhancer (`vibe-core`, `vibe-popover`, `vibe-feed`, секции)
 - [ ] Совместная синхронизация (сервер + `sync-popover` + `socket-client`)

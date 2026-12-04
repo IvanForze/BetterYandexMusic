@@ -7,6 +7,9 @@
   "host_permissions": [
     "*://music.yandex.ru/*",
     "*://*.music.yandex.ru/*",
+    "https://oauth.yandex.ru/*",
+    "https://api.music.yandex.net/*",
+    "https://avatars.yandex.net/*",
     "https://lrclib.net/*",
     "https://soundcloud.com/*",
     "https://api-v2.soundcloud.com/*",

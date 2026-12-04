@@ -197,12 +197,31 @@ export interface SonataQueueController {
   setShuffle(shuffle: boolean): void;
 }
 
+export interface SonataMediaDownloadInfo {
+  url?: string;
+  urls?: string[];
+  src?: string;
+  key?: string;
+  secretKey?: string;
+  quality?: string;
+  codec?: string;
+  bitrate?: number;
+  trackId?: string | number;
+  downloadInfo?: SonataMediaDownloadInfo;
+}
+
 export interface SonataMediaSourceData {
-  data?: {
-    quality?: string;
-    codec?: string;
-    bitrate?: number;
-  };
+  data?: SonataMediaDownloadInfo;
+  url?: string;
+  urls?: string[];
+  src?: string;
+  key?: string;
+  secretKey?: string;
+  quality?: string;
+  codec?: string;
+  bitrate?: number;
+  trackId?: string | number;
+  downloadInfo?: SonataMediaDownloadInfo;
 }
 
 export interface SonataQueueEntity {

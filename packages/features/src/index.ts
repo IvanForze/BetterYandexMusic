@@ -34,6 +34,20 @@ export {
 } from './genius/state.ts';
 export { wrappedFeature } from './wrapped/index.tsx';
 export { openWrappedModal, closeWrappedModal, wrappedOpenSignal } from './wrapped/state.ts';
+export { trackDownloaderFeature } from './track-downloader/index.tsx';
+export {
+  preferredQualitySignal,
+  downloadDirectorySignal,
+  autoOpenFolderSignal,
+  batchQueueSignal,
+  showDownloadToast,
+} from './track-downloader/state.ts';
+export type {
+  DownloadQuality,
+  TrackDownloadMeta,
+  TrackStreamInfo,
+  BatchQueueState,
+} from './track-downloader/types.ts';
 export {
   lyricsModeSignal,
   lyricsStateSignal,

@@ -1,0 +1,693 @@
+/* Track Downloader Button in Bottom Player Bar */
+#bym-player-download-host {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.ym-player-download-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin-right: 6px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  transition: color 0.15s ease, opacity 0.15s ease !important;
+  outline: none !important;
+  position: relative !important;
+  z-index: 3 !important;
+  vertical-align: middle !important;
+  transform: none !important;
+}
+
+.ym-player-download-btn:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+.ym-player-download-btn:active {
+  transform: none !important;
+}
+
+.ym-player-download-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: currentColor !important;
+  transition: stroke 0.2s ease !important;
+  display: block !important;
+}
+
+.ym-player-download-btn.ym-downloading {
+  color: #ffdb4d !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+.ym-download-spinner {
+  animation: ym-dl-spin 0.8s linear infinite !important;
+}
+
+@keyframes ym-dl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ym-player-download-btn.ym-download-success {
+  color: #ffdb4d !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.ym-player-download-btn.ym-download-error {
+  color: #ff4d4d !important;
+  background: transparent !important;
+}
+
+/* Never show player download button inside fullscreen, vibe player, or covers */
+[class*="FullscreenPlayer"] #bym-player-download-host,
+[class*="FullscreenPlayer"] #ym-player-download-btn,
+[class*="VibePlayer"] #bym-player-download-host,
+[class*="VibePlayer"] #ym-player-download-btn,
+[class*="Cover_root"] #bym-player-download-host,
+[class*="Cover_root"] #ym-player-download-btn,
+[class*="coverContainer"] #bym-player-download-host,
+[class*="coverContainer"] #ym-player-download-btn,
+[class*="VibeCover"] #bym-player-download-host,
+[class*="VibeCover"] #ym-player-download-btn {
+  display: none !important;
+}
+
+/* Track Row Download Button in Lists / Collection */
+.ym-track-row-download-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(
+    --bym-text-secondary,
+    var(--ym-controls-color-primary-text-enabled, rgba(255, 255, 255, 0.55))
+  ) !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin: 0 4px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  opacity: 0.85 !important;
+  transition: opacity 0.15s ease, color 0.15s ease !important;
+  outline: none !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+  transform: none !important;
+}
+
+.ym-track-row-download-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+
+[class*="CommonTrack_root"]:hover .ym-track-row-download-btn,
+[class*="HorizontalCardContainer_root"]:hover .ym-track-row-download-btn,
+.ym-track-row-download-btn.ym-row-dl-active {
+  opacity: 1 !important;
+}
+
+.ym-track-row-download-btn:hover {
+  color: var(--bym-text-primary, var(--ym-controls-color-primary-text-enabled_variant, #ffffff)) !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.ym-track-row-download-btn:active {
+  transform: none !important;
+}
+
+.ym-track-row-download-btn.ym-row-dl-loading {
+  color: var(--bym-accent, #ffdb4d) !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  transform: none !important;
+}
+
+.ym-track-row-download-btn.ym-row-dl-success {
+  color: var(--bym-accent, #ffdb4d) !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+:root:not([data-bym-theme]) .ym-light-theme .ym-track-row-download-btn.ym-row-dl-loading,
+:root:not([data-bym-theme]) .ym-light-theme .ym-track-row-download-btn.ym-row-dl-success {
+  color: #c48f00 !important;
+}
+
+.ym-track-row-download-btn.ym-row-dl-error {
+  color: #ff4d4d !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Playlist / Album Header Batch Download Button */
+.ym-playlist-download-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  background: var(
+    --ym-controls-color-secondary-default-enabled,
+    var(--color-bg-secondary, color-mix(in srgb, currentColor 8%, transparent))
+  ) !important;
+  border: 1px solid var(--yp-color-border-primary, transparent) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(
+    --ym-controls-color-primary-text,
+    var(--color-text-primary, var(--yp-color-text-primary, currentColor))
+  ) !important;
+  height: 44px;
+  min-height: 40px;
+  max-height: 48px !important;
+  padding: 0 16px !important;
+  border-radius: 9999px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  font-family: "YS Text", "Yandex Sans Text", -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;
+  line-height: 20px !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s
+    ease !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  transform: none !important;
+}
+
+@media (min-width: 1280px) {
+  .ym-playlist-download-btn {
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px !important;
+    padding: 0 20px !important;
+    font-size: 15px !important;
+  }
+
+  .ym-playlist-download-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+.ym-playlist-download-btn:hover {
+  background: var(
+    --ym-controls-color-secondary-default-hovered,
+    var(--color-bg-tertiary, color-mix(in srgb, currentColor 14%, transparent))
+  ) !important;
+  border-color: var(--yp-color-brand, var(--yp-color-border-primary, transparent)) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.ym-playlist-download-btn:active {
+  background: var(
+    --ym-controls-color-secondary-default-pressed,
+    var(--color-bg-tertiary, color-mix(in srgb, currentColor 20%, transparent))
+  ) !important;
+  border-color: var(--yp-color-brand, var(--yp-color-border-primary, transparent)) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.ym-playlist-download-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: currentColor !important;
+  color: inherit !important;
+  fill: none !important;
+  flex-shrink: 0 !important;
+}
+
+.ym-playlist-download-btn span {
+  font-family: "YS Text", "Yandex Sans Text", -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  letter-spacing: normal !important;
+  white-space: nowrap !important;
+  display: inline !important;
+  flex-shrink: 0 !important;
+  color: inherit !important;
+}
+
+/* Explicit Light Theme Overrides */
+html.theme-light .ym-playlist-download-btn,
+body.theme-light .ym-playlist-download-btn,
+.theme-light .ym-playlist-download-btn,
+html[data-theme="light"] .ym-playlist-download-btn,
+[data-theme="light"] .ym-playlist-download-btn,
+.ym-light-theme .ym-playlist-download-btn {
+  background: var(--ym-controls-color-secondary-default-enabled, rgba(0, 0, 0, 0.06)) !important;
+  color: var(--ym-controls-color-primary-text, var(--color-text-primary, #121212)) !important;
+  border-color: var(--yp-color-border-primary, transparent) !important;
+}
+
+html.theme-light .ym-playlist-download-btn:hover,
+body.theme-light .ym-playlist-download-btn:hover,
+.theme-light .ym-playlist-download-btn:hover,
+html[data-theme="light"] .ym-playlist-download-btn:hover,
+[data-theme="light"] .ym-playlist-download-btn:hover,
+.ym-light-theme .ym-playlist-download-btn:hover {
+  background: var(--ym-controls-color-secondary-default-hovered, rgba(0, 0, 0, 0.1)) !important;
+}
+
+html.theme-light .ym-playlist-download-btn:active,
+body.theme-light .ym-playlist-download-btn:active,
+.theme-light .ym-playlist-download-btn:active,
+html[data-theme="light"] .ym-playlist-download-btn:active,
+[data-theme="light"] .ym-playlist-download-btn:active,
+.ym-light-theme .ym-playlist-download-btn:active {
+  background: var(--ym-controls-color-secondary-default-pressed, rgba(0, 0, 0, 0.14)) !important;
+}
+
+/* Toast Notification */
+.bym-download-toast {
+  position: fixed;
+  bottom: 124px;
+  right: 28px;
+  background: rgba(20, 20, 24, 0.94);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Yandex Sans Text", "YS Text", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  z-index: 1000000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s
+    cubic-bezier(0.16, 1, 0.3, 1), bottom 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+  max-width: 440px;
+}
+
+.bym-download-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bym-download-toast--low {
+  bottom: 24px;
+}
+
+/* Floating Batch Download Progress Widget */
+#ym-batch-download-widget {
+  position: fixed;
+  bottom: 125px;
+  right: 0;
+  z-index: 9999999;
+  pointer-events: none;
+  font-family: "Yandex Sans Text", "YS Text", system-ui, sans-serif;
+  transition: bottom 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+#ym-batch-download-widget.ym-bottom-low {
+  bottom: 24px !important;
+}
+
+#ym-batch-download-widget .ym-batch-full-content {
+  position: absolute;
+  bottom: 0;
+  right: 20px;
+  width: 320px;
+  background: rgba(24, 24, 28, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #ffffff;
+  box-sizing: border-box;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  user-select: none;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+  animation: ym-batch-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ym-batch-in {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#ym-batch-download-widget.ym-batch-minimized .ym-batch-full-content {
+  transform: translateX(calc(100% + 30px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+#ym-batch-download-widget .ym-batch-mini-content {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px 0 0 10px;
+  background: rgba(26, 26, 30, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: none;
+  box-shadow: -2px 4px 12px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#ym-batch-download-widget.ym-batch-minimized .ym-batch-mini-content {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#ym-batch-download-widget.ym-batch-minimized .ym-batch-mini-content:hover {
+  background: rgba(34, 34, 40, 0.96);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: -3px 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+#ym-batch-download-widget.ym-batch-minimized .ym-batch-mini-content:hover .ym-batch-edge-arrow {
+  transform: translateX(-1px);
+  color: #ffffff;
+}
+
+#ym-batch-download-widget .ym-batch-edge-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.18s ease, color 0.18s ease;
+  z-index: 2;
+}
+
+.ym-batch-edge-status--done {
+  color: #4dff88;
+  font-size: 12px;
+}
+
+.ym-batch-edge-status--cancelled {
+  color: #ff4d4d;
+  font-size: 12px;
+}
+
+#ym-batch-download-widget .ym-batch-edge-progress-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 1;
+}
+
+#ym-batch-download-widget .ym-batch-edge-progress-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  background: #ffdb4d;
+  transition: height 0.25s ease;
+}
+
+#ym-batch-download-widget .ym-batch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+#ym-batch-download-widget .ym-batch-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 195px;
+}
+
+#ym-batch-download-widget .ym-batch-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#ym-batch-download-widget .ym-batch-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffdb4d;
+}
+
+#ym-batch-download-widget .ym-batch-minimize-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 3px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  line-height: 1;
+}
+
+#ym-batch-download-widget .ym-batch-minimize-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(1px);
+}
+
+#ym-batch-download-widget .ym-batch-current {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 10px;
+}
+
+#ym-batch-download-widget .ym-batch-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+#ym-batch-download-widget .ym-batch-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffdb4d, #ffa500);
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+#ym-batch-download-widget .ym-batch-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#ym-batch-download-widget .ym-batch-cancel-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#ym-batch-download-widget .ym-batch-cancel-btn:hover:not(:disabled) {
+  background: rgba(255, 77, 77, 0.2);
+  color: #ff4d4d;
+}
+
+#ym-batch-download-widget .ym-batch-cancel-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Auth Confirmation Modal (uses native <dialog open> with reset inset per Chromium UA quirks) */
+.bym-dl-auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 10000001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: "Yandex Sans Text", "YS Text", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.bym-dl-auth-modal {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  background: #18181c;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 24px 28px;
+  max-width: 440px;
+  width: 90%;
+  color: #ffffff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.bym-dl-auth-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 219, 77, 0.15);
+  color: #ffdb4d;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.bym-dl-auth-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.bym-dl-auth-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 20px;
+}
+
+.bym-dl-auth-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.bym-dl-auth-cancel {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.bym-dl-auth-cancel:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.bym-dl-auth-confirm {
+  background: #ffdb4d;
+  color: #000000;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.bym-dl-auth-confirm:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* Settings Directory Row */
+#bym-settings-root .bym-dl-dir-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 540px;
+}
+
+#bym-settings-root .bym-dl-dir-input-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+#bym-settings-root .bym-dl-dir-row .bym-settings-input {
+  border-radius: 8px;
+  padding: 7px 12px;
+}
+
+#bym-settings-root .bym-dl-dir-row .bym-settings-btn-secondary {
+  border-radius: 8px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

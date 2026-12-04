@@ -47,6 +47,40 @@ export const YM_SELECTORS = {
   fullscreenOpenButton:
     'button[aria-label*="Плеер на весь экран"], button[class*="FullscreenPlayerDesktopButton_button"]',
   contextMenuRoot: '[role="menu"], [class*="ContextMenu_root"], [class*="VibeContextMenu_root"]',
+  contextMenuContainer: '[class*="ContextMenu_menu"], [class*="ContextMenu_list"]',
+  contextMenuTrigger:
+    'button[aria-label*="меню"], button[aria-label*="Меню"], button[aria-label*="More"], button[aria-label*="more"], button[aria-label*="Дополнительно"], button[aria-label*="дополнительно"], button[aria-label*="Ещё"], button[aria-label*="ещё"], button[aria-label*="еще"], button[aria-haspopup="menu"], [class*="contextMenuButton"], [class*="ContextMenuButton"], [class*="contextMenuWrapper"] button, [class*="ContextMenuWrapper"] button',
+  playerBarExcludedCoverAncestors:
+    '[class*="FullscreenPlayer"], [class*="VibePlayer"], [class*="coverContainer"], [class*="Cover_root"], [class*="VibeCover"]',
+  trackRow: '[class*="CommonTrack_root"], [class*="HorizontalCardContainer_root"]',
+  trackRowFallback:
+    '[class*="CommonTrack_root"], [class*="HorizontalCardContainer_root"], [data-entity-id], [class*="Track_root"], [class*="TrackItem_root"], [class*="TrackRow_root"], [class*="track_root"], [data-test-id="TRACK_ROW"]',
+  trackRowControls: '[class*="CommonControlsBar_controls"], [class*="CommonControlsBar_root"]',
+  trackRowLikeButton:
+    'button[aria-label*="равится"], button[aria-label*="Like"], button[aria-label*="like"], button[title*="равится"], button[title*="Like"]',
+  trackRowLikeWrapper:
+    '[class*="likeWrapper"], [class*="LikeWrapper"], [class*="likeControl"], [class*="LikeControl"], [class*="likeButton"], [class*="LikeButton"], [class*="Like_root"], [class*="like_root"]',
+  trackRowContextMenuWrapper: '[class*="contextMenuWrapper"], [class*="ContextMenuWrapper"]',
+  trackRowTitle:
+    '[class*="Meta_title"], [class*="titleContainer"] [class*="title"], [class*="CommonTrack_title"]',
+  trackRowArtistLinks:
+    '[class*="Meta_artist"] a, [class*="artistsContainer"] a, a[href*="/artist/"]',
+  trackRowArtistContainer: '[class*="Meta_artist"], [class*="artistsContainer"]',
+  trackRowCoverImg: 'img[class*="cover"], img[class*="Cover"], [class*="coverContainer"] img',
+  entityHeader:
+    '[data-test-id="ENTITY_HEADER"], [class*="CommonAlbumPage"] [class*="PageHeaderBase_root"], [class*="CommonPlaylistPage"] [class*="PageHeaderBase_root"], [class*="PageHeaderBase_root"], [class*="PlaylistPageHeader_header"], [class*="AlbumPageHeader_header"], [class*="PageHeaderAlbum_header"], [class*="PageHeaderPlaylist_header"], [class*="BlockHeader_root"], [class*="PlaylistPage_header"], [class*="AlbumPage_header"], [class*="PageHeader_root"], [class*="CommonHeader_root"], [class*="CommonPageHeader_root"]',
+  entityHeaderTitleLink:
+    'a[href*="/playlists/"], a[href*="/album/"], a[href*="/users/"], [class*="BlockHeader_title"] a, [class*="titleContainer"] a',
+  entityHeaderTitle:
+    '[data-test-id="ENTITY_TITLE"], [class*="PageHeaderTitle_title"], [class*="PageHeaderTitle_heading"], h1, h2, [class*="heading"], [class*="title"]',
+  entityHeaderName:
+    '[data-test-id="ENTITY_NAME"], [class*="PageHeaderBase_entityName"], [class*="entityName"]',
+  entityHeaderPlayButton:
+    '[data-test-id="PLAY_BUTTON"], button[class*="playControl"], button[aria-label*="Воспроизведение"], button[aria-label*="Слушать"], button[aria-label*="Play"]',
+  entityHeaderControls:
+    '[data-test-id="BASE_PAGE_HEADER_CONTROLS"] [class*="mainControls"], [class*="PageHeaderPlaylist_mainControls"], [class*="PageHeaderAlbum_mainControls"], [class*="AlbumPageHeader_mainControls"], [class*="PlaylistPageHeader_mainControls"], [class*="mainControls"], [class*="PageHeaderPlaylist_controls__"], [class*="PageHeaderAlbum_controls__"], [class*="CommonPageHeader_controls__"], [data-test-id="BASE_PAGE_HEADER_CONTROLS"], [class*="controlsContainer"] > [class*="controls__"], [class*="controlsContainer"], [class*="ControlsBar"], [class*="Header_controls"], [class*="PageHeader_controls"], [class*="PageHeaderBase_controls"]',
+  entityHeaderTitleContainer:
+    '[class*="BlockHeader_start"], [class*="titleContainer"], [class*="BlockHeader_titleContainer"]',
   playerProbe:
     '[class*="player"], [class*="Player"], [class*="Bar_root"], [data-test-id="PLAY_BUTTON"]',
 } as const;
