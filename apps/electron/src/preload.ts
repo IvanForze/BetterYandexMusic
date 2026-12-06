@@ -1,4 +1,4 @@
-import { type ElectronPreloadBridge, assertAllowedProxyUrl } from '@bym/platform';
+import { type ElectronPreloadBridge, SyncSocketClient, assertAllowedProxyUrl } from '@bym/platform';
 import type {
   BridgeEventMap,
   BridgeEventName,
@@ -7,11 +7,13 @@ import type {
   PlayerSnapshot,
 } from '@bym/types';
 import { DiscordRpcController } from './discord-rpc.ts';
+import { type LocalJoinApiHandle, startLocalJoinApiServer } from './local-api-server.ts';
 import {
   downloadTrackNatively,
   getDefaultDownloadDir,
   openSafeDownloadDirectory,
 } from './native-downloader.ts';
+import { LocalSyncServerController } from './tunnel.ts';
 
 interface ElectronPreloadModule {
   contextBridge?: {
@@ -33,6 +35,18 @@ const electron = require('electron') as ElectronPreloadModule;
 const APP_VERSION = '1.4.1';
 const listeners = new Map<BridgeEventName, Set<(payload: unknown) => void>>();
 
+function dispatchToPage<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]): void {
+  const set = listeners.get(event);
+  if (!set) return;
+  for (const cb of set) {
+    try {
+      cb(payload);
+    } catch (err) {
+      console.error(`[BYM Preload] Event listener error for ${event}:`, err);
+    }
+  }
+}
+
 const discordRpc = new DiscordRpcController();
 let initialDiscordEnabled = true;
 try {
@@ -43,6 +57,47 @@ try {
   initialDiscordEnabled = true;
 }
 discordRpc.start(initialDiscordEnabled);
+
+const syncSocket = new SyncSocketClient({
+  onStatusChange: (status) => {
+    discordRpc.onSyncStatus(status);
+    dispatchToPage('SYNC_STATUS_CHANGED', status);
+  },
+  onSyncState: (state) => dispatchToPage('SYNC_STATE_RECEIVED', state),
+  onRoomMeta: (meta) => dispatchToPage('SYNC_ROOM_META_CHANGED', meta),
+});
+
+const localSyncServer = new LocalSyncServerController((status) => {
+  discordRpc.setPublicTunnelUrl(status.status === 'running' ? (status.url ?? null) : null);
+  dispatchToPage('SYNC_SERVER_STATUS_CHANGED', status);
+});
+
+let localJoinApi: LocalJoinApiHandle | null = null;
+void startLocalJoinApiServer({
+  onJoin: (payload) => {
+    dispatchToPage('SYNC_JOIN_REQUESTED', payload);
+  },
+}).then((handle) => {
+  localJoinApi = handle;
+});
+
+const cleanupPreloadResources = () => {
+  discordRpc.dispose();
+  syncSocket.dispose();
+  void localSyncServer.stop();
+  if (localJoinApi) {
+    const api = localJoinApi;
+    localJoinApi = null;
+    void api.close();
+  }
+};
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeunload', cleanupPreloadResources);
+}
+if (typeof process !== 'undefined' && typeof process.on === 'function') {
+  process.on('exit', cleanupPreloadResources);
+}
 
 async function handleInvoke<M extends BridgeMethod>(
   method: M,
@@ -89,6 +144,47 @@ async function handleInvoke<M extends BridgeMethod>(
     }
     case 'GET_YM_OAUTH_TOKEN':
       return { token: null } as BridgeRequestMap[M]['result'];
+    case 'SYNC_CONNECT': {
+      const req = params as BridgeRequestMap['SYNC_CONNECT']['params'];
+      const localServer = localSyncServer.getStatus();
+      const trimmedReq = req.serverUrl.trim().replace(/\/+$/, '');
+      const localPublic = localServer.url?.trim().replace(/\/+$/, '');
+      // Connect via loopback directly when dialing our own embedded tunnel so there is zero DNS delay
+      const dialOverride =
+        localServer.status === 'running' &&
+        localServer.localUrl &&
+        localPublic &&
+        trimmedReq === localPublic
+          ? localServer.localUrl
+          : undefined;
+      return syncSocket.connect(
+        req.serverUrl,
+        req.roomId,
+        dialOverride,
+      ) as BridgeRequestMap[M]['result'];
+    }
+    case 'SYNC_DISCONNECT': {
+      syncSocket.disconnect();
+      return { ok: true } as BridgeRequestMap[M]['result'];
+    }
+    case 'SYNC_EMIT_STATE': {
+      const req = params as BridgeRequestMap['SYNC_EMIT_STATE']['params'];
+      return { ok: syncSocket.emitState(req.roomId, req.state) } as BridgeRequestMap[M]['result'];
+    }
+    case 'SYNC_SET_CONTROL_MODE': {
+      const req = params as BridgeRequestMap['SYNC_SET_CONTROL_MODE']['params'];
+      return {
+        ok: syncSocket.setControlMode(req.roomId, req.mode),
+      } as BridgeRequestMap[M]['result'];
+    }
+    case 'SYNC_GET_STATUS':
+      return syncSocket.getStatus() as BridgeRequestMap[M]['result'];
+    case 'SYNC_SERVER_START':
+      return (await localSyncServer.start()) as BridgeRequestMap[M]['result'];
+    case 'SYNC_SERVER_STOP':
+      return (await localSyncServer.stop()) as BridgeRequestMap[M]['result'];
+    case 'SYNC_SERVER_STATUS':
+      return localSyncServer.getStatus() as BridgeRequestMap[M]['result'];
     default:
       throw new Error(`Unsupported Electron preload method: ${method}`);
   }
@@ -108,15 +204,7 @@ const bridgeApi: ElectronPreloadBridge = {
       }
     }
 
-    const set = listeners.get(event);
-    if (!set) return;
-    for (const cb of set) {
-      try {
-        cb(payload);
-      } catch (err) {
-        console.error(`[BYM Preload] Event listener error for ${event}:`, err);
-      }
-    }
+    dispatchToPage(event, payload);
   },
   on<E extends BridgeEventName>(event: E, listener: (payload: BridgeEventMap[E]) => void) {
     let set = listeners.get(event);

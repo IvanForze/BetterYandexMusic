@@ -130,6 +130,27 @@ export function createExtensionPlatformBridge(): PlatformBridge {
         }
       },
     },
+    sync: {
+      connect: (serverUrl, roomId) => callHost('SYNC_CONNECT', { serverUrl, roomId }),
+      disconnect: async () => {
+        await callHost('SYNC_DISCONNECT', undefined);
+      },
+      emitState: async (roomId, state) => {
+        const res = await callHost('SYNC_EMIT_STATE', { roomId, state });
+        return res.ok;
+      },
+      setControlMode: async (roomId, mode) => {
+        const res = await callHost('SYNC_SET_CONTROL_MODE', { roomId, mode });
+        return res.ok;
+      },
+      getStatus: () => callHost('SYNC_GET_STATUS', undefined),
+      startLocalServer: async () => ({
+        status: 'error',
+        error: 'Локальный сервер доступен только в десктопном приложении',
+      }),
+      stopLocalServer: async () => ({ status: 'stopped' }),
+      getLocalServerStatus: async () => ({ status: 'stopped' }),
+    },
     getAppInfo: () => callHost('GET_APP_INFO', undefined),
     emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]) {
       const envelope: BridgeEventEnvelope<E> = {

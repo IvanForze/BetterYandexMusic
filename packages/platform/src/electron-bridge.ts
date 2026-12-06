@@ -64,6 +64,24 @@ export function createElectronPlatformBridge(): PlatformBridge {
         }
       },
     },
+    sync: {
+      connect: (serverUrl, roomId) => getNative().invoke('SYNC_CONNECT', { serverUrl, roomId }),
+      disconnect: async () => {
+        await getNative().invoke('SYNC_DISCONNECT', undefined);
+      },
+      emitState: async (roomId, state) => {
+        const res = await getNative().invoke('SYNC_EMIT_STATE', { roomId, state });
+        return res.ok;
+      },
+      setControlMode: async (roomId, mode) => {
+        const res = await getNative().invoke('SYNC_SET_CONTROL_MODE', { roomId, mode });
+        return res.ok;
+      },
+      getStatus: () => getNative().invoke('SYNC_GET_STATUS', undefined),
+      startLocalServer: () => getNative().invoke('SYNC_SERVER_START', undefined),
+      stopLocalServer: () => getNative().invoke('SYNC_SERVER_STOP', undefined),
+      getLocalServerStatus: () => getNative().invoke('SYNC_SERVER_STATUS', undefined),
+    },
     getAppInfo: () => getNative().invoke('GET_APP_INFO', undefined),
     emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]) {
       window.__bymBridge?.emit(event, payload);

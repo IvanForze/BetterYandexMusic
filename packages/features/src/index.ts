@@ -42,6 +42,17 @@ export {
   type SoundCloudRuntime,
 } from './soundcloud/index.tsx';
 export {
+  syncFeature,
+  SyncPlaybackEngine,
+  resolveEntityTrackId,
+  buildShareLink,
+  generateRoomId,
+  syncStatusSignal,
+  syncRoomIdSignal,
+  syncServerUrlSignal,
+  localServerStatusSignal,
+} from './sync/index.tsx';
+export {
   customAudioStateSignal,
   soundcloudEnabledSignal,
   searchResultsStateSignal,

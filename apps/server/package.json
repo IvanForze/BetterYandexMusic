@@ -1,0 +1,14 @@
+{
+  "name": "@bym/server",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bym/sync-server": "workspace:*"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "start:tunnel": "tsx src/tunnel.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

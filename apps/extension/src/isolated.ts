@@ -1,6 +1,9 @@
+import { SyncSocketClient } from '@bym/platform';
 import {
   BYM_BRIDGE_CHANNEL,
   type BridgeEventEnvelope,
+  type BridgeEventMap,
+  type BridgeEventName,
   type BridgeMethod,
   type BridgeRequestEnvelope,
   type BridgeRequestMap,
@@ -10,6 +13,29 @@ import {
 function reply(envelope: BridgeResponseEnvelope): void {
   window.postMessage(envelope, window.location.origin);
 }
+
+function emitToPage<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]): void {
+  const envelope: BridgeEventEnvelope<E> = {
+    channel: BYM_BRIDGE_CHANNEL,
+    direction: 'host-to-page',
+    kind: 'event',
+    event,
+    payload,
+  };
+  window.postMessage(envelope, window.location.origin);
+}
+
+// Runs Socket.IO in the ISOLATED content script so connections to localhost and
+// `*.trycloudflare.com` are exempt from `music.yandex.ru`'s page CSP.
+const syncSocket = new SyncSocketClient({
+  onStatusChange: (status) => emitToPage('SYNC_STATUS_CHANGED', status),
+  onSyncState: (state) => emitToPage('SYNC_STATE_RECEIVED', state),
+  onRoomMeta: (meta) => emitToPage('SYNC_ROOM_META_CHANGED', meta),
+});
+
+window.addEventListener('beforeunload', () => {
+  syncSocket.dispose();
+});
 
 async function handleRequest<M extends BridgeMethod>(
   method: M,
@@ -46,6 +72,26 @@ async function handleRequest<M extends BridgeMethod>(
       if (!res?.ok) return { token: null } as BridgeRequestMap[M]['result'];
       return res.result as BridgeRequestMap[M]['result'];
     }
+    case 'SYNC_CONNECT': {
+      const req = params as BridgeRequestMap['SYNC_CONNECT']['params'];
+      return syncSocket.connect(req.serverUrl, req.roomId) as BridgeRequestMap[M]['result'];
+    }
+    case 'SYNC_DISCONNECT': {
+      syncSocket.disconnect();
+      return { ok: true } as BridgeRequestMap[M]['result'];
+    }
+    case 'SYNC_EMIT_STATE': {
+      const req = params as BridgeRequestMap['SYNC_EMIT_STATE']['params'];
+      return { ok: syncSocket.emitState(req.roomId, req.state) } as BridgeRequestMap[M]['result'];
+    }
+    case 'SYNC_SET_CONTROL_MODE': {
+      const req = params as BridgeRequestMap['SYNC_SET_CONTROL_MODE']['params'];
+      return {
+        ok: syncSocket.setControlMode(req.roomId, req.mode),
+      } as BridgeRequestMap[M]['result'];
+    }
+    case 'SYNC_GET_STATUS':
+      return syncSocket.getStatus() as BridgeRequestMap[M]['result'];
     default:
       throw new Error(`Unsupported extension bridge method: ${method}`);
   }

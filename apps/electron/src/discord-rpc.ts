@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
-import type { PlayerSnapshot, TrackSnapshot } from '@bym/types';
+import type { PlayerSnapshot, SyncStatusPayload, TrackSnapshot } from '@bym/types';
 
 export const DISCORD_CLIENT_ID = '1217562797999784007';
 
@@ -97,11 +97,11 @@ export function buildDiscordActivity(
     };
   }
 
-  let serverUrl = context.serverUrl || 'http://localhost:3000';
+  let serverUrl = (context.serverUrl || 'http://localhost:3000').trim().replace(/\/+$/, '');
   if (!/^https?:\/\//i.test(serverUrl)) {
     serverUrl = `http://${serverUrl}`;
   }
-  const baseDomain = serverUrl.endsWith('/') ? serverUrl : `${serverUrl}/`;
+  const baseDomain = `${serverUrl}/`;
 
   if (context.roomId) {
     activity.buttons = [
@@ -283,19 +283,47 @@ class DiscordIpcClient {
   }
 }
 
+function isLoopbackServerUrl(rawUrl: string | null): boolean {
+  if (!rawUrl) return true;
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase();
+    return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  } catch {
+    return true;
+  }
+}
+
+export function resolveDiscordShareServerUrl(
+  syncServerUrl: string | null,
+  publicTunnelUrl: string | null,
+): string {
+  if (publicTunnelUrl && isLoopbackServerUrl(syncServerUrl)) {
+    return publicTunnelUrl;
+  }
+  return syncServerUrl || publicTunnelUrl || 'http://localhost:3000';
+}
+
 /**
- * Throttled Discord Rich Presence controller driven by `PLAYER_STATE_CHANGED` snapshots.
- * Avoids redundant SET_ACTIVITY frames unless track, pause state, quality, or seek position changes.
+ * Throttled Discord Rich Presence controller driven by `PLAYER_STATE_CHANGED` snapshots
+ * and live Socket.IO sync room status (`onSyncStatus` / `setPublicTunnelUrl`).
+ * Avoids redundant SET_ACTIVITY frames unless track, pause state, room, quality, or seek changes.
  */
 export class DiscordRpcController {
   private readonly client = new DiscordIpcClient(DISCORD_CLIENT_ID);
   private enabled = true;
+  private lastSnapshot: PlayerSnapshot | null = null;
   private lastTrackId: string | null = null;
   private lastIsPlaying = false;
   private lastPositionSec = 0;
   private lastTimestampMs = 0;
   private lastQuality = '';
   private lastCodec = '';
+  private roomId: string | null = null;
+  private syncServerUrl: string | null = null;
+  private publicTunnelUrl: string | null = null;
+  private lastRoomId: string | null = null;
+  private lastEffectiveServerUrl: string | null = null;
   private hasActivity = false;
 
   start(initiallyEnabled = true): void {
@@ -308,9 +336,38 @@ export class DiscordRpcController {
     this.enabled = enabled;
     this.hasActivity = false;
     this.client.setEnabled(enabled);
+    if (enabled && this.lastSnapshot) {
+      this.onPlayerState(this.lastSnapshot);
+    }
+  }
+
+  onSyncStatus(status: SyncStatusPayload): void {
+    const nextRoomId = status.status === 'connected' && status.roomId ? status.roomId : null;
+    const nextServerUrl = status.serverUrl ?? this.syncServerUrl;
+
+    if (nextRoomId === this.roomId && nextServerUrl === this.syncServerUrl) {
+      return;
+    }
+
+    this.roomId = nextRoomId;
+    this.syncServerUrl = nextServerUrl;
+
+    if (this.enabled && this.lastSnapshot) {
+      this.onPlayerState(this.lastSnapshot);
+    }
+  }
+
+  setPublicTunnelUrl(url: string | null): void {
+    if (this.publicTunnelUrl === url) return;
+    this.publicTunnelUrl = url;
+
+    if (this.enabled && this.lastSnapshot && this.roomId) {
+      this.onPlayerState(this.lastSnapshot);
+    }
   }
 
   onPlayerState(snapshot: PlayerSnapshot): void {
+    this.lastSnapshot = snapshot;
     if (!this.enabled) return;
 
     const now = Date.now();
@@ -318,10 +375,16 @@ export class DiscordRpcController {
     const trackId = track?.id ?? null;
     const quality = track?.quality ?? '';
     const codec = track?.codec ?? '';
+    const effectiveServerUrl = resolveDiscordShareServerUrl(
+      this.syncServerUrl,
+      this.publicTunnelUrl,
+    );
 
     const trackChanged = trackId !== this.lastTrackId;
     const playChanged = snapshot.isPlaying !== this.lastIsPlaying;
     const qualityChanged = quality !== this.lastQuality || codec !== this.lastCodec;
+    const roomChanged =
+      this.roomId !== this.lastRoomId || effectiveServerUrl !== this.lastEffectiveServerUrl;
 
     let seeked = false;
     if (!trackChanged && snapshot.isPlaying) {
@@ -332,7 +395,14 @@ export class DiscordRpcController {
       }
     }
 
-    if (!trackChanged && !playChanged && !qualityChanged && !seeked && this.hasActivity) {
+    if (
+      !trackChanged &&
+      !playChanged &&
+      !qualityChanged &&
+      !roomChanged &&
+      !seeked &&
+      this.hasActivity
+    ) {
       return;
     }
 
@@ -342,8 +412,14 @@ export class DiscordRpcController {
     this.lastTimestampMs = now;
     this.lastQuality = quality;
     this.lastCodec = codec;
+    this.lastRoomId = this.roomId;
+    this.lastEffectiveServerUrl = effectiveServerUrl;
 
-    const activity = buildDiscordActivity(snapshot, { nowMs: now });
+    const activity = buildDiscordActivity(snapshot, {
+      roomId: this.roomId,
+      serverUrl: effectiveServerUrl,
+      nowMs: now,
+    });
     if (!activity) {
       this.hasActivity = false;
       this.client.clearActivity();

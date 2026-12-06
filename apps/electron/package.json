@@ -6,6 +6,7 @@
   "dependencies": {
     "@bym/features": "workspace:*",
     "@bym/platform": "workspace:*",
+    "@bym/sync-server": "workspace:*",
     "@bym/types": "workspace:*"
   },
   "scripts": {

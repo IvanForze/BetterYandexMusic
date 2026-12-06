@@ -9,7 +9,13 @@ const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = path.join(appRoot, 'dist');
 const installerAssetsDir = path.resolve(appRoot, '../installer/assets');
 
-const nodeExternals = ['electron', ...builtinModules, ...builtinModules.map((m) => `node:${m}`)];
+const nodeExternals = [
+  'electron',
+  'bufferutil',
+  'utf-8-validate',
+  ...builtinModules,
+  ...builtinModules.map((m) => `node:${m}`),
+];
 
 async function buildElectronBundles() {
   fs.rmSync(outDir, { recursive: true, force: true });

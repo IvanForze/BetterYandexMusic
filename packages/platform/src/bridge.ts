@@ -6,11 +6,15 @@ import type {
   BridgeRequestMap,
   CleanupFn,
   FileDialogResult,
+  LocalSyncServerStatus,
   NativeTrackDownloadRequest,
   NativeTrackDownloadResult,
   NetFetchRequest,
   NetFetchResponse,
   PlatformKind,
+  SyncControlMode,
+  SyncPlayerState,
+  SyncStatusPayload,
 } from '@bym/types';
 
 export interface StorageAdapter {
@@ -35,12 +39,24 @@ export interface AuthAdapter {
   getYmOAuthToken(): Promise<string | null>;
 }
 
+export interface SyncAdapter {
+  connect(serverUrl: string, roomId: string): Promise<SyncStatusPayload>;
+  disconnect(): Promise<void>;
+  emitState(roomId: string, state: SyncPlayerState): Promise<boolean>;
+  setControlMode(roomId: string, mode: SyncControlMode): Promise<boolean>;
+  getStatus(): Promise<SyncStatusPayload>;
+  startLocalServer(): Promise<LocalSyncServerStatus>;
+  stopLocalServer(): Promise<LocalSyncServerStatus>;
+  getLocalServerStatus(): Promise<LocalSyncServerStatus>;
+}
+
 export interface PlatformBridge {
   readonly kind: PlatformKind;
   readonly storage: StorageAdapter;
   readonly net: NetAdapter;
   readonly files: FileDialogAdapter;
   readonly auth: AuthAdapter;
+  readonly sync: SyncAdapter;
   getAppInfo(): Promise<AppInfo>;
   emit<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]): void;
   on<E extends BridgeEventName>(

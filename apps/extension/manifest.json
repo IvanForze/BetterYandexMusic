@@ -32,7 +32,10 @@
     "https://upload.wikimedia.org/*",
     "https://*.giphy.com/*",
     "https://i.ytimg.com/*",
-    "https://api.github.com/*"
+    "https://api.github.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://*.trycloudflare.com/*"
   ],
   "background": {
     "service_worker": "background.js"

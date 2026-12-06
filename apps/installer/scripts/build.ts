@@ -10,8 +10,7 @@ const distDir = path.join(appRoot, 'dist');
 
 const nodeExternals = [
   'electron',
-  '@electron/asar',
-  '@electron/fuses',
+  'original-fs',
   ...builtinModules,
   ...builtinModules.map((m) => `node:${m}`),
 ];
@@ -32,10 +31,13 @@ async function buildInstaller() {
     },
   });
 
-  // 2. Electron Main process (bundles @bym/patcher TS directly into dist/main.cjs)
+  // 2. Electron Main process (bundles @bym/patcher, @electron/asar & @electron/fuses into dist/main.cjs)
   await build({
     root: appRoot,
     configFile: false,
+    ssr: {
+      noExternal: true,
+    },
     build: {
       outDir: distDir,
       emptyOutDir: false,

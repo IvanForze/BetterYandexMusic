@@ -5,28 +5,32 @@
   "type": "module",
   "main": "dist/main.cjs",
   "description": "Installer and patcher for BetterYandexMusic",
-  "dependencies": {
+  "author": "IvanForze <ivanforze@users.noreply.github.com>",
+  "homepage": "https://github.com/IvanForze/BetterYandexMusic",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "devDependencies": {
     "@bym/patcher": "workspace:*",
     "@electron/asar": "^3.2.14",
     "@electron/fuses": "^1.8.0",
-    "preact": "^10.26.4"
-  },
-  "devDependencies": {
     "electron": "^35.2.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "preact": "^10.26.4"
   },
   "scripts": {
     "build": "tsx scripts/build.ts",
     "dev": "tsx scripts/build.ts && electron .",
     "dist:mac": "pnpm run build && electron-builder --mac",
-    "dist:win": "pnpm run build && electron-builder --win",
-    "dist:linux": "pnpm run build && electron-builder --linux",
+    "dist:win": "pnpm run build && electron-builder --win --x64 --arm64",
+    "dist:linux": "pnpm run build && electron-builder --linux --x64 --arm64",
+    "dist:deb": "pnpm run build && electron-builder --linux deb --x64 --arm64",
+    "dist:appimage": "pnpm run build && electron-builder --linux AppImage --x64 --arm64",
     "typecheck": "tsc --noEmit"
   },
   "build": {
     "appId": "com.better.yandexmusic.installer",
     "productName": "BetterYandexMusic Installer",
-    "files": ["dist/**/*", "public/**/*"],
+    "npmRebuild": false,
+    "files": ["dist/**/*", "public/**/*", "!**/node_modules/**/*"],
     "directories": {
       "output": "release"
     },
@@ -46,12 +50,18 @@
       "icon": "public/Icon.png"
     },
     "linux": {
+      "maintainer": "IvanForze <ivanforze@users.noreply.github.com>",
       "category": "Audio",
       "target": [
         { "target": "AppImage", "arch": ["x64", "arm64"] },
         { "target": "deb", "arch": ["x64", "arm64"] }
       ],
       "icon": "public/Icon.png"
+    },
+    "deb": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "packageCategory": "sound",
+      "priority": "optional"
     }
   }
 }

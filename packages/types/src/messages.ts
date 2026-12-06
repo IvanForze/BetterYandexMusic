@@ -1,4 +1,12 @@
 import type { PlayerSnapshot } from './sonata.ts';
+import type {
+  LocalSyncServerStatus,
+  SyncControlMode,
+  SyncJoinRequestPayload,
+  SyncPlayerState,
+  SyncRoomMeta,
+  SyncStatusPayload,
+} from './sync.ts';
 
 export type PlatformKind = 'extension' | 'electron';
 
@@ -116,6 +124,38 @@ export interface BridgeRequestMap {
     params: undefined;
     result: { token: string | null };
   };
+  SYNC_CONNECT: {
+    params: { serverUrl: string; roomId: string };
+    result: SyncStatusPayload;
+  };
+  SYNC_DISCONNECT: {
+    params: undefined;
+    result: { ok: true };
+  };
+  SYNC_EMIT_STATE: {
+    params: { roomId: string; state: SyncPlayerState };
+    result: { ok: boolean };
+  };
+  SYNC_SET_CONTROL_MODE: {
+    params: { roomId: string; mode: SyncControlMode };
+    result: { ok: boolean };
+  };
+  SYNC_GET_STATUS: {
+    params: undefined;
+    result: SyncStatusPayload;
+  };
+  SYNC_SERVER_START: {
+    params: undefined;
+    result: LocalSyncServerStatus;
+  };
+  SYNC_SERVER_STOP: {
+    params: undefined;
+    result: LocalSyncServerStatus;
+  };
+  SYNC_SERVER_STATUS: {
+    params: undefined;
+    result: LocalSyncServerStatus;
+  };
 }
 
 export type BridgeMethod = keyof BridgeRequestMap;
@@ -123,6 +163,11 @@ export type BridgeMethod = keyof BridgeRequestMap;
 export interface BridgeEventMap {
   PLAYER_STATE_CHANGED: PlayerSnapshot;
   SETTINGS_CHANGED: { key: string; value: unknown };
+  SYNC_STATUS_CHANGED: SyncStatusPayload;
+  SYNC_STATE_RECEIVED: SyncPlayerState;
+  SYNC_ROOM_META_CHANGED: SyncRoomMeta;
+  SYNC_JOIN_REQUESTED: SyncJoinRequestPayload;
+  SYNC_SERVER_STATUS_CHANGED: LocalSyncServerStatus;
 }
 
 export type BridgeEventName = keyof BridgeEventMap;

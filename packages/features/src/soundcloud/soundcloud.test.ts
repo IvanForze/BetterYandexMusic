@@ -44,6 +44,24 @@ function createMockPlatform(
     auth: {
       getYmOAuthToken: vi.fn(async () => null),
     },
+    sync: {
+      connect: vi.fn(async (serverUrl, roomId) => ({
+        status: 'connected' as const,
+        roomId,
+        serverUrl,
+      })),
+      disconnect: vi.fn(async () => {}),
+      emitState: vi.fn(async () => true),
+      setControlMode: vi.fn(async () => true),
+      getStatus: vi.fn(async () => ({
+        status: 'disconnected' as const,
+        roomId: null,
+        serverUrl: null,
+      })),
+      startLocalServer: vi.fn(async () => ({ status: 'stopped' as const })),
+      stopLocalServer: vi.fn(async () => ({ status: 'stopped' as const })),
+      getLocalServerStatus: vi.fn(async () => ({ status: 'stopped' as const })),
+    },
     getAppInfo: vi.fn(async () => ({ version: '1.4.1', platform: 'extension' as const })),
     emit: vi.fn(),
     on: vi.fn(() => () => {}),

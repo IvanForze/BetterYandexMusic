@@ -1,0 +1,188 @@
+name: Build and Package Release
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - refactor
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+      - master
+      - refactor
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: Lint, Typecheck & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+  build-linux:
+    name: Build & Package (Linux + Extension)
+    runs-on: ubuntu-latest
+    needs: [check]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Package Chrome Extension
+        run: pnpm run package:extension
+
+      - name: Package Desktop CLI Patcher
+        run: pnpm run package:desktop-patcher
+
+      - name: Build GUI Installer (Linux AppImage + deb)
+        run: pnpm run dist:linux
+
+      - name: Collect Linux Artifacts
+        run: |
+          mkdir -p release
+          cp apps/installer/release/*.AppImage release/ || true
+          cp apps/installer/release/*.deb release/ || true
+
+      - name: Upload Linux & Extension Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-releases
+          path: |
+            release/BetterYandexMusic-extension.zip
+            release/BetterYandexMusic-desktop-patcher.zip
+            release/*.AppImage
+            release/*.deb
+
+  build-win:
+    name: Build Installer (Windows)
+    runs-on: windows-latest
+    needs: [check]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build GUI Installer (Windows x64 + arm64)
+        run: pnpm run dist:win
+
+      - name: Upload Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: win-releases
+          path: apps/installer/release/*.exe
+
+  build-mac:
+    name: Build Installer (macOS)
+    runs-on: macos-latest
+    needs: [check]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build GUI Installer (macOS dmg)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: pnpm run dist:mac
+
+      - name: Upload macOS Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-releases
+          path: apps/installer/release/*.dmg
+
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-linux, build-win, build-mac]
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-merged
+          merge-multiple: true
+
+      - name: Create Release and Upload Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-merged/BetterYandexMusic-extension.zip
+            dist-merged/BetterYandexMusic-desktop-patcher.zip
+            dist-merged/*.exe
+            dist-merged/*.AppImage
+            dist-merged/*.deb
+            dist-merged/*.dmg
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

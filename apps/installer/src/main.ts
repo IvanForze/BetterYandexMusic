@@ -34,11 +34,11 @@ function resolveIconPath(): string {
 function createWindow(): void {
   const win = new BrowserWindow({
     width: 600,
-    height: 460,
+    height: 450,
     frame: false,
     resizable: false,
     autoHideMenuBar: true,
-    backgroundColor: '#111115',
+    backgroundColor: '#111111',
     icon: resolveIconPath(),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
