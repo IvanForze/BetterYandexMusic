@@ -28,5 +28,5 @@
 - [x] Local Wrapped (`wrapped` — совместимая IndexedDB-база, трекер Sonata, SVG-графики, 53-недельная heatmap, экспорт/импорт JSON и «Итоги в Историях»)
 - [ ] SoundCloud (`api`, `search`, `import`, `custom-audio`, `player-faker`)
 - [x] Загрузчик треков и альбомов (`track-downloader` — OAuth/перехват потоков, HMAC-SHA256, AES-CTR дешифровка, ID3v2.3/обложки, чанкованный PKZIP, очередь с виджетом прогресса, кнопки в плеере/строках/заголовках/контекстном меню и настройки в `/settings`)
-- [ ] Моя волна / Vibe Enhancer (`vibe-core`, `vibe-popover`, `vibe-feed`, секции)
+- [x] Моя волна / Vibe Enhancer (`vibe` — 4 режима главной, прозрачный навбар с адаптацией ширины, перехват `/wheel/new` и поповер «Настройка волны», живая лента «Для вас»/«Тренды» со всеми 10 секциями и 9 редакционными подборками, контекстные меню с подменю и общие сервисы Sonata/MobX/Pins/Trailer/Likes в `@bym/ym-bridge`)
 - [ ] Совместная синхронизация (сервер + `sync-popover` + `socket-client`)

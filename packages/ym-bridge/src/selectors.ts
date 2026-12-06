@@ -81,6 +81,15 @@ export const YM_SELECTORS = {
     '[data-test-id="BASE_PAGE_HEADER_CONTROLS"] [class*="mainControls"], [class*="PageHeaderPlaylist_mainControls"], [class*="PageHeaderAlbum_mainControls"], [class*="AlbumPageHeader_mainControls"], [class*="PlaylistPageHeader_mainControls"], [class*="mainControls"], [class*="PageHeaderPlaylist_controls__"], [class*="PageHeaderAlbum_controls__"], [class*="CommonPageHeader_controls__"], [data-test-id="BASE_PAGE_HEADER_CONTROLS"], [class*="controlsContainer"] > [class*="controls__"], [class*="controlsContainer"], [class*="ControlsBar"], [class*="Header_controls"], [class*="PageHeader_controls"], [class*="PageHeaderBase_controls"]',
   entityHeaderTitleContainer:
     '[class*="BlockHeader_start"], [class*="titleContainer"], [class*="BlockHeader_titleContainer"]',
+  vibeRoot: '[class*="VibePage_root"]',
+  vibeContext: '[class*="VibePage_context"], [class*="VibeResetButton_root"]',
+  vibeMeta: '[class*="VibePage_meta"]',
+  vibeWidgetContainer: '[class*="MainPage_vibeWidgetContainer"]',
+  vibeWheelRoot: '[class*="WheelDesktop_root"], [class*="VibePage_wheel"]',
+  vibeWheelSlide: '[class*="WheelDesktop_slide"], [class*="WheelItem_root"]',
+  vibeWheelSlideTitle: '[class*="WheelItem_title"]',
+  vibeNavbarTransparentTargets:
+    'aside, [class*="Navbar_root"], [class*="DefaultLayout_navbar"], [class*="NavbarDesktop_root"], [class*="NavbarDesktop_logoWrapper"], [class*="NavbarDesktop_scrollableContainer"], [class*="NavbarDesktop_scrollableContent"], [class*="NavbarDesktop_navigation"], [class*="NavbarDesktop_navigationGroup"], [class*="SidebarDesktop"]',
   playerProbe:
     '[class*="player"], [class*="Player"], [class*="Bar_root"], [data-test-id="PLAY_BUTTON"]',
 } as const;

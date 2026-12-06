@@ -18,6 +18,7 @@ import { sleepTimerFeature } from './sleep-timer/index.tsx';
 import { themesFeature } from './themes/index.tsx';
 import { trackDownloaderFeature } from './track-downloader/index.tsx';
 import { translationFeature } from './translation/index.tsx';
+import { vibeFeature } from './vibe/index.tsx';
 import { wrappedFeature } from './wrapped/index.tsx';
 
 export interface BootstrapHandle {
@@ -41,6 +42,7 @@ const DEFAULT_FEATURES: BymFeature[] = [
   geniusFeature,
   wrappedFeature,
   trackDownloaderFeature,
+  vibeFeature,
 ];
 
 /**

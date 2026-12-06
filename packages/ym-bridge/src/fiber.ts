@@ -24,12 +24,13 @@ function isSonataCore(val: unknown): val is SonataCore {
 }
 
 function isYmRootModel(val: unknown): val is YmRootModel {
-  return (
-    typeof val === 'object' &&
-    val !== null &&
-    'library' in val &&
-    'collections' in val &&
-    'services' in val
+  if (typeof val !== 'object' || val === null) return false;
+  const rec = val as Record<string, unknown>;
+  return Boolean(
+    rec.isRootModel ||
+      ('library' in rec && 'collections' in rec && 'services' in rec) ||
+      'pinsCollection' in rec ||
+      'likesCollection' in rec,
   );
 }
 

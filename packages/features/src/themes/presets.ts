@@ -54,7 +54,7 @@ const SHARED_THEME_FOOTER_CSS = `
     box-shadow: revert !important;
   }
 
-  /* Vibe No Wheel: ensure navbar stays transparent regardless of active theme */
+  /* Vibe No Wheel / Vibe With Landing: ensure navbar stays transparent regardless of active theme */
   body.ym-vibe-no-wheel aside,
   body.ym-vibe-no-wheel [class*="Navbar_root"],
   body.ym-vibe-no-wheel [class*="DefaultLayout_navbar"],
@@ -64,7 +64,17 @@ const SHARED_THEME_FOOTER_CSS = `
   body.ym-vibe-no-wheel [class*="NavbarDesktop_scrollableContent"],
   body.ym-vibe-no-wheel [class*="NavbarDesktop_navigation"],
   body.ym-vibe-no-wheel [class*="NavbarDesktop_navigationGroup"],
-  body.ym-vibe-no-wheel [class*="SidebarDesktop"] {
+  body.ym-vibe-no-wheel [class*="SidebarDesktop"],
+  body.ym-vibe-with-landing aside,
+  body.ym-vibe-with-landing [class*="Navbar_root"],
+  body.ym-vibe-with-landing [class*="DefaultLayout_navbar"],
+  body.ym-vibe-with-landing [class*="NavbarDesktop_root"],
+  body.ym-vibe-with-landing [class*="NavbarDesktop_logoWrapper"],
+  body.ym-vibe-with-landing [class*="NavbarDesktop_scrollableContainer"],
+  body.ym-vibe-with-landing [class*="NavbarDesktop_scrollableContent"],
+  body.ym-vibe-with-landing [class*="NavbarDesktop_navigation"],
+  body.ym-vibe-with-landing [class*="NavbarDesktop_navigationGroup"],
+  body.ym-vibe-with-landing [class*="SidebarDesktop"] {
     background: transparent !important;
     background-color: transparent !important;
     border: none !important;

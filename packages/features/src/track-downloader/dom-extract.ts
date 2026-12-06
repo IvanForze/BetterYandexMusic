@@ -183,6 +183,19 @@ export function isAlbumHeaderContext(header: Element, loc?: LocationSnapshot): b
   const entityNameEl = header.querySelector(YM_SELECTORS.entityHeaderName);
   const entityName = (entityNameEl?.textContent ?? '').trim().toLowerCase();
 
+  if (
+    entityName.includes('концерт') ||
+    entityName.includes('concert') ||
+    entityName.includes('исполнитель') ||
+    entityName.includes('artist') ||
+    entityName.includes('лейбл') ||
+    entityName.includes('label') ||
+    entityName.includes('событие') ||
+    entityName.includes('мероприятие')
+  ) {
+    return false;
+  }
+
   return (
     /\/album\/\d+/.test(fullUrl) ||
     entityName.includes('альбом') ||
@@ -207,6 +220,28 @@ export function isEligiblePlaylistHeader(header: Element | null, loc?: LocationS
 
   const { pathname, href, hash } = getLocationSnapshot(loc);
   const fullUrl = `${pathname} ${href} ${hash}`;
+  const lowerPath = pathname.toLowerCase();
+
+  // Never show batch download button on non-album/non-playlist entity pages (concerts, artists, labels, etc.)
+  if (
+    lowerPath === '/concert' ||
+    lowerPath.startsWith('/concert/') ||
+    lowerPath.startsWith('/concerts') ||
+    lowerPath === '/artist' ||
+    lowerPath.startsWith('/artist/') ||
+    lowerPath.startsWith('/label') ||
+    lowerPath.startsWith('/settings') ||
+    lowerPath.startsWith('/search') ||
+    lowerPath.startsWith('/vibe') ||
+    lowerPath.startsWith('/landing') ||
+    lowerPath.startsWith('/music-history') ||
+    lowerPath.startsWith('/entities/') ||
+    lowerPath.startsWith('/tag') ||
+    lowerPath.startsWith('/genre')
+  ) {
+    return false;
+  }
+
   const headerText = (header.textContent ?? '').toLowerCase();
 
   if (
@@ -228,6 +263,19 @@ export function isEligiblePlaylistHeader(header: Element | null, loc?: LocationS
 
   const entityNameEl = header.querySelector(YM_SELECTORS.entityHeaderName);
   const entityName = (entityNameEl?.textContent ?? '').trim().toLowerCase();
+
+  if (
+    entityName.includes('концерт') ||
+    entityName.includes('concert') ||
+    entityName.includes('исполнитель') ||
+    entityName.includes('artist') ||
+    entityName.includes('лейбл') ||
+    entityName.includes('label') ||
+    entityName.includes('событие') ||
+    entityName.includes('мероприятие')
+  ) {
+    return false;
+  }
 
   // 1. On /collection, only the "Мне нравится" (Liked tracks) block is eligible
   const isCollection =
@@ -266,9 +314,9 @@ export function isEligiblePlaylistHeader(header: Element | null, loc?: LocationS
 
   if (isPlaylist) return true;
 
-  // 4. Generic ENTITY_HEADER (excluding artist pages)
+  // 4. Generic ENTITY_HEADER (only if it is not an excluded page/entity and has a Play button)
   if (header.matches('[data-test-id="ENTITY_HEADER"], [class*="PageHeaderBase_root"]')) {
-    if (entityName.includes('исполнитель') || entityName.includes('artist')) {
+    if (!header.querySelector(YM_SELECTORS.entityHeaderPlayButton)) {
       return false;
     }
     return true;

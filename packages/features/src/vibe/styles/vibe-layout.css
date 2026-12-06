@@ -1,0 +1,107 @@
+/* Full-screen wave visualizer spanning column 1 and 2 under transparent navbar */
+html.ym-vibe-no-wheel
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"])
+  [class*="CommonLayout_content"],
+html.ym-vibe-with-landing
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"])
+  [class*="CommonLayout_content"] {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  height: 100% !important;
+  z-index: 1 !important;
+  pointer-events: auto !important;
+}
+
+html.ym-vibe-no-wheel [class*="CommonLayout_root"]:has([class*="VibePage_root"]) aside,
+html.ym-vibe-with-landing [class*="CommonLayout_root"]:has([class*="VibePage_root"]) aside {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Dynamically offset content by actual navbar width */
+html.ym-vibe-no-wheel
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"])
+  [class*="VibePage_content"],
+html.ym-vibe-no-wheel
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"])
+  [class*="VibePage_root"]
+  > div:not([class*="VibeCanvas"]),
+html.ym-vibe-with-landing
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"])
+  [class*="VibePage_content"],
+html.ym-vibe-with-landing
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"])
+  [class*="VibePage_root"]
+  > div:not([class*="VibeCanvas"]) {
+  padding-left: var(--ym-aside-width, 200px) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  transition: padding-left 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.ym-vibe-with-landing #ym-vibe-live-landing-feed {
+  padding-left: calc(var(--ym-aside-width, 200px) + 24px) !important;
+  padding-right: 24px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  transition: padding-left 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* CSS fallback for collapsed sidebar */
+html.ym-vibe-no-wheel.ym-navbar-collapsed
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"])
+  [class*="VibePage_content"],
+html.ym-vibe-no-wheel
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"]):has(aside [class*="title_collapsed"])
+  [class*="VibePage_content"],
+html.ym-vibe-no-wheel
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"]):has(aside.ym-collapsed)
+  [class*="VibePage_content"],
+html.ym-vibe-with-landing.ym-navbar-collapsed
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"])
+  [class*="VibePage_content"],
+html.ym-vibe-with-landing
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"]):has(aside [class*="title_collapsed"])
+  [class*="VibePage_content"],
+html.ym-vibe-with-landing
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"]):has(aside.ym-collapsed)
+  [class*="VibePage_content"] {
+  padding-left: 64px !important;
+}
+
+html.ym-vibe-with-landing.ym-navbar-collapsed #ym-vibe-live-landing-feed,
+html.ym-vibe-with-landing
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"]):has(aside [class*="title_collapsed"])
+  #ym-vibe-live-landing-feed,
+html.ym-vibe-with-landing
+  [class*="CommonLayout_root"]:has([class*="VibePage_root"]):has(aside.ym-collapsed)
+  #ym-vibe-live-landing-feed {
+  padding-left: calc(64px + 24px) !important;
+}
+
+/* Context menu button & submenu helper styles */
+.ym-native-album-menu,
+.ym-native-album-submenu {
+  position: fixed;
+  z-index: 9999999;
+}
+
+.ym-native-album-submenu {
+  z-index: 10000000;
+}
+
+.ym-vibe-submenu-status {
+  padding: 10px 14px;
+  font-size: 13px;
+  opacity: 0.6;
+}

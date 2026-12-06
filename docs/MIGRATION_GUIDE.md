@@ -99,27 +99,10 @@ apps/
 
 ## 6. Карта оставшихся фич (оригинал → куда переносить)
 
-### Волна 2 (осталось)
-- **Тексты песен (`lyrics`)**
-  - Источники: `shared/lyrics/lrclib-client.js`, `lyrics-sidebar.js`, `lyrics-highlight.js`, настройка `ymCustomLyricsMode` из `shared/settings-injector.js` (строки 184–199, 766–771).
-  - Цель: `packages/features/src/lyrics/` (регистрация селекта «Текст песен (LRCLib / Genius)» в `/settings`, `lrclib.net` уже в allow-list).
-- **Полноэкранный плеер + перевод + РЗТ + Genius (`fullscreen`, `translation`, `rzt`, `genius`)**
-  - Источники: `shared/fullscreen/*`, `shared/translation/translation.js`, `shared/rzt-api.js`, `shared/genius-api.js`, стили из `shared/styles.js`.
-  - Цель: `packages/features/src/lyrics-extras/` или отдельные модули `fullscreen/`, `translation/`, `rzt/`, `genius/` (домены `translate.googleapis.com`, `risazatvorchestvo.com`, `genius.com` уже в allow-list).
-
-### Волна 3 (крупные подсистемы)
-- **Local Wrapped (`wrapped`)**
-  - Источники: `shared/wrapped/*` (`wrapped-db.js`, `wrapped-tracker.js`, `wrapped-ui.js`, `wrapped-charts.js`, `wrapped-stories.js`).
-  - Цель: `packages/features/src/wrapped/` (установить `chart.js` как нормальную npm-зависимость, сохранить схему IndexedDB 1-в-1, UI на Preact + кнопка в навбаре).
+### Волна 3 (осталось)
 - **SoundCloud (`soundcloud`)**
   - Источники: `shared/soundcloud-api.js`, `soundcloud-search.js`, `soundcloud-import.js`, `custom-audio.js`, `player-faker.js`, `yandex-sync-extension/src/isolated/soundcloud-bridge.js`, `background.js` / `preload/bridge.js`.
   - Цель: `packages/features/src/soundcloud/` (использовать `PlatformBridge.net.fetch`, домены `soundcloud.com`/`sndcdn.com` уже в allow-list).
-- **Загрузчик треков и альбомов (`track-downloader`)**
-  - Источники: `shared/track-downloader.js` (2673 строки!) + настройки `ymDownloadPreferredQuality`, `ymDownloadDirectory`, `ymDownloadAutoOpenFolder` из `settings-injector.js`.
-  - Цель: разбить на чистые модули в `packages/features/src/track-downloader/`: `auth.ts`, `api.ts`, `decrypt.ts`, `zip.ts`, `queue.ts`, `ui/`.
-- **Моя волна (`vibe`)**
-  - Источники: `shared/vibe/*` (`vibe-core.js`, `vibe-services.js`, `vibe-popover.js`, `vibe-feed.js`, `vibe-context-menu.js`, `vibe-section-*.js`, `shared/vibe/styles/*.css`) + настройка `ymVibeDesignMode`.
-  - Цель: вынести общие методы Sonata/MobX/Pins/Trailer/Likes в `packages/ym-bridge/`, а секции и поповер в `packages/features/src/vibe/` (CSS-файлы импортировать напрямую через `?inline`).
 - **Совместная синхронизация (`sync` + `apps/server`)**
   - Источники: `server.js`, `server-tunnel.js`, `public/*`, `shared/sync-popover.js`, `socket-client.js`, `player-monitor.js` (часть синка), `preload/api-server.js`.
   - Цель: `apps/server` + `packages/features/src/sync/` (`socket.io-client` как npm-пакет).

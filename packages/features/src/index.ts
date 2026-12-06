@@ -35,6 +35,14 @@ export {
 export { wrappedFeature } from './wrapped/index.tsx';
 export { openWrappedModal, closeWrappedModal, wrappedOpenSignal } from './wrapped/state.ts';
 export { trackDownloaderFeature } from './track-downloader/index.tsx';
+export { vibeFeature } from './vibe/index.tsx';
+export {
+  vibeDesignModeSignal,
+  saveVibeDesignMode,
+  VIBE_MODE_STORAGE_KEY,
+  WHEEL_ITEMS_STORAGE_KEY,
+} from './vibe/state.ts';
+export type { VibeDesignMode, WheelItem, LandingFeedData } from './vibe/types.ts';
 export {
   preferredQualitySignal,
   downloadDirectorySignal,
