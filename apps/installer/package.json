@@ -29,6 +29,7 @@
   "build": {
     "appId": "com.better.yandexmusic.installer",
     "productName": "BetterYandexMusic Installer",
+    "publish": null,
     "npmRebuild": false,
     "files": ["dist/**/*", "public/**/*", "!**/node_modules/**/*"],
     "directories": {
@@ -53,6 +54,7 @@
       "artifactName": "${productName}-${version}-${arch}.${ext}"
     },
     "linux": {
+      "executableName": "betteryandexmusic-installer",
       "maintainer": "IvanForze <ivanforze@users.noreply.github.com>",
       "category": "Audio",
       "target": [
