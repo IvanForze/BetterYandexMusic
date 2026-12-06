@@ -34,6 +34,7 @@ function createMockPlatform(kind: 'extension' | 'electron'): PlatformBridge {
         fileName: `${req.metadata.artist} - ${req.metadata.title}.flac`,
         filePath: `/Downloads/BetterYandexMusic/${req.metadata.subFolder ?? ''}/${req.metadata.title}.flac`,
       })),
+      saveWrappedBackup: vi.fn(async () => ({ ok: true })),
     },
     auth: {
       getYmOAuthToken: vi.fn(async () => 'y0_AgAAAAmocked_extension_token_12345'),

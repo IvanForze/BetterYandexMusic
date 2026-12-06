@@ -75,6 +75,21 @@ export interface NativeTrackDownloadResult {
   error?: string;
 }
 
+export interface WrappedBackupSaveRequest {
+  jsonContent: string;
+  fileName: string;
+  customDownloadDir?: string;
+  subFolder?: string;
+  maxFiles?: number;
+}
+
+export interface WrappedBackupSaveResult {
+  ok: boolean;
+  filePath?: string;
+  fileName?: string;
+  error?: string;
+}
+
 /**
  * Strongly-typed RPC contract between the YM Page (MAIN world)
  * and the privileged host (Extension Background/Isolated or Electron Preload).
@@ -119,6 +134,10 @@ export interface BridgeRequestMap {
   DOWNLOAD_TRACK_NATIVE: {
     params: NativeTrackDownloadRequest;
     result: NativeTrackDownloadResult;
+  };
+  SAVE_WRAPPED_BACKUP: {
+    params: WrappedBackupSaveRequest;
+    result: WrappedBackupSaveResult;
   };
   GET_YM_OAUTH_TOKEN: {
     params: undefined;

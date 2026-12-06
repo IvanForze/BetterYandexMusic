@@ -4,6 +4,7 @@ import { ActivityHeatmap } from './ActivityHeatmap.tsx';
 import { AreaLineChart, BarChart, DonutChart, type DonutSlice } from './Charts.tsx';
 import { WrappedStories } from './WrappedStories.tsx';
 import { DEFAULT_WRAPPED_COVER } from './analytics.ts';
+import { saveWrappedLastBackupAt } from './auto-backup.ts';
 import type { WrappedDatabase } from './db.ts';
 import { wrappedDataVersionSignal, wrappedOpenSignal } from './state.ts';
 import type { WrappedStats } from './types.ts';
@@ -139,6 +140,7 @@ export function WrappedModal({ db, platformKind }: WrappedModalProps) {
       link.remove();
       URL.revokeObjectURL(url);
 
+      saveWrappedLastBackupAt(Date.now());
       setStatusMsg({ text: `Экспортировано: ${filename}`, tone: 'ok' });
     } catch (err) {
       setStatusMsg({

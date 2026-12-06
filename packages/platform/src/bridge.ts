@@ -15,6 +15,8 @@ import type {
   SyncControlMode,
   SyncPlayerState,
   SyncStatusPayload,
+  WrappedBackupSaveRequest,
+  WrappedBackupSaveResult,
 } from '@bym/types';
 
 export interface StorageAdapter {
@@ -33,6 +35,7 @@ export interface FileDialogAdapter {
   getDefaultDownloadDir(): Promise<string>;
   openDirectory(folderPath?: string): Promise<{ ok: boolean; error?: string }>;
   downloadTrackNative(req: NativeTrackDownloadRequest): Promise<NativeTrackDownloadResult>;
+  saveWrappedBackup(req: WrappedBackupSaveRequest): Promise<WrappedBackupSaveResult>;
 }
 
 export interface AuthAdapter {

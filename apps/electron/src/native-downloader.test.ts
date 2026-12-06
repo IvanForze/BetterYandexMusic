@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -7,6 +9,7 @@ import {
   resolveAudioExtension,
   resolveSafeDownloadTarget,
   sanitizePathSegment,
+  saveWrappedBackupFile,
 } from './native-downloader.ts';
 
 describe('Electron native-downloader security & helpers', () => {
@@ -67,5 +70,42 @@ describe('Electron native-downloader security & helpers', () => {
     });
     expect(res.ok).toBe(false);
     expect(res.error).toContain('Blocked proxy request');
+  });
+
+  it('writes validated Wrapped JSON backups inside WrappedBackups and rotates old snapshots', () => {
+    const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'bym-wrapped-backup-test-'));
+    try {
+      // Invalid JSON rejected
+      const bad = saveWrappedBackupFile({
+        jsonContent: '{invalid-json',
+        fileName: 'bym-wrapped-backup-2026-12-06.json',
+        customDownloadDir: tmpBase,
+      });
+      expect(bad.ok).toBe(false);
+
+      // Seed unrelated user file to ensure rotation never deletes it
+      const backupDir = path.join(tmpBase, 'WrappedBackups');
+      fs.mkdirSync(backupDir, { recursive: true });
+      fs.writeFileSync(path.join(backupDir, 'notes.txt'), 'keep me', 'utf8');
+
+      for (const day of ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']) {
+        const res = saveWrappedBackupFile({
+          jsonContent: JSON.stringify({ version: 1, listens: [{ trackId: '1', timestamp: 1 }] }),
+          fileName: `bym-wrapped-backup-${day}.json`,
+          customDownloadDir: tmpBase,
+          maxFiles: 2,
+        });
+        expect(res.ok).toBe(true);
+      }
+
+      const files = fs.readdirSync(backupDir).sort();
+      expect(files).toEqual([
+        'bym-wrapped-backup-2026-12-03.json',
+        'bym-wrapped-backup-2026-12-04.json',
+        'notes.txt',
+      ]);
+    } finally {
+      fs.rmSync(tmpBase, { recursive: true, force: true });
+    }
   });
 });

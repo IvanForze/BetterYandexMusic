@@ -119,6 +119,7 @@ export function createExtensionPlatformBridge(): PlatformBridge {
       getDefaultDownloadDir: async () => '',
       openDirectory: async () => ({ ok: false, error: 'Unsupported in browser extension' }),
       downloadTrackNative: async () => ({ ok: false, error: 'Unsupported in browser extension' }),
+      saveWrappedBackup: async () => ({ ok: false, error: 'Unsupported in browser extension' }),
     },
     auth: {
       getYmOAuthToken: async () => {

@@ -12,6 +12,7 @@ import {
   downloadTrackNatively,
   getDefaultDownloadDir,
   openSafeDownloadDirectory,
+  saveWrappedBackupFile,
 } from './native-downloader.ts';
 import { LocalSyncServerController } from './tunnel.ts';
 
@@ -141,6 +142,10 @@ async function handleInvoke<M extends BridgeMethod>(
       return (await downloadTrackNatively(req, (filePath) =>
         electron.shell?.showItemInFolder(filePath),
       )) as BridgeRequestMap[M]['result'];
+    }
+    case 'SAVE_WRAPPED_BACKUP': {
+      const req = params as BridgeRequestMap['SAVE_WRAPPED_BACKUP']['params'];
+      return saveWrappedBackupFile(req) as BridgeRequestMap[M]['result'];
     }
     case 'GET_YM_OAUTH_TOKEN':
       return { token: null } as BridgeRequestMap[M]['result'];

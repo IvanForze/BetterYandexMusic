@@ -40,6 +40,7 @@ function createMockPlatform(
       getDefaultDownloadDir: vi.fn(),
       openDirectory: vi.fn(),
       downloadTrackNative: vi.fn(),
+      saveWrappedBackup: vi.fn(),
     },
     auth: {
       getYmOAuthToken: vi.fn(async () => null),

@@ -954,3 +954,98 @@
     flex-direction: column;
   }
 }
+
+/* Web Extension Backup Reminder Toast */
+.bym-wrapped-backup-toast {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  z-index: 10000001;
+  max-width: 380px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--bym-popover-bg, rgba(26, 26, 30, 0.95));
+  border: 1px solid var(--bym-popover-border, rgba(255, 255, 255, 0.08));
+  box-shadow: 0 10px 30px var(--bym-popover-shadow, rgba(0, 0, 0, 0.45));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--bym-popover-text, #ffffff);
+  font-family: var(--bym-font, "Yandex Sans Text", "YS Text", system-ui, sans-serif);
+}
+
+.bym-wrapped-backup-toast-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bym-popover-item-bg, rgba(255, 255, 255, 0.08));
+  color: var(--bym-popover-text, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bym-wrapped-backup-toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bym-wrapped-backup-toast-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--bym-popover-text, #ffffff);
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+.bym-wrapped-backup-toast-sub {
+  font-size: 11px;
+  color: var(--bym-popover-text-muted, rgba(255, 255, 255, 0.55));
+  line-height: 1.25;
+}
+
+.bym-wrapped-backup-toast-btn {
+  background: var(--bym-accent, #ffdb4d);
+  color: #000000;
+  border: none;
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.bym-wrapped-backup-toast-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.bym-wrapped-backup-toast-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.bym-wrapped-backup-toast-close {
+  background: transparent;
+  border: none;
+  color: var(--bym-popover-close-btn, rgba(255, 255, 255, 0.45));
+  font-size: 13px;
+  padding: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.bym-wrapped-backup-toast-close:hover {
+  color: var(--bym-popover-close-btn-hover, #ffffff);
+}

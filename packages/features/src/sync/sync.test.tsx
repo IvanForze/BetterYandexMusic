@@ -41,6 +41,7 @@ function createMockPlatform(
       getDefaultDownloadDir: async () => '',
       openDirectory: async () => ({ ok: false }),
       downloadTrackNative: async () => ({ ok: false }),
+      saveWrappedBackup: async () => ({ ok: false }),
     },
     auth: {
       getYmOAuthToken: async () => null,

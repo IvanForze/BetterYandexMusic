@@ -53,6 +53,7 @@ export function createElectronPlatformBridge(): PlatformBridge {
       },
       openDirectory: (folderPath) => getNative().invoke('OPEN_DIRECTORY', { folderPath }),
       downloadTrackNative: (req) => getNative().invoke('DOWNLOAD_TRACK_NATIVE', req),
+      saveWrappedBackup: (req) => getNative().invoke('SAVE_WRAPPED_BACKUP', req),
     },
     auth: {
       getYmOAuthToken: async () => {

@@ -4,14 +4,21 @@ import https from 'node:https';
 import os from 'node:os';
 import path from 'node:path';
 import { assertAllowedProxyUrl } from '@bym/platform';
-import type { NativeTrackDownloadRequest, NativeTrackDownloadResult } from '@bym/types';
+import type {
+  NativeTrackDownloadRequest,
+  NativeTrackDownloadResult,
+  WrappedBackupSaveRequest,
+  WrappedBackupSaveResult,
+} from '@bym/types';
 
 const MAX_REDIRECTS = 5;
 const MAX_AUDIO_BYTES = 512 * 1024 * 1024;
 const MAX_COVER_BYTES = 15 * 1024 * 1024;
+const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
 const REQUEST_TIMEOUT_MS = 90_000;
 const HEX_128_RE = /^[0-9a-fA-F]{32}$/;
 const WINDOWS_RESERVED_RE = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
+const WRAPPED_BACKUP_FILENAME_RE = /^bym-wrapped-backup-\d{4}-\d{2}-\d{2}\.json$/;
 
 export function getDefaultDownloadDir(): string {
   return path.join(os.homedir(), 'Downloads', 'BetterYandexMusic');
@@ -326,5 +333,73 @@ export function openSafeDownloadDirectory(
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : 'Не удалось открыть папку' };
+  }
+}
+
+/**
+ * Safely writes a JSON backup of Local Wrapped listening history into `<downloadDir>/WrappedBackups/`
+ * and optionally rotates older `bym-wrapped-backup-YYYY-MM-DD.json` snapshots.
+ */
+export function saveWrappedBackupFile(request: WrappedBackupSaveRequest): WrappedBackupSaveResult {
+  try {
+    if (typeof request?.jsonContent !== 'string' || request.jsonContent.trim().length === 0) {
+      return { ok: false, error: 'Пустое содержимое бэкапа' };
+    }
+
+    const payloadBytes = Buffer.byteLength(request.jsonContent, 'utf8');
+    if (payloadBytes > MAX_BACKUP_BYTES) {
+      return { ok: false, error: 'Размер бэкапа превышает допустимый лимит (50 МБ)' };
+    }
+
+    // Validate JSON syntax before touching the filesystem
+    try {
+      JSON.parse(request.jsonContent);
+    } catch {
+      return { ok: false, error: 'Некорректный JSON бэкапа' };
+    }
+
+    const rawName = request.fileName?.trim() || 'bym-wrapped-backup.json';
+    const ensuredJsonName = rawName.toLowerCase().endsWith('.json') ? rawName : `${rawName}.json`;
+    const subFolder = request.subFolder?.trim() || 'WrappedBackups';
+
+    const { targetDir, targetFilePath, safeFileName } = resolveSafeDownloadTarget({
+      baseDir: request.customDownloadDir,
+      subFolder,
+      fileName: ensuredJsonName,
+    });
+
+    fs.mkdirSync(targetDir, { recursive: true });
+    fs.writeFileSync(targetFilePath, request.jsonContent, 'utf8');
+
+    const maxFiles =
+      typeof request.maxFiles === 'number' && Number.isFinite(request.maxFiles)
+        ? Math.max(1, Math.min(365, Math.floor(request.maxFiles)))
+        : 30;
+
+    // Rotate only files matching our exact auto-backup naming pattern inside targetDir
+    try {
+      const backupFiles = fs
+        .readdirSync(targetDir)
+        .filter((name) => WRAPPED_BACKUP_FILENAME_RE.test(name))
+        .sort();
+      if (backupFiles.length > maxFiles) {
+        const toDelete = backupFiles.slice(0, backupFiles.length - maxFiles);
+        for (const oldName of toDelete) {
+          const oldPath = path.resolve(targetDir, oldName);
+          if (oldPath.startsWith(`${targetDir}${path.sep}`) && oldPath !== targetFilePath) {
+            fs.unlinkSync(oldPath);
+          }
+        }
+      }
+    } catch {
+      // Rotation failure must not fail a successful backup write
+    }
+
+    return { ok: true, filePath: targetFilePath, fileName: safeFileName };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Не удалось сохранить бэкап истории',
+    };
   }
 }
