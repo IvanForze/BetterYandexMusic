@@ -30,16 +30,39 @@ async function handleGetYmOAuthToken(): Promise<{ token: string | null }> {
 
 let latestSnapshot: PlayerSnapshot | null = null;
 
+function encodeBase64(bytes: Uint8Array): string {
+  const CHUNK_SIZE = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
+    const chunk = bytes.subarray(i, Math.min(i + CHUNK_SIZE, bytes.length));
+    binary += String.fromCharCode(...chunk);
+  }
+  return btoa(binary);
+}
+
+function decodeBase64(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
 async function handleNetFetch(req: NetFetchRequest): Promise<NetFetchResponse> {
   const safeUrl = assertAllowedProxyUrl(req.url);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), req.timeoutMs ?? 20_000);
 
   try {
+    const requestBody: BodyInit | undefined = req.bodyBase64
+      ? (decodeBase64(req.bodyBase64) as unknown as BodyInit)
+      : req.body;
+
     const res = await fetch(safeUrl.href, {
       method: req.method ?? 'GET',
       headers: req.headers,
-      body: req.body,
+      body: requestBody,
       credentials: 'omit',
       signal: controller.signal,
     });
@@ -47,10 +70,7 @@ async function handleNetFetch(req: NetFetchRequest): Promise<NetFetchResponse> {
     const contentType = res.headers.get('content-type') ?? '';
     let body: string;
     if (req.responseType === 'base64') {
-      const buf = new Uint8Array(await res.arrayBuffer());
-      let binary = '';
-      for (const byte of buf) binary += String.fromCharCode(byte);
-      body = btoa(binary);
+      body = encodeBase64(new Uint8Array(await res.arrayBuffer()));
     } else {
       body = await res.text();
     }

@@ -1,0 +1,357 @@
+/* ==========================================
+   BetterYandexMusic — SoundCloud Player & Search
+   ========================================== */
+
+@keyframes bym-sc-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.bym-sc-spinner {
+  animation: bym-sc-spin 0.9s linear infinite;
+}
+
+/* --- Hide native YM player bar when SoundCloud overlay is active --- */
+body.ym-sync-player-active [class*="PlayerBar_root"],
+body.ym-sync-player-active [class*="PlayerBarDesktop_root"],
+body.ym-sync-player-active [class*="player-bar"],
+body.ym-sync-player-active [class*="CommonLayout_player"],
+body.ym-sync-player-active [class*="DefaultLayout_player"] {
+  z-index: 99999 !important;
+}
+
+body.ym-sync-player-active [class*="PlayerBarDesktopWithBackgroundProgressBar_player"],
+body.ym-sync-player-active [class*="PlayerBar_player"],
+body.ym-sync-player-active [class*="PlayerBarDesktop_player"] {
+  display: none !important;
+}
+
+/* --- Custom SoundCloud Player Bar Overlay --- */
+#ym-sync-player-overlay-root {
+  width: 100%;
+}
+
+#ym-sync-player-overlay {
+  position: relative !important;
+  width: 100% !important;
+  z-index: 99999 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  background: var(--ym-background-color-primary-enabled-player, rgba(24, 24, 28, 0.95)) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--yp-color-border-primary, rgba(255, 255, 255, 0.05)) !important;
+  color: var(--ym-controls-color-primary-text-enabled_variant, #fff);
+  font-family: Inter, system-ui, sans-serif;
+  padding: 0 24px;
+  pointer-events: auto;
+}
+
+#sc-ov-progress-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 10;
+  transition: height 0.1s ease;
+}
+
+#sc-ov-progress-container:hover,
+#sc-ov-progress-container.is-dragging {
+  height: 6px;
+}
+
+#sc-ov-progress-fill {
+  height: 100%;
+  background: #ffe000;
+  pointer-events: none;
+}
+
+#sc-ov-seek {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 100%;
+  height: calc(100% + 8px);
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+
+.bym-sc-ov-cover-box {
+  width: 42px !important;
+  height: 42px !important;
+  overflow: hidden !important;
+  border-radius: 4px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bym-sc-ov-cover-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.bym-sc-ov-badge {
+  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.bym-sc-ov-center {
+  justify-content: center;
+  flex: 1;
+}
+
+.bym-sc-ov-controls-row {
+  justify-content: center;
+}
+
+.bym-sc-ov-buttons {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bym-sc-ov-time {
+  font-size: 11px;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.bym-sc-ov-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bym-sc-ov-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.bym-sc-ov-close-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bym-sc-ov-error {
+  font-size: 11px;
+  color: #ff6b6b;
+  margin-left: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+/* --- SoundCloud Search Results Section --- */
+#ym-sync-soundcloud-results {
+  padding: 16px 24px;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 16px;
+}
+
+.bym-sc-search-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bym-sc-search-title {
+  font-size: 17px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.bym-sc-search-status {
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+.bym-sc-search-empty {
+  font-size: 15px;
+  opacity: 0.7;
+}
+
+.bym-sc-search-error {
+  color: #ff5e5e;
+}
+
+.bym-sc-tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ym-sync-sc-track {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  gap: 12px;
+  transition: background 0.15s ease;
+}
+
+.ym-sync-sc-track:hover,
+.ym-sync-sc-track.is-active {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ym-sync-sc-play-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ym-sync-sc-art {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.ym-sync-sc-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ym-sync-sc-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.ym-sync-sc-track:hover .ym-sync-sc-play-overlay,
+.ym-sync-sc-track.is-loading .ym-sync-sc-play-overlay,
+.ym-sync-sc-track.is-active .ym-sync-sc-play-overlay {
+  opacity: 1;
+}
+
+.bym-sc-track-meta {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.bym-sc-track-title {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.bym-sc-track-sub {
+  font-size: 12px;
+  opacity: 0.55;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bym-sc-track-duration {
+  font-size: 12px;
+  opacity: 0.45;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ym-sync-sc-add-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ym-sync-btn-bg, rgba(128, 128, 128, 0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  transition: background 0.2s, transform 0.2s;
+  margin-left: 4px;
+  padding: 0;
+  outline: none;
+  z-index: 5;
+}
+
+.ym-sync-sc-add-btn:hover:not(:disabled) {
+  background: var(--ym-sync-btn-bg-hover, rgba(128, 128, 128, 0.25));
+  transform: scale(1.1);
+}
+
+.ym-sync-sc-add-btn:disabled {
+  cursor: default;
+}
+
+.ym-sync-sc-add-btn.is-loading {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ym-sync-sc-add-btn.is-success {
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.ym-sync-sc-add-btn.is-error {
+  background: rgba(239, 68, 68, 0.15);
+}

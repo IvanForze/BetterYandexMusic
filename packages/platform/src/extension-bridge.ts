@@ -64,6 +64,7 @@ export function createExtensionPlatformBridge(): PlatformBridge {
   function callHost<M extends BridgeMethod>(
     method: M,
     params: BridgeRequestMap[M]['params'],
+    timeoutMs = REQUEST_TIMEOUT_MS,
   ): Promise<BridgeRequestMap[M]['result']> {
     return new Promise((resolve, reject) => {
       const id =
@@ -74,7 +75,7 @@ export function createExtensionPlatformBridge(): PlatformBridge {
       const timer = setTimeout(() => {
         pending.delete(id);
         reject(new Error(`Bridge request timed out: ${method}`));
-      }, REQUEST_TIMEOUT_MS);
+      }, timeoutMs);
 
       pending.set(id, {
         resolve: resolve as (value: unknown) => void,
@@ -109,7 +110,8 @@ export function createExtensionPlatformBridge(): PlatformBridge {
       },
     },
     net: {
-      fetch: (req) => callHost('NET_FETCH', req),
+      fetch: (req) =>
+        callHost('NET_FETCH', req, Math.max(REQUEST_TIMEOUT_MS, (req.timeoutMs ?? 0) + 5_000)),
     },
     files: {
       selectDirectory: async () => ({ canceled: true }),

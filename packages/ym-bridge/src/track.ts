@@ -40,7 +40,7 @@ function resolveTrackId(
   const filename = entityData?.meta?.filename ?? entityData?.filename ?? '';
   const trackSource = entityData?.meta?.trackSource ?? entityData?.trackSource;
   if (trackSource === 'UGC' && filename.startsWith('soundcloud_')) {
-    const match = filename.match(/soundcloud_(\d+)\.mp3/);
+    const match = filename.match(/soundcloud_(\d+)\.(?:mp3|m4a)/);
     if (match?.[1]) return `soundcloud:${match[1]}`;
   }
   return str;

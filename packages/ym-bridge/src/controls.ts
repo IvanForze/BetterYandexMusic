@@ -115,6 +115,11 @@ export function setNativeVolume(exponentVolume: number): void {
     nativeAudio.volume = clamped;
   }
 
+  const customAudio = document.getElementById('ym-sync-custom-audio') as HTMLAudioElement | null;
+  if (customAudio) {
+    customAudio.volume = clamped;
+  }
+
   try {
     localStorage.setItem('volume', String(linearVol));
     localStorage.setItem('player-volume', String(linearVol));
@@ -127,6 +132,13 @@ export function setNativeVolume(exponentVolume: number): void {
  * Pauses Yandex Music playback via Sonata, falling back to externalAPI or DOM button.
  */
 export function pauseNativePlayback(): boolean {
+  const customAudio = document.getElementById('ym-sync-custom-audio') as HTMLAudioElement | null;
+  let pausedCustom = false;
+  if (customAudio && !customAudio.paused) {
+    customAudio.pause();
+    pausedCustom = true;
+  }
+
   try {
     const activePlayer = getActivePlayer() as ExtendedSonataPlayer | null;
     if (activePlayer?.pause) {
@@ -159,7 +171,7 @@ export function pauseNativePlayback(): boolean {
       return true;
     }
   }
-  return false;
+  return pausedCustom;
 }
 
 /**

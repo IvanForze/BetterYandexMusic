@@ -34,10 +34,11 @@ try {
 
   safeHandle('bym-net-fetch', async (_event, req) => {
     try {
+      const requestBody = req.bodyBase64 ? Buffer.from(req.bodyBase64, 'base64') : req.body;
       const res = await net.fetch(req.url, {
         method: req.method || 'GET',
         headers: req.headers || {},
-        body: req.body,
+        body: requestBody,
       });
       const contentType = res.headers.get('content-type') || '';
       const body =

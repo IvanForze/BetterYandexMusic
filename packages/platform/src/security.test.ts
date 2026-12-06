@@ -6,9 +6,13 @@ describe('isAllowedProxyUrl', () => {
     expect(isAllowedProxyUrl('https://api.music.yandex.ru/feed')).toBe(true);
     expect(isAllowedProxyUrl('https://api.music.yandex.net/get-file-info')).toBe(true);
     expect(isAllowedProxyUrl('https://s1.storage.yandex.net/get-mp3/track.flac')).toBe(true);
+    expect(isAllowedProxyUrl('https://uploader12o.dst.yandex.net/upload-target/abc')).toBe(true);
     expect(isAllowedProxyUrl('https://avatars.yandex.net/get-music-content/1/2/orig')).toBe(true);
     expect(isAllowedProxyUrl('https://lrclib.net/api/get')).toBe(true);
     expect(isAllowedProxyUrl('https://api-v2.soundcloud.com/tracks/1')).toBe(true);
+    expect(
+      isAllowedProxyUrl('https://playback.media-streaming.soundcloud.cloud/abc/playlist.m3u8'),
+    ).toBe(true);
     expect(isAllowedProxyUrl('https://api.github.com/repos/foo/bar/releases/latest')).toBe(true);
   });
 

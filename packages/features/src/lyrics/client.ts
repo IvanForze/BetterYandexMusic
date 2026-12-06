@@ -110,8 +110,67 @@ export class LrclibClient {
       }
     }
 
+    // Fallback: fuzzy search (handles collab tracks where only primary artist is tagged, e.g. "PHARAOH" vs "PHARAOH, FrozenGangBeatz")
+    const searchFallback = await this.fetchSearchFallback(title, artist, durationSec);
+    if (searchFallback) {
+      const normalized = normalizeLrclibRecord(searchFallback, track.title, track.artist);
+      if (normalized) {
+        this.setCached(track.id, normalized);
+        return normalized;
+      }
+    }
+
     this.setCached(track.id, null);
     return null;
+  }
+
+  private async fetchSearchFallback(
+    title: string,
+    artist: string,
+    durationSec: number,
+  ): Promise<LrclibApiRecord | null> {
+    try {
+      const candidates = await this.search(`${artist} ${title}`);
+      if (candidates.length === 0) return null;
+
+      const norm = (s: string) =>
+        s
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      const targetTitle = norm(title);
+      const targetArtist = norm(artist);
+
+      let best: { record: LrclibApiRecord; score: number } | null = null;
+      for (const rec of candidates) {
+        const recTitle = norm(rec.trackName ?? '');
+        const recArtist = norm(rec.artistName ?? '');
+        if (!recTitle) continue;
+
+        const titleExact = recTitle === targetTitle;
+        const titleContains = recTitle.includes(targetTitle) || targetTitle.includes(recTitle);
+        const artistMatch =
+          recArtist === targetArtist ||
+          recArtist.includes(targetArtist) ||
+          targetArtist.includes(recArtist);
+        if (!titleContains || !artistMatch) continue;
+
+        let score = (titleExact ? 50 : 20) + (rec.syncedLyrics ? 30 : 10);
+        if (durationSec > 0 && typeof rec.duration === 'number') {
+          const diff = Math.abs(rec.duration - durationSec);
+          if (diff <= 5) score += 25;
+          else if (diff <= 15) score += 10;
+          else if (diff > 30) score -= 20;
+        }
+        if (!best || score > best.score) {
+          best = { record: rec, score };
+        }
+      }
+      return best?.record ?? null;
+    } catch {
+      return null;
+    }
   }
 
   async search(query: string): Promise<LrclibApiRecord[]> {

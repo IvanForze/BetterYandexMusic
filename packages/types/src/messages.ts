@@ -9,6 +9,7 @@ export interface NetFetchRequest {
   method?: 'GET' | 'POST';
   headers?: Record<string, string>;
   body?: string;
+  bodyBase64?: string;
   responseType?: 'text' | 'json' | 'base64';
   timeoutMs?: number;
 }

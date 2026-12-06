@@ -15,6 +15,7 @@ import { scaleChangerFeature } from './scale-changer/index.tsx';
 import { scrobblerFeature } from './scrobbler/index.tsx';
 import { settingsFeature } from './settings/index.tsx';
 import { sleepTimerFeature } from './sleep-timer/index.tsx';
+import { soundcloudFeature } from './soundcloud/index.tsx';
 import { themesFeature } from './themes/index.tsx';
 import { trackDownloaderFeature } from './track-downloader/index.tsx';
 import { translationFeature } from './translation/index.tsx';
@@ -43,6 +44,7 @@ const DEFAULT_FEATURES: BymFeature[] = [
   wrappedFeature,
   trackDownloaderFeature,
   vibeFeature,
+  soundcloudFeature,
 ];
 
 /**

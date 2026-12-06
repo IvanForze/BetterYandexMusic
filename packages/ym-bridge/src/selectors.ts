@@ -90,6 +90,12 @@ export const YM_SELECTORS = {
   vibeWheelSlideTitle: '[class*="WheelItem_title"]',
   vibeNavbarTransparentTargets:
     'aside, [class*="Navbar_root"], [class*="DefaultLayout_navbar"], [class*="NavbarDesktop_root"], [class*="NavbarDesktop_logoWrapper"], [class*="NavbarDesktop_scrollableContainer"], [class*="NavbarDesktop_scrollableContent"], [class*="NavbarDesktop_navigation"], [class*="NavbarDesktop_navigationGroup"], [class*="SidebarDesktop"]',
+  playerBarPrimaryPlayer:
+    '[class*="PlayerBarDesktopWithBackgroundProgressBar_player"], [class*="PlayerBar_player"], [class*="PlayerBarDesktop_player"]',
+  searchInput: 'input[type="search"]',
+  searchMixedRoot: '[class*="SearchMixed_root"]',
+  searchMixedContainer: '[class*="SearchMixed_container"]',
+  searchPageContent: '[class*="SearchPage_content"]',
   playerProbe:
     '[class*="player"], [class*="Player"], [class*="Bar_root"], [data-test-id="PLAY_BUTTON"]',
 } as const;

@@ -37,6 +37,18 @@ export { openWrappedModal, closeWrappedModal, wrappedOpenSignal } from './wrappe
 export { trackDownloaderFeature } from './track-downloader/index.tsx';
 export { vibeFeature } from './vibe/index.tsx';
 export {
+  soundcloudFeature,
+  getSoundCloudRuntime,
+  type SoundCloudRuntime,
+} from './soundcloud/index.tsx';
+export {
+  customAudioStateSignal,
+  soundcloudEnabledSignal,
+  searchResultsStateSignal,
+  importStatusMapSignal,
+} from './soundcloud/state.ts';
+export type { SoundCloudTrack, CustomAudioState } from './soundcloud/types.ts';
+export {
   vibeDesignModeSignal,
   saveVibeDesignMode,
   VIBE_MODE_STORAGE_KEY,
