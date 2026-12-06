@@ -1,8 +1,9 @@
-import { aggregateWrappedStats } from './analytics.ts';
+import { aggregateWrappedStats, filterListensByPeriod } from './analytics.ts';
 import type {
   WrappedArtistRecord,
   WrappedExportPayload,
   WrappedListenRecord,
+  WrappedPeriod,
   WrappedStats,
   WrappedTrackInput,
   WrappedTrackRecord,
@@ -67,11 +68,14 @@ export class WrappedDatabase {
     return this.initPromise;
   }
 
-  async addListen(trackData: WrappedTrackInput): Promise<void> {
+  async addListen(
+    trackData: WrappedTrackInput,
+    durationListenedSec?: number,
+  ): Promise<number | null> {
     const db = await this.ensureDb();
-    if (!db) return;
+    if (!db) return null;
 
-    await new Promise<void>((resolve, reject) => {
+    return new Promise<number | null>((resolve, reject) => {
       const tx = db.transaction(['listens', 'tracks', 'artists'], 'readwrite');
       const listensStore = tx.objectStore('listens');
       const tracksStore = tx.objectStore('tracks');
@@ -84,6 +88,7 @@ export class WrappedDatabase {
         const existing = trackGetReq.result as WrappedTrackRecord | undefined;
         const merged: WrappedTrackRecord = {
           id: trackId,
+          albumId: trackData.albumId || existing?.albumId || null,
           title: trackData.title || existing?.title || '',
           cover: trackData.cover || existing?.cover || null,
           duration: trackData.duration || existing?.duration || 0,
@@ -118,16 +123,44 @@ export class WrappedDatabase {
       const listenRecord: WrappedListenRecord = {
         trackId,
         timestamp: Date.now(),
-        durationListened: trackData.duration,
+        durationListened:
+          durationListenedSec !== undefined && durationListenedSec > 0
+            ? Math.round(durationListenedSec)
+            : trackData.duration,
       };
-      listensStore.add(listenRecord);
+      let createdId: number | null = null;
+      const addReq = listensStore.add(listenRecord);
+      addReq.onsuccess = () => {
+        createdId = typeof addReq.result === 'number' ? addReq.result : null;
+      };
 
-      tx.oncomplete = () => resolve();
+      tx.oncomplete = () => resolve(createdId);
       tx.onerror = () => reject(tx.error ?? new Error('WrappedDB write error'));
     });
   }
 
-  async getStats(): Promise<WrappedStats> {
+  async updateListenDuration(listenId: number, durationListenedSec: number): Promise<void> {
+    const db = await this.ensureDb();
+    if (!db || !Number.isFinite(listenId)) return;
+
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(['listens'], 'readwrite');
+      const store = tx.objectStore('listens');
+      const getReq = store.get(listenId);
+      getReq.onsuccess = () => {
+        const existing = getReq.result as WrappedListenRecord | undefined;
+        if (!existing) return;
+        store.put({
+          ...existing,
+          durationListened: Math.max(0, Math.round(durationListenedSec)),
+        });
+      };
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error ?? new Error('WrappedDB update error'));
+    });
+  }
+
+  async getStats(period: WrappedPeriod = 'all'): Promise<WrappedStats> {
     const db = await this.ensureDb();
     if (!db) {
       return aggregateWrappedStats([], new Map(), new Map());
@@ -140,7 +173,7 @@ export class WrappedDatabase {
       const artistsReq = tx.objectStore('artists').getAll();
 
       tx.oncomplete = () => {
-        const listens = (listensReq.result as WrappedListenRecord[]) ?? [];
+        const allListens = (listensReq.result as WrappedListenRecord[]) ?? [];
         const tracks = new Map<string, WrappedTrackRecord>();
         for (const t of (tracksReq.result as WrappedTrackRecord[]) ?? []) {
           tracks.set(String(t.id), t);
@@ -149,7 +182,8 @@ export class WrappedDatabase {
         for (const a of (artistsReq.result as WrappedArtistRecord[]) ?? []) {
           artists.set(String(a.id), a);
         }
-        resolve(aggregateWrappedStats(listens, tracks, artists));
+        const { current, previous } = filterListensByPeriod(allListens, period);
+        resolve(aggregateWrappedStats(current, tracks, artists, { previousListens: previous }));
       };
 
       tx.onerror = () => reject(tx.error ?? new Error('WrappedDB read error'));

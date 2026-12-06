@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateWrappedStats, normalizeCoverUrl } from './analytics.ts';
+import {
+  aggregateWrappedStats,
+  filterListensByPeriod,
+  formatGenreName,
+  normalizeCoverUrl,
+} from './analytics.ts';
 import type { WrappedArtistRecord, WrappedListenRecord, WrappedTrackRecord } from './types.ts';
 
 describe('aggregateWrappedStats', () => {
@@ -88,5 +93,92 @@ describe('aggregateWrappedStats', () => {
     expect(normalizeCoverUrl('avatars.yandex.net/img.jpg')).toBe(
       'https://avatars.yandex.net/img.jpg',
     );
+  });
+
+  it('computes period filtering, obsession streaks, completion rate, collaborations, radar, and evolution', () => {
+    const tracks = new Map<string, WrappedTrackRecord>([
+      [
+        't1',
+        {
+          id: 't1',
+          title: 'Feat Anthem',
+          cover: null,
+          duration: 200,
+          artists: ['a1', 'a2'],
+          genre: 'rusrap',
+          year: 2025,
+          explicit: true,
+        },
+      ],
+      [
+        't2',
+        {
+          id: 't2',
+          title: 'Skipped Track',
+          cover: null,
+          duration: 200,
+          artists: ['a2'],
+          genre: 'pop',
+          year: 2024,
+          explicit: false,
+        },
+      ],
+    ]);
+
+    const artists = new Map<string, WrappedArtistRecord>([
+      ['a1', { id: 'a1', name: 'Alpha', cover: '' }],
+      ['a2', { id: 'a2', name: 'Beta', cover: '' }],
+    ]);
+
+    const now = new Date(2026, 10, 20, 23, 0).getTime();
+    const dayMs = 24 * 60 * 60 * 1000;
+
+    const allListens: WrappedListenRecord[] = [
+      // Previous 30d window listen (40 days ago)
+      { id: 1, trackId: 't2', timestamp: now - 40 * dayMs, durationListened: 100 },
+      // 3-day consecutive streak ending today + 3x consecutive repeat of t1 + continuous marathon
+      { id: 2, trackId: 't2', timestamp: now - 2 * dayMs, durationListened: 100 }, // 50% (skip)
+      { id: 3, trackId: 't1', timestamp: now - 1 * dayMs, durationListened: 195 }, // 97.5%
+      { id: 4, trackId: 't1', timestamp: now - 6 * 60 * 1000, durationListened: 200 }, // 100%
+      { id: 5, trackId: 't1', timestamp: now - 2 * 60 * 1000, durationListened: 190 }, // 95%
+    ];
+
+    const { current, previous } = filterListensByPeriod(allListens, '30d', now);
+    expect(current).toHaveLength(4);
+    expect(previous).toHaveLength(1);
+
+    const stats = aggregateWrappedStats(current, tracks, artists, {
+      previousListens: previous,
+      now,
+    });
+
+    expect(formatGenreName('rusrap')).toBe('Русский Рэп');
+    expect(stats.topGenres[0]?.name).toBe('Русский Рэп');
+
+    // Period delta: 4 vs 1 = +300%
+    expect(stats.periodComparison?.listensDeltaPct).toBe(300);
+
+    // Obsession & streaks
+    expect(stats.obsession.maxTrackStreak?.count).toBe(3);
+    expect(stats.obsession.maxTrackStreak?.track.id).toBe('t1');
+    expect(stats.obsession.longestMarathon?.tracksCount).toBe(2);
+    expect(stats.obsession.listeningStreak.longestDays).toBe(3);
+    expect(stats.obsession.listeningStreak.currentDays).toBe(3);
+
+    // Completion rate: 3 of 4 >= 85% -> 75%
+    expect(stats.completion.completionRate).toBe(75);
+    expect(stats.completion.skipRate).toBe(25);
+    expect(stats.completion.unskippableTrack?.track.id).toBe('t1');
+
+    // Collaborations
+    expect(stats.collaborations.pairs).toHaveLength(1);
+    expect(stats.collaborations.pairs[0]?.sharedTracks).toBe(1);
+    expect(stats.collaborations.pairs[0]?.listens).toBe(3);
+    expect(stats.collaborations.nodes).toHaveLength(2);
+
+    // Taste Radar & Evolution
+    expect(stats.tasteRadar).toHaveLength(6);
+    expect(stats.evolutionByMonth.genres.length).toBeGreaterThan(0);
+    expect(stats.evolutionByMonth.artists.length).toBeGreaterThan(0);
   });
 });

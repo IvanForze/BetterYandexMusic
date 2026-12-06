@@ -11,6 +11,7 @@ interface RawArtistObj {
 }
 
 interface RawAlbumObj {
+  id?: string | number;
   genre?: string;
   year?: number;
 }
@@ -98,6 +99,8 @@ export function extractRichTrackForWrapped(player: SonataPlayer): WrappedTrackIn
       : [];
 
     const albumObj = dataObj.albums?.[0] ?? dataObj.album;
+    const albumId =
+      albumObj?.id !== undefined && albumObj?.id !== null ? String(albumObj.id) : null;
     const genre = albumObj?.genre ?? null;
     const year = typeof albumObj?.year === 'number' ? albumObj.year : null;
     const explicit = dataObj.contentWarning === 'explicit';
@@ -105,6 +108,7 @@ export function extractRichTrackForWrapped(player: SonataPlayer): WrappedTrackIn
 
     return {
       id: trackId,
+      albumId,
       title: dataObj.title || 'Неизвестный трек',
       cover,
       duration,
@@ -124,10 +128,30 @@ export function extractRichTrackForWrapped(player: SonataPlayer): WrappedTrackIn
  */
 export function startWrappedTracker(db: WrappedDatabase, onListenSaved: () => void): CleanupFn {
   let currentTrackId: string | null = null;
+  let currentTrackDuration = 0;
   let listenLogged = false;
+  let loggedListenId: number | null = null;
+  let lastSavedDurationSec = 0;
   let activePlaytimeMs = 0;
   let lastCheckTime = Date.now();
   let wasPlaying = false;
+
+  const flushListenDuration = async () => {
+    if (loggedListenId === null) return;
+    const finalSec =
+      currentTrackDuration > 0
+        ? Math.min(currentTrackDuration, Math.round(activePlaytimeMs / 1000))
+        : Math.round(activePlaytimeMs / 1000);
+    if (finalSec > lastSavedDurationSec + 2) {
+      lastSavedDurationSec = finalSec;
+      const targetId = loggedListenId;
+      try {
+        await db.updateListenDuration(targetId, finalSec);
+      } catch {
+        // Non-fatal
+      }
+    }
+  };
 
   const tick = async () => {
     const activePlayer = getActivePlayer();
@@ -142,8 +166,12 @@ export function startWrappedTracker(db: WrappedDatabase, onListenSaved: () => vo
     const playing = status !== undefined ? status === 'playing' : isPause === false;
 
     if (currentTrackId !== track.id) {
+      await flushListenDuration();
       currentTrackId = track.id;
+      currentTrackDuration = track.duration;
       listenLogged = false;
+      loggedListenId = null;
+      lastSavedDurationSec = 0;
       activePlaytimeMs = 0;
       lastCheckTime = now;
       wasPlaying = playing;
@@ -160,18 +188,28 @@ export function startWrappedTracker(db: WrappedDatabase, onListenSaved: () => vo
     wasPlaying = playing;
     lastCheckTime = now;
 
-    if (listenLogged || track.duration <= 0) return;
+    if (track.duration <= 0) return;
 
     const progress = activePlayer.playbackState?.playerState?.progress?.value;
     if (!progress || !progress.position) return;
 
     const playtimeSec = activePlaytimeMs / 1000;
+
+    if (listenLogged) {
+      // Periodically persist updated listened duration once user gets close to track end
+      if (playtimeSec >= track.duration * 0.85 && lastSavedDurationSec < track.duration * 0.85) {
+        await flushListenDuration();
+      }
+      return;
+    }
+
     const threshold = Math.min(track.duration / 2, 240);
 
     if (playtimeSec >= 30 && playtimeSec >= threshold && threshold > 0) {
       listenLogged = true;
+      lastSavedDurationSec = Math.round(playtimeSec);
       try {
-        await db.addListen(track);
+        loggedListenId = await db.addListen(track, playtimeSec);
         onListenSaved();
       } catch (err) {
         console.error('[BYM Wrapped] Failed to record listen:', err);
@@ -184,6 +222,7 @@ export function startWrappedTracker(db: WrappedDatabase, onListenSaved: () => vo
   }, 1000);
 
   return () => {
+    void flushListenDuration();
     window.clearInterval(timer);
   };
 }

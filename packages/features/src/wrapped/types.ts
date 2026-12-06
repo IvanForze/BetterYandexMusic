@@ -1,3 +1,5 @@
+export type WrappedPeriod = 'all' | 'year' | '30d' | '7d';
+
 export interface WrappedArtistRecord {
   id: string;
   name: string;
@@ -6,6 +8,7 @@ export interface WrappedArtistRecord {
 
 export interface WrappedTrackRecord {
   id: string;
+  albumId?: string | null;
   title: string;
   cover: string | null;
   duration: number;
@@ -24,6 +27,7 @@ export interface WrappedListenRecord {
 
 export interface WrappedTrackInput {
   id: string;
+  albumId?: string | null;
   title: string;
   cover: string | null;
   duration: number;
@@ -35,6 +39,7 @@ export interface WrappedTrackInput {
 
 export interface ResolvedWrappedTrack {
   id: string;
+  albumId?: string | null;
   title: string;
   cover: string | null;
   duration: number;
@@ -57,6 +62,7 @@ export interface TopArtistItem {
 
 export interface TopGenreItem {
   name: string;
+  code?: string;
   count: number;
 }
 
@@ -69,6 +75,7 @@ export interface PaletteGenreItem {
 
 export interface MonthlyTopTrack {
   trackId: string;
+  albumId?: string | null;
   title: string;
   cover: string;
   artist: string;
@@ -89,12 +96,84 @@ export interface EraCounts {
   Earlier: number;
 }
 
+export interface PeriodComparison {
+  listensDeltaPct: number | null;
+  hoursDeltaPct: number | null;
+  prevListens: number;
+}
+
+export interface TasteRadarAxis {
+  key: string;
+  label: string;
+  value: number;
+  detail: string;
+}
+
+export interface TasteEvolutionSeries {
+  id: string;
+  label: string;
+  color: string;
+  values: number[];
+  ranks: Array<number | null>;
+}
+
+export interface TasteEvolutionData {
+  genres: TasteEvolutionSeries[];
+  artists: TasteEvolutionSeries[];
+}
+
+export interface ObsessionStats {
+  maxTrackStreak: {
+    track: ResolvedWrappedTrack;
+    count: number;
+    dateLabel: string;
+  } | null;
+  longestMarathon: {
+    durationMin: number;
+    tracksCount: number;
+    dateLabel: string;
+  } | null;
+  listeningStreak: {
+    longestDays: number;
+    currentDays: number;
+  };
+}
+
+export interface CompletionStats {
+  completionRate: number;
+  skipRate: number;
+  trackedCount: number;
+  unskippableTrack: {
+    track: ResolvedWrappedTrack;
+    avgRatioPct: number;
+    count: number;
+  } | null;
+}
+
+export interface CollaborationPair {
+  artistA: WrappedArtistRecord;
+  artistB: WrappedArtistRecord;
+  sharedTracks: number;
+  listens: number;
+}
+
+export interface CollaborationNode {
+  artist: WrappedArtistRecord;
+  weight: number;
+}
+
+export interface CollaborationStats {
+  pairs: CollaborationPair[];
+  nodes: CollaborationNode[];
+}
+
 export interface WrappedStats {
   totalListens: number;
   totalDurationSec: number;
   totalHours: string;
   topTracks: TopTrackItem[];
   topArtists: TopArtistItem[];
+  topArtistsBubble: TopArtistItem[];
   topGenres: TopGenreItem[];
   eraCounts: EraCounts;
   listensByMonth: number[];
@@ -119,6 +198,12 @@ export interface WrappedStats {
   dailyListensDuration: Record<string, number>;
   dailyListens: Record<string, number>;
   dailyTopTrack: Record<string, DailyTopTrack>;
+  periodComparison: PeriodComparison | null;
+  tasteRadar: TasteRadarAxis[];
+  evolutionByMonth: TasteEvolutionData;
+  obsession: ObsessionStats;
+  completion: CompletionStats;
+  collaborations: CollaborationStats;
 }
 
 export interface WrappedExportPayload {
