@@ -33,7 +33,7 @@ interface ElectronPreloadModule {
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const electron = require('electron') as ElectronPreloadModule;
 
-const APP_VERSION = '1.4.1';
+const APP_VERSION = '1.5.0';
 const listeners = new Map<BridgeEventName, Set<(payload: unknown) => void>>();
 
 function dispatchToPage<E extends BridgeEventName>(event: E, payload: BridgeEventMap[E]): void {

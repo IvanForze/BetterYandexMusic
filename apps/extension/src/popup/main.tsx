@@ -9,14 +9,14 @@ interface PopupState {
 }
 
 function PopupApp() {
-  const [state, setState] = useState<PopupState>({ version: '1.4.1', snapshot: null });
+  const [state, setState] = useState<PopupState>({ version: '1.5.0', snapshot: null });
 
   useEffect(() => {
     chrome.runtime
       .sendMessage({ type: 'POPUP_GET_STATE' })
       .then((res) => {
         if (res?.ok) {
-          setState({ version: res.version ?? '1.4.1', snapshot: res.snapshot ?? null });
+          setState({ version: res.version ?? '1.5.0', snapshot: res.snapshot ?? null });
         }
       })
       .catch(() => {});

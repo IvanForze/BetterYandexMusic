@@ -1,6 +1,6 @@
 {
   "name": "@bym/installer",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "main": "dist/main.cjs",
@@ -48,6 +48,9 @@
     "win": {
       "target": [{ "target": "portable", "arch": ["x64", "arm64"] }],
       "icon": "public/Icon.png"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
     },
     "linux": {
       "maintainer": "IvanForze <ivanforze@users.noreply.github.com>",

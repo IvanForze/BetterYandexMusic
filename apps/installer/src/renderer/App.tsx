@@ -42,7 +42,7 @@ type ActionResult = 'idle' | 'running' | 'success' | 'error';
 export function App() {
   const [view, setView] = useState<StepView>('eula');
   const [eulaAccepted, setEulaAccepted] = useState(false);
-  const [version, setVersion] = useState('1.4.1');
+  const [version, setVersion] = useState('1.5.0');
   const [installState, setInstallState] = useState<ActionResult>('idle');
   const [uninstallState, setUninstallState] = useState<ActionResult>('idle');
   const [logs, setLogs] = useState<string[]>(['Готов к работе. Нажмите "Установить"...']);

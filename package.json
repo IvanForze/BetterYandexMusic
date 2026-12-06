@@ -1,6 +1,6 @@
 {
   "name": "betteryandexmusic",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
   "description": "BetterYandexMusic — TypeScript + Preact + Vite monorepo",
   "license": "PolyForm-Noncommercial-1.0.0",
@@ -22,6 +22,7 @@
     "dist:appimage": "pnpm run build:electron && pnpm --filter @bym/installer dist:appimage",
     "dev:extension": "pnpm --filter @bym/extension dev",
     "dev:installer": "pnpm --filter @bym/installer dev",
+    "start": "pnpm --filter @bym/server start",
     "start:server": "pnpm --filter @bym/server start",
     "start:tunnel": "pnpm --filter @bym/server start:tunnel",
     "patch:desktop": "pnpm --filter @bym/electron run build && pnpm --filter @bym/patcher run patch",

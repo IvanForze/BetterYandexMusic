@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterYandexMusic",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Кастомизация, совместное прослушивание и расширения для Яндекс Музыки.",
   "permissions": ["storage"],
   "host_permissions": [
