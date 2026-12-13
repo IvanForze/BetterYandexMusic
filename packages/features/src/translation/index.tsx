@@ -42,7 +42,7 @@ function applyTranslationsToNativeLines(
 
 /**
  * Lyrics translation feature:
- * - Translates both custom LRCLib lyrics and Yandex Music's native synced lyrics via Google Translate
+ * - Translates custom lyrics and Yandex Music's native synced lyrics via Google Translate
  * - Injects a circular translate button + language/toggle popover in fullscreen player controls
  * - Preserves legacy `ymTranslationEnabled` & `ymTargetLang` storage keys
  */
@@ -139,14 +139,14 @@ export const translationFeature: BymFeature = {
       });
     };
 
-    // 1. Translate custom LRCLib lyrics reactively whenever lyrics/lang/enabled changes
+    // 1. Translate custom lyrics reactively whenever lyrics/lang/enabled changes
     const stopCustomEffect = effect(() => {
+      const seq = ++customSeq;
       const enabled = translationEnabledSignal.value;
       const lang = targetLangSignal.value;
       const state = lyricsStateSignal.value;
 
       if (!enabled || !state.trackId || !state.result) {
-        customSeq++;
         translatedLyricsSignal.value = null;
         return;
       }
@@ -164,14 +164,14 @@ export const translationFeature: BymFeature = {
       }
 
       const trackId = state.trackId;
-      const cacheKey = `custom:${trackId}:${lang}`;
+      const cacheKey = `custom:${trackId}:${lang}:${JSON.stringify(rawLines)}`;
       const cached = client.getCached(cacheKey);
       if (cached && cached.length === rawLines.length) {
         translatedLyricsSignal.value = { trackId, lang, lines: cached };
         return;
       }
 
-      const seq = ++customSeq;
+      translatedLyricsSignal.value = null;
       void client
         .translateLines(cacheKey, rawLines, lang)
         .then((translated) => {

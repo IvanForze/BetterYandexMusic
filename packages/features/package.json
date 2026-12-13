@@ -12,7 +12,8 @@
     "@bym/ui": "workspace:*",
     "@bym/ym-bridge": "workspace:*",
     "@preact/signals": "^2.0.1",
-    "preact": "^10.26.4"
+    "preact": "^10.26.4",
+    "yaml": "^2.9.1"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

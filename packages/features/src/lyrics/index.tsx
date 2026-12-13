@@ -11,7 +11,7 @@ import { saveCustomLyricsVisible } from '../fullscreen/state.ts';
 import { geniusModeSignal } from '../genius/state.ts';
 import type { BymFeature } from '../registry.ts';
 import { LyricsPopover } from './LyricsPopover.tsx';
-import { type LrclibApiRecord, LrclibClient, normalizeLrclibRecord } from './client.ts';
+import { type LrclibApiRecord, LyricsClient, normalizeLrclibRecord } from './client.ts';
 import lyricsCss from './lyrics.css?inline';
 import {
   type CustomLyricsMode,
@@ -31,7 +31,7 @@ const PATCHED_ATTR = 'data-bym-lyrics-patched';
 const LYRICS_MODE_OPTIONS: ReadonlyArray<{ value: CustomLyricsMode; label: string }> = [
   { value: 'disabled', label: 'Выключено' },
   { value: 'fallback', label: 'Если нет в ЯМ (по умолчанию)' },
-  { value: 'always', label: 'Всегда использовать LRCLib' },
+  { value: 'always', label: 'Всегда использовать внешние тексты' },
 ];
 
 function LyricsModeSetting() {
@@ -47,19 +47,15 @@ function LyricsModeSetting() {
 }
 
 /**
- * Custom synced lyrics feature powered by LRCLib:
- * - Auto-fetches synced/plain lyrics based on `ymCustomLyricsMode` (`disabled` | `fallback` | `always`)
- * - Patches the native player bar lyrics button when custom lyrics are active
- * - Displays an interactive synced lyrics popover with click-to-seek, auto-scroll, and manual search
- * - Exports reactive signals (`lyricsStateSignal`, `activeLyricIndexSignal`) for upcoming fullscreen & translation features
+ * Loads custom lyrics and opens them through the native player controls.
  */
 export const lyricsFeature: BymFeature = {
   id: 'lyrics',
-  name: 'Lyrics (LRCLib)',
-  description: 'Синхронизированные тексты песен с LRCLib, клик-перемотка и ручной поиск',
+  name: 'Тексты песен',
+  description: 'Караоке, построчная синхронизация и ручной поиск текстов',
   init(ctx) {
     const removeCss = injectStyle(LYRICS_STYLE_ID, lyricsCss);
-    const client = new LrclibClient(ctx.platform.net);
+    const client = new LyricsClient(ctx.platform.net);
 
     let fetchSeq = 0;
     let patchedButton: HTMLButtonElement | null = null;
@@ -68,8 +64,8 @@ export const lyricsFeature: BymFeature = {
     const unregisterSetting = ctx.registerSettingsItem({
       id: 'lyrics-mode',
       groupId: 'general',
-      title: 'Текст песен (LRCLib)',
-      description: 'Подгрузка синхронизированных текстов песен, если их нет в Яндекс Музыке',
+      title: 'Тексты песен и караоке',
+      description: 'Better Lyrics и LRCLib для треков без текста или для всех треков',
       order: 25,
       render: () => <LyricsModeSetting />,
     });
@@ -91,7 +87,7 @@ export const lyricsFeature: BymFeature = {
       };
 
       try {
-        const result = await client.fetchForTrack(track);
+        const result = await client.fetchForTrack(track, () => seq === fetchSeq);
         if (seq !== fetchSeq) return;
 
         if (!result) {
@@ -130,6 +126,7 @@ export const lyricsFeature: BymFeature = {
       const normalized = normalizeLrclibRecord(record, track.title, track.artist);
       if (!normalized) return;
 
+      fetchSeq++;
       client.setCached(track.id, normalized);
       const status =
         normalized.synced.length > 0
@@ -196,8 +193,8 @@ export const lyricsFeature: BymFeature = {
         overlay.type = 'button';
         overlay.className = 'bym-lyrics-trigger-overlay';
         overlay.setAttribute('data-bym-lyrics-overlay', 'true');
-        overlay.setAttribute('aria-label', 'Текст песни (LRCLib)');
-        overlay.title = 'Текст песни (LRCLib)';
+        overlay.setAttribute('aria-label', 'Текст песни');
+        overlay.title = 'Текст песни';
         overlay.addEventListener('click', (event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -294,12 +291,14 @@ export const lyricsFeature: BymFeature = {
 
       if (!track) {
         lastAutoFetchKey = '';
+        fetchSeq++;
         resetLyricsState();
         return;
       }
 
       if (!isGenius && !shouldUseCustomLyrics(mode, track)) {
         lastAutoFetchKey = '';
+        fetchSeq++;
         lyricsPopoverOpenSignal.value = false;
         resetLyricsState();
         return;

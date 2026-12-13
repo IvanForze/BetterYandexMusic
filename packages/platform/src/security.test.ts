@@ -9,6 +9,9 @@ describe('isAllowedProxyUrl', () => {
     expect(isAllowedProxyUrl('https://uploader12o.dst.yandex.net/upload-target/abc')).toBe(true);
     expect(isAllowedProxyUrl('https://avatars.yandex.net/get-music-content/1/2/orig')).toBe(true);
     expect(isAllowedProxyUrl('https://lrclib.net/api/get')).toBe(true);
+    expect(isAllowedProxyUrl('https://api.betterlyrics.org/getLyrics?s=example')).toBe(true);
+    expect(isAllowedProxyUrl('https://api.betterlyrics.org/qq/getLyrics?s=example')).toBe(true);
+    expect(isAllowedProxyUrl('https://api.betterlyrics.org/other')).toBe(false);
     expect(isAllowedProxyUrl('https://api-v2.soundcloud.com/tracks/1')).toBe(true);
     expect(
       isAllowedProxyUrl('https://playback.media-streaming.soundcloud.cloud/abc/playlist.m3u8'),

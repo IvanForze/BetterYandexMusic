@@ -27,6 +27,7 @@ export {
   playerReady,
   isPlaying,
   currentTrack,
+  getNativePlaybackTiming,
   startPlayerTracking,
 } from './player-store.ts';
 export {

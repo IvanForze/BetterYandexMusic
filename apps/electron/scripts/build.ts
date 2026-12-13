@@ -51,6 +51,11 @@ async function buildElectronBundles() {
   await build({
     root: appRoot,
     configFile: false,
+    ssr: {
+      // The preload is copied into Yandex Music without this workspace's node_modules.
+      noExternal: true,
+      external: nodeExternals,
+    },
     build: {
       outDir,
       emptyOutDir: false,

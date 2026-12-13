@@ -35,10 +35,15 @@ try {
   safeHandle('bym-net-fetch', async (_event, req) => {
     try {
       const requestBody = req.bodyBase64 ? Buffer.from(req.bodyBase64, 'base64') : req.body;
+      const { timeoutMs } = req;
+      const signal = Number.isSafeInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 2147483647
+        ? AbortSignal.timeout(timeoutMs)
+        : undefined;
       const res = await net.fetch(req.url, {
         method: req.method || 'GET',
         headers: req.headers || {},
         body: requestBody,
+        signal,
       });
       const contentType = res.headers.get('content-type') || '';
       const body =

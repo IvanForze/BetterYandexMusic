@@ -1,21 +1,20 @@
-import { currentTrack, seekNativePlayback } from '@bym/ym-bridge';
+import { currentTrack } from '@bym/ym-bridge';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { LrclibApiRecord, LrclibClient } from './client.ts';
-import { formatDurationLabel } from './lrc.ts';
+import { SyncedLyrics } from './SyncedLyrics.tsx';
+import type { LrclibApiRecord, LyricsClient } from './client.ts';
+import { formatDurationLabel, hasWordTiming } from './lrc.ts';
 import {
-  activeLyricIndexSignal,
   lyricsPopoverAnchorSignal,
   lyricsPopoverForceSearchSignal,
   lyricsPopoverOpenSignal,
   lyricsStateSignal,
 } from './state.ts';
 
-const USER_SCROLL_PAUSE_MS = 7000;
 const POPOVER_WIDTH = 340;
 const POPOVER_HEIGHT = 500;
 
 export interface LyricsPopoverProps {
-  client: LrclibClient;
+  client: LyricsClient;
   onSelectManual: (record: LrclibApiRecord) => void;
 }
 
@@ -44,11 +43,9 @@ export function LyricsPopover({ client, onSelectManual }: LyricsPopoverProps) {
   const forceSearch = lyricsPopoverForceSearchSignal.value;
   const track = currentTrack.value;
   const lyricsState = lyricsStateSignal.value;
-  const activeIdx = activeLyricIndexSignal.value;
 
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const linesContainerRef = useRef<HTMLDivElement>(null);
-  const userScrollingUntilRef = useRef<number>(0);
+  const searchRequestRef = useRef(0);
 
   const [manualMode, setManualMode] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -67,7 +64,11 @@ export function LyricsPopover({ client, onSelectManual }: LyricsPopoverProps) {
     }
     setSearchResults(null);
     setSearchError(null);
+    setSearching(false);
     setManualMode(false);
+    return () => {
+      searchRequestRef.current++;
+    };
   }, [trackId, trackArtist, trackTitle]);
 
   // Close on outside click or Escape
@@ -104,26 +105,9 @@ export function LyricsPopover({ client, onSelectManual }: LyricsPopoverProps) {
     };
   }, [isOpen, anchor]);
 
-  // Auto-scroll active synced line into center unless user recently scrolled manually
-  useEffect(() => {
-    if (!isOpen || manualMode || lyricsState.status !== 'synced' || activeIdx < 0) return;
-    if (Date.now() < userScrollingUntilRef.current) return;
-
-    const container = linesContainerRef.current;
-    if (!container) return;
-    const activeEl = container.querySelector<HTMLElement>(`[data-lyric-index="${activeIdx}"]`);
-    if (activeEl) {
-      activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }, [isOpen, manualMode, lyricsState.status, activeIdx]);
-
   if (!isOpen) return null;
 
   const coords = computePopoverCoords(anchor);
-
-  const pauseAutoScroll = () => {
-    userScrollingUntilRef.current = Date.now() + USER_SCROLL_PAUSE_MS;
-  };
 
   const runSearch = async (event?: Event) => {
     event?.preventDefault();
@@ -132,14 +116,19 @@ export function LyricsPopover({ client, onSelectManual }: LyricsPopoverProps) {
 
     setSearching(true);
     setSearchError(null);
+    const request = ++searchRequestRef.current;
     try {
       const results = await client.search(q);
-      setSearchResults(results);
+      if (request === searchRequestRef.current && trackId === currentTrack.peek()?.id) {
+        setSearchResults(results);
+      }
     } catch (err) {
-      setSearchError(err instanceof Error ? err.message : 'Ошибка запроса к LRCLib');
-      setSearchResults([]);
+      if (request === searchRequestRef.current) {
+        setSearchError(err instanceof Error ? err.message : 'Ошибка запроса к LRCLib');
+        setSearchResults([]);
+      }
     } finally {
-      setSearching(false);
+      if (request === searchRequestRef.current) setSearching(false);
     }
   };
 
@@ -160,7 +149,9 @@ export function LyricsPopover({ client, onSelectManual }: LyricsPopoverProps) {
 
   const statusBadge =
     lyricsState.status === 'synced'
-      ? 'Синхр.'
+      ? lyricsState.result && hasWordTiming(lyricsState.result.synced)
+        ? 'Караоке'
+        : 'Построчно'
       : lyricsState.status === 'plain'
         ? 'Текст'
         : 'LRCLib';
@@ -259,7 +250,7 @@ export function LyricsPopover({ client, onSelectManual }: LyricsPopoverProps) {
 
               {searchResults?.map((item, idx) => {
                 const dur = formatDurationLabel(item.duration);
-                const kind = item.syncedLyrics ? 'Синхр.' : 'Текст';
+                const kind = item.hasWordSync ? 'Караоке' : item.syncedLyrics ? 'Синхр.' : 'Текст';
                 return (
                   <button
                     key={item.id ?? idx}
@@ -285,7 +276,7 @@ export function LyricsPopover({ client, onSelectManual }: LyricsPopoverProps) {
             </div>
           </div>
         ) : lyricsState.status === 'loading' ? (
-          <div class="bym-lyrics-empty">Поиск текста на LRCLib...</div>
+          <div class="bym-lyrics-empty">Загрузка текста…</div>
         ) : lyricsState.status === 'instrumental' ? (
           <div class="bym-lyrics-empty">
             <div>Инструментальный трек</div>
@@ -297,29 +288,24 @@ export function LyricsPopover({ client, onSelectManual }: LyricsPopoverProps) {
               Найти вручную
             </button>
           </div>
-        ) : lyricsState.status === 'synced' && lyricsState.result ? (
-          <div
-            ref={linesContainerRef}
-            class="bym-lyric-lines-container"
-            onWheel={pauseAutoScroll}
-            onTouchMove={pauseAutoScroll}
-            onMouseDown={pauseAutoScroll}
+        ) : lyricsState.status === 'synced' && lyricsState.result && lyricsState.trackId ? (
+          <SyncedLyrics
+            trackId={lyricsState.trackId}
+            lines={lyricsState.result.synced}
+            artist={track?.artist ?? lyricsState.result.artistName}
+            variant="popover"
           >
-            {lyricsState.result.synced.map((line, idx) => (
-              <button
-                key={`${line.time}-${idx}`}
-                type="button"
-                data-lyric-index={idx}
-                class={idx === activeIdx ? 'bym-lyric-line active' : 'bym-lyric-line'}
-                onClick={() => {
-                  userScrollingUntilRef.current = 0;
-                  seekNativePlayback(line.time, true);
-                }}
+            {lyricsState.result.source === 'better-lyrics' && (
+              <a
+                class="bym-lyrics-source"
+                href="https://better-lyrics.boidu.dev/"
+                target="_blank"
+                rel="noreferrer"
               >
-                {line.text}
-              </button>
-            ))}
-          </div>
+                Better Lyrics
+              </a>
+            )}
+          </SyncedLyrics>
         ) : lyricsState.status === 'plain' && lyricsState.result ? (
           <div class="bym-lyric-lines-container bym-lyric-lines-container--plain">
             {lyricsState.result.plain.map((line, idx) => (

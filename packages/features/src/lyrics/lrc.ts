@@ -1,9 +1,32 @@
+export interface LyricSegment {
+  text: string;
+  timing?: { start: number; end: number };
+}
+
+export interface LyricVoice {
+  id: string;
+  name?: string;
+  group?: boolean;
+}
+
 export interface LyricLine {
   time: number;
+  end?: number;
   text: string;
+  segments?: LyricSegment[];
+  voice?: LyricVoice;
+}
+
+export function isTimedLyricWord(segment: LyricSegment): boolean {
+  return Boolean(segment.timing) && /^\S+$/u.test(segment.text.trim());
+}
+
+export function hasWordTiming(lines: readonly LyricLine[]): boolean {
+  return lines.some((line) => line.segments?.some(isTimedLyricWord));
 }
 
 const TIMESTAMP_GLOBAL_RE = /\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
+const WORD_TIMESTAMP_RE = /<(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?>/g;
 const TITLE_NOISE_RE =
   /\s*[[(]\s*(?:remastered|feat\.?|ft\.?|with|explicit|single|mix|remix|deluxe|version|radio edit|bonus track)[^)\]]*[\])]/gi;
 
@@ -23,25 +46,54 @@ export function parseLrc(lrcText: string): LyricLine[] {
 
     let match = TIMESTAMP_GLOBAL_RE.exec(rawLine);
     while (match !== null) {
-      const minutes = Number.parseInt(match[1] ?? '0', 10);
-      const seconds = Number.parseInt(match[2] ?? '0', 10);
-      const fractionStr = match[3];
-      const fraction = fractionStr ? Number.parseFloat(`0.${fractionStr}`) : 0;
-      timestamps.push(minutes * 60 + seconds + fraction);
+      timestamps.push(parseTimestamp(match));
       match = TIMESTAMP_GLOBAL_RE.exec(rawLine);
     }
 
     if (timestamps.length === 0) continue;
 
-    const text = rawLine.replace(TIMESTAMP_GLOBAL_RE, '').trim();
+    const content = rawLine.replace(TIMESTAMP_GLOBAL_RE, '').trim();
+    const text = content.replace(WORD_TIMESTAMP_RE, '').trim();
     if (!text) continue;
 
     for (const time of timestamps) {
-      lines.push({ time, text });
+      const start = timestamps[0] ?? time;
+      const { end, segments } = parseWordTimestamps(content, start, time - start);
+      lines.push(segments ? { time, text, end, segments } : { time, text });
     }
   }
 
   return lines.sort((a, b) => a.time - b.time);
+}
+
+function parseTimestamp(match: RegExpMatchArray): number {
+  return Number(match[1]) * 60 + Number(match[2]) + Number(`0.${match[3] ?? '0'}`);
+}
+
+function parseWordTimestamps(content: string, start: number, offset: number) {
+  const tags = Array.from(content.matchAll(WORD_TIMESTAMP_RE));
+  const segments: LyricSegment[] = [];
+  let cursor = 0;
+  let time = start;
+
+  for (const tag of tags) {
+    const nextTime = parseTimestamp(tag);
+    if (nextTime < time) return {};
+    const text = content.slice(cursor, tag.index);
+    if (text) {
+      segments.push({
+        text,
+        timing: nextTime > time ? { start: time + offset, end: nextTime + offset } : undefined,
+      });
+    }
+    cursor = tag.index + tag[0].length;
+    time = nextTime;
+  }
+
+  const tail = content.slice(cursor);
+  if (tail) segments.push({ text: tail });
+  if (!segments.some((segment) => segment.timing && segment.text.trim())) return {};
+  return { segments, end: tail.trim() ? undefined : time + offset };
 }
 
 /**
@@ -71,7 +123,10 @@ export function cleanTrackQuery(title: string, artist: string): { title: string;
  * Returns the index of the currently active synced lyric line for `positionSec`,
  * or `-1` if playback is before the first line.
  */
-export function findActiveLyricIndex(lines: readonly LyricLine[], positionSec: number): number {
+export function findActiveLyricIndex(
+  lines: readonly { time: number }[],
+  positionSec: number,
+): number {
   if (lines.length === 0 || positionSec < 0) return -1;
 
   let lo = 0;

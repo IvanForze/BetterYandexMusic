@@ -232,7 +232,7 @@ function buildToggleButtonClasses(
 
 /**
  * Fullscreen player enhancement feature:
- * - Renders LRCLib synced/plain lyrics directly inside Yandex Music's native fullscreen player
+ * - Renders custom lyrics directly inside Yandex Music's native fullscreen player
  *   in split-screen layout (cover on the left, synced lyrics on the right)
  * - Injects a matching custom lyrics visibility toggle inside fullscreen controls (`ymCustomLyricsVisible`)
  * - Adds "Развернуть на весь экран" into track context menus
@@ -241,8 +241,7 @@ function buildToggleButtonClasses(
 export const fullscreenFeature: BymFeature = {
   id: 'fullscreen',
   name: 'Fullscreen Player',
-  description:
-    'Полноэкранный плеер со split-режимом, синхронизированными текстами LRCLib и пунктом в меню',
+  description: 'Полноэкранный плеер с обложкой, караоке и пунктом в контекстном меню',
   init(ctx) {
     const removeCss = injectStyle(FULLSCREEN_STYLE_ID, fullscreenCss);
 
@@ -381,8 +380,8 @@ export const fullscreenFeature: BymFeature = {
         if (!customToggle) {
           customToggle = document.createElement('button');
           customToggle.type = 'button';
-          customToggle.setAttribute('aria-label', 'Текст песни (LRCLib)');
-          customToggle.title = 'Текст песни (LRCLib)';
+          customToggle.setAttribute('aria-label', 'Текст песни');
+          customToggle.title = 'Текст песни';
 
           customToggle.addEventListener('click', (event) => {
             event.stopPropagation();

@@ -1,7 +1,7 @@
 import type { CleanupFn, PlayerSnapshot, TrackSnapshot } from '@bym/types';
 import { computed, signal } from '@preact/signals';
 import { getActivePlayer } from './fiber.ts';
-import { extractPlayerSnapshot } from './track.ts';
+import { extractPlayerSnapshot, readPlaybackTiming } from './track.ts';
 
 const EMPTY_SNAPSHOT: PlayerSnapshot = {
   ready: false,
@@ -16,11 +16,23 @@ export const playerReady = computed(() => playerSnapshot.value.ready);
 export const isPlaying = computed(() => playerSnapshot.value.isPlaying);
 export const currentTrack = computed<TrackSnapshot | null>(() => playerSnapshot.value.track);
 
+export function getNativePlaybackTiming() {
+  try {
+    const player = getActivePlayer();
+    if (player) return readPlaybackTiming(player);
+  } catch {
+    // Keep the last snapshot while Sonata is switching or hydrating.
+  }
+  return { ...playerSnapshot.peek(), speed: 1 };
+}
+
 function snapshotsEqual(a: PlayerSnapshot, b: PlayerSnapshot): boolean {
   return (
     a.ready === b.ready &&
     a.isPlaying === b.isPlaying &&
-    Math.round(a.positionSec * 4) === Math.round(b.positionSec * 4) &&
+    (a.isPlaying
+      ? Math.round(a.positionSec * 4) === Math.round(b.positionSec * 4)
+      : a.positionSec === b.positionSec) &&
     Math.floor(a.durationSec) === Math.floor(b.durationSec) &&
     a.track?.id === b.track?.id &&
     a.track?.hasLyrics === b.track?.hasLyrics &&

@@ -91,8 +91,12 @@ export function isAllowedProxyUrl(rawUrl: string): boolean {
     const parsed = new URL(rawUrl);
     if (parsed.protocol === 'https:') {
       const host = parsed.hostname.toLowerCase();
-      return ALLOWED_HTTPS_HOST_SUFFIXES.some(
-        (allowed) => host === allowed || host.endsWith(`.${allowed}`),
+      return (
+        (host === 'api.betterlyrics.org' &&
+          (parsed.pathname === '/getLyrics' || parsed.pathname === '/qq/getLyrics')) ||
+        ALLOWED_HTTPS_HOST_SUFFIXES.some(
+          (allowed) => host === allowed || host.endsWith(`.${allowed}`),
+        )
       );
     }
     if (

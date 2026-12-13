@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import asar from '@electron/asar';
-import { FuseV1Options, FuseVersion, flipFuses } from '@electron/fuses';
+import { FuseV1Options, FuseVersion, flipFuses, getCurrentFuseWire } from '@electron/fuses';
 import { findAppExecutable, findPreloadScript, findYandexMusicResourcesDir } from './finder.ts';
 import { closeYandexMusicApp, codesignMacApp } from './process.ts';
 import { patchIndexJsContent, patchPreloadJsContent } from './transforms.ts';
@@ -26,6 +26,7 @@ export interface PatchResult {
 }
 
 const BACKUP_FILENAME = 'app.asar.bym-backup';
+const FUSE_DISABLED = '0'.charCodeAt(0);
 
 function withNoAsar<T>(fn: () => Promise<T>): Promise<T> {
   const proc = process as NodeJS.Process & { noAsar?: boolean };
@@ -109,11 +110,14 @@ export async function installPatch(options: InstallPatchOptions): Promise<PatchR
 
       const exePath = findAppExecutable(resourcesDir);
       if (exePath) {
-        log('Отключаем проверку целостности asar (Electron Fuse)...');
-        await flipFuses(exePath, {
-          version: FuseVersion.V1,
-          [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: false,
-        });
+        const fuses = await getCurrentFuseWire(exePath);
+        if (fuses[FuseV1Options.EnableEmbeddedAsarIntegrityValidation] !== FUSE_DISABLED) {
+          log('Отключаем проверку целостности asar (Electron Fuse)...');
+          await flipFuses(exePath, {
+            version: FuseVersion.V1,
+            [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: false,
+          });
+        }
       } else {
         log('[ПРЕДУПРЕЖДЕНИЕ] Исполняемый файл не найден, пропуск отключения Fuse.');
       }

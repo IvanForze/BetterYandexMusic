@@ -59,8 +59,10 @@ BetterYandexMusic расширяет возможности Яндекс Муз�
   <img src="https://github.com/IvanForze/BetterYandexMusic/raw/refs/heads/assets/assets/videos/translation-demo.gif" width="100%" alt="Видео Перевода" style="border-radius: 12px; max-width: 820px; border: 1px solid #30363d; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
 </p>
 
-### 🎤 Текст для песен (без официального текста)
-Отображение текстов песен из внешних баз (LRCLib / Genius) для треков, у которых нет текста в Яндекс Музыке.
+### 🎤 Тексты песен и караоке
+Кнопка текста открывает полноэкранный плеер с автопрокруткой и перемоткой по строкам. Для треков с точными таймингами подсвечиваются слова и слоги. Если таких таймингов нет, плеер показывает синхронизированные строки или обычный текст. Источники — [Better Lyrics](https://better-lyrics.boidu.dev/) и LRCLib. По умолчанию внешние источники используются, если текста нет в Яндекс Музыке. Режим «Всегда использовать внешние тексты» можно включить в настройках BetterYandexMusic.
+
+Если в тексте размечены несколько голосов, основная партия выравнивается слева, гостевые — справа. Совместные реплики по центру.
 <p align="center" style="margin-top: 15px;">
   <img src="https://github.com/IvanForze/BetterYandexMusic/raw/refs/heads/assets/assets/videos/lyrics-demo.gif" width="100%" alt="Видео Текстов" style="border-radius: 12px; max-width: 820px; border: 1px solid #30363d; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
 </p>

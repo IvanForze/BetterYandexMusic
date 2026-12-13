@@ -17,6 +17,7 @@
     "https://*.dst.yandex.net/*",
     "https://*.mds.yandex.net/*",
     "https://lrclib.net/*",
+    "https://api.betterlyrics.org/*",
     "https://soundcloud.com/*",
     "https://api-v2.soundcloud.com/*",
     "https://*.soundcloud.cloud/*",

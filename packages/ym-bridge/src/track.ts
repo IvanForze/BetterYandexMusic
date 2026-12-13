@@ -114,17 +114,27 @@ export function extractPlayerSnapshot(player: SonataPlayer | null): PlayerSnapsh
     };
   }
 
-  const status = unwrap(player.playbackState?.playerState?.status);
-  const isPauseFlag = unwrap(player.playbackState?.playerState?.isPause);
-  const isPlaying = status !== undefined ? status === 'playing' : isPauseFlag === false;
-  const progress = player.playbackState?.playerState?.progress?.value;
+  const timing = readPlaybackTiming(player);
   const track = extractTrackSnapshot(player);
 
   return {
     ready: true,
+    isPlaying: timing.isPlaying,
+    positionSec: timing.positionSec,
+    durationSec: timing.durationSec ?? (track ? track.durationMs / 1000 : 0),
+    track,
+  };
+}
+
+export function readPlaybackTiming(player: SonataPlayer) {
+  const state = player.playbackState?.playerState;
+  const status = unwrap(state?.status);
+  const isPlaying = status !== undefined ? status === 'playing' : unwrap(state?.isPause) === false;
+  const progress = state?.progress?.value;
+  return {
     isPlaying,
     positionSec: progress?.position ?? 0,
-    durationSec: progress?.duration ?? (track ? track.durationMs / 1000 : 0),
-    track,
+    durationSec: progress?.duration,
+    speed: unwrap(state?.speed) ?? 1,
   };
 }
